@@ -1,0 +1,22 @@
+_package: ClinicNetwork.named_queries
+_type: NamedQuery
+_name: FindPractitioners
+description: Practitioner search. Every parameter is optional; an empty parameter does not filter.
+active: true
+defaultLimit: 100
+rootQueryObject: ClinicNetwork.named_queries.FindPractitioners.Practitioner
+filter: (:SPECIALTY IS NULL OR Specialty.SpecialtyCode = :SPECIALTY) AND (:NAME IS NULL OR UPPER(LastName) LIKE UPPER(:NAME) || '%') AND Status = :STATUS
+sort: LastName, FirstName
+queryParameters:
+- {_type: QueryParameter, _name: Specialty, bindingName: SPECIALTY, dataType: STRING, mandatory: false}
+- {_type: QueryParameter, _name: Name, bindingName: NAME, dataType: STRING, mandatory: false}
+- {_type: QueryParameter, _name: Status, bindingName: STATUS, dataType: STRING, mandatory: false, defaultValue: ACTIVE}
+queryObjects:
+- _type: QueryObject
+  _name: Practitioner
+  entity: ClinicNetwork.entities.Practitioner.Practitioner
+  objectProperties:
+  - {_type: ObjectProperty, _name: Id, type: VALUE, semQlExpression: PractitionerID}
+  - {_type: ObjectProperty, _name: LastName, type: VALUE, semQlExpression: LastName}
+  - {_type: ObjectProperty, _name: FirstName, type: VALUE, semQlExpression: FirstName}
+  - {_type: ObjectProperty, _name: Specialty, type: VALUE, semQlExpression: Specialty.SpecialtyCode}

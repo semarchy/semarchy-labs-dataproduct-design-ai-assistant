@@ -1,0 +1,53 @@
+_package: FleetCatalog.entities.ServiceRecord
+_type: Entity
+_name: ServiceRecord
+label: Service record
+pluralLabel: Service records
+entityType: BASIC
+physicalTableName: SERVICEREC
+iconUrl: images://mdi/wrench.svg
+description: Maintenance operation performed on a vehicle. Satellite of the golden vehicle; deleted with it.
+historizeGolden: false
+historizeMaster: false
+enableDelete: true
+attributes:
+- _type: EntityAttribute
+  _name: ServiceRecordID
+  label: Service record ID
+  physicalName: SERVICERECID
+  dataType: LongInteger
+  precision: 18
+  mandatory: true
+  mandatoryValidationScope: PRE_CONSO
+  searchable: true
+  description: Generated identifier of the service record.
+- _type: EntityAttribute
+  _name: ServiceDate
+  label: Service date
+  physicalName: SERVICEDATE
+  dataType: Date
+  mandatory: true
+  mandatoryValidationScope: PRE_CONSO
+  searchable: true
+  description: Date of the operation.
+- _type: EntityAttribute
+  _name: WorkDone
+  label: Work done
+  physicalName: WORKDONE
+  dataType: String
+  length: 500
+  searchable: true
+  description: Description of the operation.
+- _type: EntityAttribute
+  _name: Cost
+  label: Cost
+  physicalName: COST
+  dataType: Decimal
+  precision: 12
+  scale: 2
+  searchable: false
+  description: Cost of the operation in the fleet currency.
+primaryKey: FleetCatalog.entities.ServiceRecord.ServiceRecord.ServiceRecordID
+sourceIdGeneration:
+  mode: SEQUENCE
+  startWith: 1

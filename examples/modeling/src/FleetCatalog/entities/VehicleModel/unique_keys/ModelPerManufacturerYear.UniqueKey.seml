@@ -1,0 +1,12 @@
+_package: FleetCatalog.entities.VehicleModel.unique_keys
+_type: UniqueKey
+_name: ModelPerManufacturerYear
+entity: FleetCatalog.entities.VehicleModel.VehicleModel
+label: One model name per manufacturer and model year
+description: The same manufacturer cannot declare the same model name twice for one model year.
+validationLabel: This manufacturer already has a model with this name for this model year.
+validationScope: PRE_CONSO
+keyAttributes:
+- attribute: FleetCatalog.references.VehicleModelHasManufacturer.Manufacturer
+- attribute: FleetCatalog.entities.VehicleModel.VehicleModel.ModelName
+- attribute: FleetCatalog.entities.VehicleModel.VehicleModel.ModelYear

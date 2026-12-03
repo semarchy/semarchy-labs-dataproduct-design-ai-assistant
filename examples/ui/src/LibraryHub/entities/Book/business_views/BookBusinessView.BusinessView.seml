@@ -1,0 +1,60 @@
+_package: LibraryHub.entities.Book.business_views
+_type: BusinessView
+_name: BookBusinessView
+entity: LibraryHub.entities.Book.Book
+label: Books
+rootLabel: Books
+rootPluralLabel: Books
+displayRootNodeAs: ICON_LABEL
+enableHierarchyView: false
+useHierarchyOnOpen: false
+rootBusinessViewEntity:
+  _type: BusinessViewEntity
+  _name: Book
+  entity: LibraryHub.entities.Book.Book
+  actionSet: LibraryHub.entities.Book.action_sets.BookActionSet
+  collection: LibraryHub.entities.Book.collection_views.BookCollectionView
+  form: LibraryHub.entities.Book.forms.BookForm
+  displayCard: LibraryHub.entities.Book.display_cards.BookDisplayCard
+  outlineVisible: false
+  displayRecordCount: ALWAYS
+  enableUserDefinedSort: true
+  overrideDefaultSort: false
+  listAllowed: true
+  tableAllowed: true
+  gridAllowed: true
+  businessEntitySearchConfigs:
+  - _name: TextConfig
+    _type: BusinessEntitySearchTypeConfig
+    searchType: TEXT
+  - _name: FindBooks
+    _type: BusinessEntitySearchTypeConfig
+    searchType: CUSTOM_FORM
+    customForm: LibraryHub.entities.Book.search_forms.BookSearchForm
+    enabled: true
+  transitions:
+  - _type: BusinessViewTransition
+    _name: EditionsTab
+    label: Editions
+    pluralLabel: Editions
+    useCustomLabel: true
+    iconUrl: images://mdi/book-multiple.svg
+    transitionPath: Editions
+    transitionType: FULLY_QUALIFIED
+    displayFormTabAs: ICON_LABEL
+    displayTransitionNodeAs: ICON_LABEL
+    visibleInFormTabCondition: any Editions has (1=1)
+    businessViewEntity:
+      _type: BusinessViewEntity
+      _name: BookEdition
+      entity: LibraryHub.entities.Edition.Edition
+      collection: LibraryHub.entities.Edition.collection_views.EditionCollectionView
+      form: LibraryHub.entities.Edition.forms.EditionForm
+      displayCard: LibraryHub.entities.Edition.display_cards.EditionDisplayCard
+      outlineVisible: false
+      displayRecordCount: ALWAYS
+      enableUserDefinedSort: true
+      overrideDefaultSort: false
+      listAllowed: true
+      tableAllowed: true
+      gridAllowed: false

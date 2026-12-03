@@ -1,0 +1,34 @@
+_package: ClinicNetwork.entities.Specialty
+_type: Entity
+_name: Specialty
+label: Specialty
+pluralLabel: Specialties
+entityType: BASIC
+physicalTableName: SPECIALTY
+iconUrl: images://mdi/stethoscope.svg
+description: Reference data. Medical specialties a practitioner can hold.
+historizeGolden: false
+historizeMaster: false
+enableDelete: true
+attributes:
+- _type: EntityAttribute
+  _name: SpecialtyCode
+  label: Specialty code
+  physicalName: SPECIALTYCODE
+  dataType: String
+  length: 10
+  mandatory: true
+  mandatoryValidationScope: PRE_CONSO
+  searchable: true
+- _type: EntityAttribute
+  _name: SpecialtyLabel
+  label: Specialty
+  physicalName: SPECIALTYLABEL
+  dataType: String
+  length: 80
+  mandatory: true
+  mandatoryValidationScope: PRE_CONSO
+  searchable: true
+primaryKey: ClinicNetwork.entities.Specialty.Specialty.SpecialtyCode
+sourceIdGeneration:
+  mode: MANUAL

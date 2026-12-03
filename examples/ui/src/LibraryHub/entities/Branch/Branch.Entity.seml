@@ -1,0 +1,71 @@
+_package: LibraryHub.entities.Branch
+_type: Entity
+_name: Branch
+label: Branch
+pluralLabel: Branches
+entityType: BASIC
+physicalTableName: BRANCH
+iconUrl: images://mdi/map-marker.svg
+description: A branch of a library. Deleted with its library (cascade).
+historizeGolden: false
+historizeMaster: false
+enableDelete: true
+attributes:
+- _type: EntityAttribute
+  _name: BranchCode
+  label: Branch code
+  physicalName: BRANCHCODE
+  dataType: String
+  length: 20
+  mandatory: true
+  mandatoryValidationScope: PRE_CONSO
+- _type: EntityAttribute
+  _name: BranchName
+  label: Branch name
+  physicalName: BRANCHNAME
+  dataType: String
+  length: 100
+  mandatory: true
+  mandatoryValidationScope: PRE_CONSO
+- _type: EntityAttribute
+  _name: Street
+  label: Street
+  physicalName: STREET
+  dataType: String
+  length: 150
+- _type: EntityAttribute
+  _name: City
+  label: City
+  physicalName: CITY
+  dataType: String
+  length: 80
+- _type: EntityAttribute
+  _name: Latitude
+  label: Latitude
+  physicalName: LATITUDE
+  dataType: Decimal
+  precision: 9
+  scale: 6
+  searchable: false
+- _type: EntityAttribute
+  _name: Longitude
+  label: Longitude
+  physicalName: LONGITUDE
+  dataType: Decimal
+  precision: 9
+  scale: 6
+  searchable: false
+- _type: EntityAttribute
+  _name: Status
+  label: Status
+  physicalName: STATUS
+  dataType: LibraryHub.list_of_values.SiteStatus
+  lovValidationScope: PRE_CONSO
+- _type: EntityAttribute
+  _name: OpenedOn
+  label: Opened on
+  physicalName: OPENEDON
+  dataType: Date
+primaryKey: LibraryHub.entities.Branch.Branch.BranchCode
+sourceIdGeneration:
+  mode: MANUAL

@@ -1,0 +1,18 @@
+_package: LibraryHub.entities.Library.display_cards
+_type: DisplayCard
+_name: LibraryDisplayCard
+entity: LibraryHub.entities.Library.Library
+default: true
+primaryTextExpression: LibraryName
+secondaryTextExpression: City
+avatarImageValue: CASE WHEN Status = 'OPEN' THEN 'images://mdi/bookshelf.svg' WHEN Status = 'PLANNED' THEN 'images://mdi/progress-clock.svg' ELSE 'images://mdi/lock.svg' END
+avatarImageValueInterpreter: SEMQL
+avatarImageSourceType: URL
+avatarImageAlign: MIDDLE_CENTER
+avatarImageMode: FIT
+primaryImageValueInterpreter: LITERAL
+primaryImageSourceType: URL
+primaryImageAlign: MIDDLE_CENTER
+primaryImageMode: FIT
+primaryImageFallbackValueInterpreter: LITERAL
+primaryImageFallbackSourceType: URL

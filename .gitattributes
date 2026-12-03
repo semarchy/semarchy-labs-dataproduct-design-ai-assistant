@@ -1,0 +1,6 @@
+# Line endings: LF in the repository and in every checkout. A host reads skill frontmatter as
+# YAML; a Windows checkout that turns \n into \r\n must not change what it reads.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.zip binary

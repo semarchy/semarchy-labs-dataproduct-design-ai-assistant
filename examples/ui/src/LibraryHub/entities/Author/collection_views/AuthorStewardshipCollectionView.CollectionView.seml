@@ -1,0 +1,43 @@
+_package: LibraryHub.entities.Author.collection_views
+_type: CollectionView
+_name: AuthorStewardshipCollectionView
+entity: LibraryHub.entities.Author.Author
+default: false
+displayCard: LibraryHub.entities.Author.display_cards.AuthorDisplayCard
+gridAllowed: false
+gridColumns: 4
+gridTextPosition: BOTTOM
+gridTileHeight: '1:1'
+gridTileLines: 1
+listAllowed: false
+listItemLines: 2
+listShowDisplayCardAvatar: true
+tableAllowed: true
+tableDisplayCardColumnLabel: Author
+tableRowLines: 1
+tableShowDisplayCard: true
+tableColumns:
+- _type: TextColumn
+  _name: ConfidenceScore
+  value: ConfidenceScore
+  useCustomLabel: true
+  label: Confidence score
+  dataType: DECIMAL
+  columnAlign: RIGHT
+  visibleByDefault: true
+- _type: TextColumn
+  _name: MastersCount
+  value: MastersCount
+  useCustomLabel: true
+  label: Contributing sources
+  dataType: INTEGER
+  columnAlign: RIGHT
+  visibleByDefault: true
+- _type: TextColumn
+  _name: SuggestedMergeID
+  value: SuggestedMergeID
+  useCustomLabel: true
+  label: Suggested merge
+  dataType: STRING
+  columnAlign: LEFT
+  visibleByDefault: true

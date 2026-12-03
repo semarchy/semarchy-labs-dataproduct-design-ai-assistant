@@ -1,0 +1,3274 @@
+{
+    "dataHubModelSchemaVersion": "1.2.0",
+    "dataHubModel": {
+        "qualifiedName": "AssetRegistry",
+        "description": "Synthetic showcase: field equipment consolidated from a fixed-asset ledger and a field survey, organised by a site hierarchy.",
+        "label": "Asset Registry",
+        "modelConfiguration": {
+            "type": "POSTGRESQL"
+        },
+        "retentionPolicy": {
+            "deletionsDuration": 3,
+            "deletionsType": "PERIOD",
+            "deletionsUnit": "YEAR",
+            "historyDuration": 5,
+            "historyType": "PERIOD",
+            "historyUnit": "YEAR",
+            "sourceDataDuration": 2,
+            "sourceDataType": "PERIOD",
+            "sourceDataUnit": "YEAR",
+            "sourceErrorsDuration": 6,
+            "sourceErrorsType": "PERIOD",
+            "sourceErrorsUnit": "MONTH",
+            "description": "Default retention for the showcase."
+        },
+        "applications": [
+            {
+                "qualifiedName": "AssetRegistry.applications.AssetRegistry",
+                "activitiesSectionEnabled": true,
+                "applicationTitle": "Asset Registry",
+                "avatarImageUrl": "",
+                "certificationQueueEnabled": true,
+                "coverImageUrl": "",
+                "dashboardEnabled": true,
+                "dashboardScope": "MODEL",
+                "defaultAction": "AssetRegistry.applications.AssetRegistry.Root.QuickAccess.GlobalSearch",
+                "entitiesListEnabled": true,
+                "errorsNavigationEnabled": true,
+                "favIcon": "images://default/dm-favicon.svg",
+                "historyBrowsingEnabled": true,
+                "historyBrowsingRequiredRole": "",
+                "homeSectionEnabled": true,
+                "lineageEnabled": true,
+                "logoUrl": "",
+                "visibility": "VISIBLE",
+                "label": "Asset Registry",
+                "sortStrategy": "POSITION",
+                "documentationConfig": {},
+                "globalSearchConfig": {
+                    "displaySearchForDropdown": true,
+                    "sortBoViewsAlphabetically": true,
+                    "globalSearchBoViews": [
+                        {
+                            "qualifiedName": "AssetRegistry.applications.AssetRegistry.Assets",
+                            "viewType": "GD",
+                            "businessObjectView": "AssetRegistry.entities.Asset.business_views.AssetBusinessView",
+                            "label": "Assets",
+                            "maxResults": 10,
+                            "position": 0,
+                            "searchTypeConfig": "AssetRegistry.entities.Asset.business_views.AssetBusinessView.Asset.TextConfig"
+                        }
+                    ]
+                },
+                "navigationConfig": {
+                    "navigationGroups": [
+                        {
+                            "qualifiedName": "AssetRegistry.applications.AssetRegistry.QuickAccess",
+                            "_type": "FolderNavigationGroup",
+                            "dividerVisible": true,
+                            "labelVisible": false,
+                            "position": 0,
+                            "underlyingFolder": "AssetRegistry.applications.AssetRegistry.Root.QuickAccess"
+                        },
+                        {
+                            "qualifiedName": "AssetRegistry.applications.AssetRegistry.Registry",
+                            "_type": "FolderNavigationGroup",
+                            "dividerVisible": true,
+                            "labelVisible": true,
+                            "position": 1,
+                            "underlyingFolder": "AssetRegistry.applications.AssetRegistry.Root.Registry"
+                        },
+                        {
+                            "qualifiedName": "AssetRegistry.applications.AssetRegistry.Stewardship",
+                            "_type": "FolderNavigationGroup",
+                            "dividerVisible": true,
+                            "labelVisible": true,
+                            "position": 2,
+                            "underlyingFolder": "AssetRegistry.applications.AssetRegistry.Root.Stewardship"
+                        }
+                    ]
+                },
+                "abstractAppActions": [
+                    {
+                        "qualifiedName": "AssetRegistry.applications.AssetRegistry.Root",
+                        "_type": "FolderAction",
+                        "useCustomLabel": true,
+                        "image": "images://mdi/folder.svg",
+                        "imageAlign": "MIDDLE_CENTER",
+                        "imageMode": "FIT",
+                        "label": "Root folder"
+                    },
+                    {
+                        "qualifiedName": "AssetRegistry.applications.AssetRegistry.Root.QuickAccess",
+                        "posInFolder": 0,
+                        "parentFolder": "AssetRegistry.applications.AssetRegistry.Root",
+                        "_type": "FolderAction",
+                        "useCustomLabel": true,
+                        "imageAlign": "MIDDLE_CENTER",
+                        "imageMode": "FIT",
+                        "label": "Quick access"
+                    },
+                    {
+                        "qualifiedName": "AssetRegistry.applications.AssetRegistry.Root.Registry",
+                        "posInFolder": 1,
+                        "parentFolder": "AssetRegistry.applications.AssetRegistry.Root",
+                        "_type": "FolderAction",
+                        "useCustomLabel": true,
+                        "image": "images://mdi/cog.svg",
+                        "imageAlign": "MIDDLE_CENTER",
+                        "imageMode": "FIT",
+                        "label": "Registry"
+                    },
+                    {
+                        "qualifiedName": "AssetRegistry.applications.AssetRegistry.Root.Stewardship",
+                        "posInFolder": 2,
+                        "parentFolder": "AssetRegistry.applications.AssetRegistry.Root",
+                        "_type": "FolderAction",
+                        "useCustomLabel": true,
+                        "image": "images://mdi/account-wrench.svg",
+                        "imageAlign": "MIDDLE_CENTER",
+                        "imageMode": "FIT",
+                        "label": "Data stewardship"
+                    },
+                    {
+                        "qualifiedName": "AssetRegistry.applications.AssetRegistry.Root.QuickAccess.GlobalSearch",
+                        "posInFolder": 0,
+                        "parentFolder": "AssetRegistry.applications.AssetRegistry.Root.QuickAccess",
+                        "_type": "GlobalSearchAction",
+                        "useCustomLabel": false,
+                        "imageAlign": "MIDDLE_CENTER",
+                        "imageMode": "FIT"
+                    },
+                    {
+                        "qualifiedName": "AssetRegistry.applications.AssetRegistry.Root.QuickAccess.MyTasks",
+                        "posInFolder": 1,
+                        "parentFolder": "AssetRegistry.applications.AssetRegistry.Root.QuickAccess",
+                        "_type": "MyTasksAction",
+                        "useCustomLabel": false,
+                        "image": "images://mdi/inbox-multiple.svg",
+                        "imageAlign": "MIDDLE_CENTER",
+                        "imageMode": "FIT",
+                        "badgeVisible": true
+                    },
+                    {
+                        "qualifiedName": "AssetRegistry.applications.AssetRegistry.Root.Registry.BrowseSites",
+                        "posInFolder": 0,
+                        "parentFolder": "AssetRegistry.applications.AssetRegistry.Root.Registry",
+                        "_type": "BrowseBusinessViewAction",
+                        "businessObjectView": "AssetRegistry.entities.Site.business_views.SiteBusinessView",
+                        "nbRecordsBadgeVisible": false,
+                        "useCustomLabel": true,
+                        "image": "images://mdi/map-marker.svg",
+                        "imageAlign": "MIDDLE_CENTER",
+                        "imageMode": "FIT",
+                        "label": "Site hierarchy"
+                    },
+                    {
+                        "qualifiedName": "AssetRegistry.applications.AssetRegistry.Root.Registry.BrowseAssets",
+                        "posInFolder": 1,
+                        "parentFolder": "AssetRegistry.applications.AssetRegistry.Root.Registry",
+                        "_type": "BrowseBusinessViewAction",
+                        "businessObjectView": "AssetRegistry.entities.Asset.business_views.AssetBusinessView",
+                        "nbRecordsBadgeVisible": false,
+                        "useCustomLabel": true,
+                        "image": "images://mdi/cog.svg",
+                        "imageAlign": "MIDDLE_CENTER",
+                        "imageMode": "FIT",
+                        "label": "Assets"
+                    },
+                    {
+                        "qualifiedName": "AssetRegistry.applications.AssetRegistry.Root.Registry.BrowseInService",
+                        "posInFolder": 2,
+                        "parentFolder": "AssetRegistry.applications.AssetRegistry.Root.Registry",
+                        "_type": "BrowseBusinessViewAction",
+                        "businessObjectView": "AssetRegistry.entities.Asset.business_views.AssetInServiceBusinessView",
+                        "nbRecordsBadgeVisible": false,
+                        "useCustomLabel": true,
+                        "image": "images://mdi/check-circle.svg",
+                        "imageAlign": "MIDDLE_CENTER",
+                        "imageMode": "FIT",
+                        "label": "Assets in service"
+                    },
+                    {
+                        "qualifiedName": "AssetRegistry.applications.AssetRegistry.Root.Stewardship.AssetsInError",
+                        "posInFolder": 0,
+                        "parentFolder": "AssetRegistry.applications.AssetRegistry.Root.Stewardship",
+                        "_type": "BrowseBusinessViewAction",
+                        "businessObjectView": "AssetRegistry.entities.Asset.business_views.AssetBusinessView",
+                        "nbRecordsBadgeVisible": false,
+                        "useCustomLabel": true,
+                        "image": "images://mdi/alert-circle.svg",
+                        "imageAlign": "MIDDLE_CENTER",
+                        "imageMode": "FIT",
+                        "label": "Assets in error",
+                        "viewType": "SDWE"
+                    },
+                    {
+                        "qualifiedName": "AssetRegistry.applications.AssetRegistry.Root.Stewardship.SitesInError",
+                        "posInFolder": 1,
+                        "parentFolder": "AssetRegistry.applications.AssetRegistry.Root.Stewardship",
+                        "_type": "BrowseBusinessViewAction",
+                        "businessObjectView": "AssetRegistry.entities.Site.business_views.SiteFlatBusinessView",
+                        "nbRecordsBadgeVisible": false,
+                        "useCustomLabel": true,
+                        "image": "images://mdi/alert-circle.svg",
+                        "imageAlign": "MIDDLE_CENTER",
+                        "imageMode": "FIT",
+                        "label": "Sites in error",
+                        "viewType": "SAWE"
+                    },
+                    {
+                        "qualifiedName": "AssetRegistry.applications.AssetRegistry.Root.Stewardship.SuggestedMerges",
+                        "posInFolder": 2,
+                        "parentFolder": "AssetRegistry.applications.AssetRegistry.Root.Stewardship",
+                        "_type": "BrowseBusinessViewAction",
+                        "businessObjectView": "AssetRegistry.entities.Asset.business_views.AssetMatchingReviewBusinessView",
+                        "nbRecordsBadgeVisible": false,
+                        "useCustomLabel": true,
+                        "appliedFilter": "AssetRegistry.entities.Asset.business_views.AssetMatchingReviewBusinessView.Asset.SuggestedMerges",
+                        "image": "images://mdi/magnify-scan.svg",
+                        "imageAlign": "MIDDLE_CENTER",
+                        "imageMode": "FIT",
+                        "label": "Suggested merges",
+                        "viewType": "GD"
+                    },
+                    {
+                        "qualifiedName": "AssetRegistry.applications.AssetRegistry.Root.Stewardship.SuspectDuplicates",
+                        "posInFolder": 3,
+                        "parentFolder": "AssetRegistry.applications.AssetRegistry.Root.Stewardship",
+                        "_type": "BrowseBusinessViewAction",
+                        "businessObjectView": "AssetRegistry.entities.Asset.business_views.AssetMatchingReviewBusinessView",
+                        "nbRecordsBadgeVisible": false,
+                        "useCustomLabel": true,
+                        "appliedFilter": "AssetRegistry.entities.Asset.business_views.AssetMatchingReviewBusinessView.Asset.SuspectDuplicates",
+                        "image": "images://mdi/magnify-scan.svg",
+                        "imageAlign": "MIDDLE_CENTER",
+                        "imageMode": "FIT",
+                        "label": "Suspect duplicates",
+                        "viewType": "GD"
+                    },
+                    {
+                        "qualifiedName": "AssetRegistry.applications.AssetRegistry.Root.Stewardship.SitesWithoutType",
+                        "posInFolder": 4,
+                        "parentFolder": "AssetRegistry.applications.AssetRegistry.Root.Stewardship",
+                        "_type": "BrowseBusinessViewAction",
+                        "businessObjectView": "AssetRegistry.entities.Site.business_views.SiteFlatBusinessView",
+                        "nbRecordsBadgeVisible": false,
+                        "useCustomLabel": true,
+                        "appliedFilter": "AssetRegistry.entities.Site.business_views.SiteFlatBusinessView.Site.Orphans",
+                        "image": "images://mdi/map-marker-question.svg",
+                        "imageAlign": "MIDDLE_CENTER",
+                        "imageMode": "FIT",
+                        "label": "Sites without a type",
+                        "viewType": "GD"
+                    }
+                ]
+            }
+        ],
+        "complexTypes": [],
+        "sqlFunctions": [],
+        "databaseViews": [],
+        "enricherCaches": [],
+        "lovTypes": [],
+        "modelDiagrams": [],
+        "modelEditionVariables": [],
+        "modelJobs": [
+            {
+                "qualifiedName": "AssetRegistry.certification_jobs.INGEST_ALL",
+                "description": "Certifies sites first (referenced data), then assets.",
+                "jobType": "INTEGRATION",
+                "queueName": "Default",
+                "jobParams": [
+                    {
+                        "qualifiedName": "AssetRegistry.certification_jobs.INGEST_ALL.V_USER_ROLES",
+                        "value": ""
+                    }
+                ],
+                "modelTasks": [
+                    {
+                        "qualifiedName": "AssetRegistry.certification_jobs.INGEST_ALL.Site",
+                        "entity": "AssetRegistry.entities.Site.Site",
+                        "consolidatedDataEnrichmentEnabled": true,
+                        "consolidationEnabled": true,
+                        "matchEnabled": true,
+                        "postConsoValidationEnabled": true,
+                        "sourceDataEnrichmentEnabled": true,
+                        "sourceValidationEnabled": true
+                    },
+                    {
+                        "qualifiedName": "AssetRegistry.certification_jobs.INGEST_ALL.Asset",
+                        "entity": "AssetRegistry.entities.Asset.Asset",
+                        "consolidatedDataEnrichmentEnabled": true,
+                        "consolidationEnabled": true,
+                        "matchEnabled": true,
+                        "postConsoValidationEnabled": true,
+                        "sourceDataEnrichmentEnabled": true,
+                        "sourceValidationEnabled": true
+                    }
+                ]
+            }
+        ],
+        "modelPrivGrants": [
+            {
+                "qualifiedName": "AssetRegistry.data_product_priv_grants.AssetApprover",
+                "description": "Asset approver",
+                "label": "Asset approver",
+                "roleName": "AssetApprover",
+                "entityPrivGrants": [
+                    {
+                        "qualifiedName": "AssetRegistry.data_product_priv_grants.AssetApprover.Site",
+                        "entity": "AssetRegistry.entities.Site.Site",
+                        "checkoutAllowed": true,
+                        "createAllowed": true,
+                        "defaultAccessType": "READ_WRITE",
+                        "deleteAllowed": false,
+                        "exportAllowed": true,
+                        "removeAllowed": false
+                    },
+                    {
+                        "qualifiedName": "AssetRegistry.data_product_priv_grants.AssetApprover.Asset",
+                        "entity": "AssetRegistry.entities.Asset.Asset",
+                        "checkoutAllowed": true,
+                        "createAllowed": true,
+                        "defaultAccessType": "READ_WRITE",
+                        "deleteAllowed": false,
+                        "exportAllowed": true,
+                        "removeAllowed": false
+                    }
+                ]
+            },
+            {
+                "qualifiedName": "AssetRegistry.data_product_priv_grants.AssetManager",
+                "description": "Asset manager",
+                "label": "Asset manager",
+                "roleName": "AssetManager",
+                "entityPrivGrants": [
+                    {
+                        "qualifiedName": "AssetRegistry.data_product_priv_grants.AssetManager.Site",
+                        "entity": "AssetRegistry.entities.Site.Site",
+                        "checkoutAllowed": true,
+                        "createAllowed": true,
+                        "defaultAccessType": "READ_WRITE",
+                        "deleteAllowed": false,
+                        "exportAllowed": true,
+                        "removeAllowed": false
+                    },
+                    {
+                        "qualifiedName": "AssetRegistry.data_product_priv_grants.AssetManager.Asset",
+                        "entity": "AssetRegistry.entities.Asset.Asset",
+                        "checkoutAllowed": true,
+                        "createAllowed": true,
+                        "defaultAccessType": "READ_WRITE",
+                        "deleteAllowed": false,
+                        "exportAllowed": true,
+                        "removeAllowed": false
+                    }
+                ]
+            },
+            {
+                "qualifiedName": "AssetRegistry.data_product_priv_grants.AssetRequester",
+                "description": "Asset requester",
+                "label": "Asset requester",
+                "roleName": "AssetRequester",
+                "entityPrivGrants": [
+                    {
+                        "qualifiedName": "AssetRegistry.data_product_priv_grants.AssetRequester.Site",
+                        "entity": "AssetRegistry.entities.Site.Site",
+                        "checkoutAllowed": true,
+                        "createAllowed": true,
+                        "defaultAccessType": "READ_WRITE",
+                        "deleteAllowed": false,
+                        "exportAllowed": true,
+                        "removeAllowed": false
+                    },
+                    {
+                        "qualifiedName": "AssetRegistry.data_product_priv_grants.AssetRequester.Asset",
+                        "entity": "AssetRegistry.entities.Asset.Asset",
+                        "checkoutAllowed": true,
+                        "createAllowed": true,
+                        "defaultAccessType": "READ_WRITE",
+                        "deleteAllowed": false,
+                        "exportAllowed": true,
+                        "removeAllowed": false
+                    }
+                ]
+            },
+            {
+                "qualifiedName": "AssetRegistry.data_product_priv_grants.AssetSteward",
+                "allowApiPublishingAsUser": true,
+                "allowDataQualityDocumentation": true,
+                "allowEnrichmentDocumentation": true,
+                "description": "Asset steward",
+                "integrationWsRole": true,
+                "label": "Asset steward",
+                "roleName": "AssetSteward",
+                "entityPrivGrants": [
+                    {
+                        "qualifiedName": "AssetRegistry.data_product_priv_grants.AssetSteward.Site",
+                        "entity": "AssetRegistry.entities.Site.Site",
+                        "checkoutAllowed": true,
+                        "createAllowed": true,
+                        "defaultAccessType": "READ_WRITE",
+                        "deleteAllowed": false,
+                        "exportAllowed": true,
+                        "removeAllowed": false
+                    },
+                    {
+                        "qualifiedName": "AssetRegistry.data_product_priv_grants.AssetSteward.Asset",
+                        "entity": "AssetRegistry.entities.Asset.Asset",
+                        "checkoutAllowed": true,
+                        "createAllowed": true,
+                        "defaultAccessType": "READ_WRITE",
+                        "deleteAllowed": false,
+                        "exportAllowed": true,
+                        "removeAllowed": false
+                    }
+                ]
+            },
+            {
+                "qualifiedName": "AssetRegistry.data_product_priv_grants.AssetViewer",
+                "description": "Asset viewer",
+                "label": "Asset viewer",
+                "roleName": "AssetViewer",
+                "entityPrivGrants": [
+                    {
+                        "qualifiedName": "AssetRegistry.data_product_priv_grants.AssetViewer.Site",
+                        "entity": "AssetRegistry.entities.Site.Site",
+                        "checkoutAllowed": true,
+                        "createAllowed": false,
+                        "defaultAccessType": "READ",
+                        "deleteAllowed": false,
+                        "exportAllowed": true,
+                        "removeAllowed": false
+                    },
+                    {
+                        "qualifiedName": "AssetRegistry.data_product_priv_grants.AssetViewer.Asset",
+                        "entity": "AssetRegistry.entities.Asset.Asset",
+                        "checkoutAllowed": true,
+                        "createAllowed": false,
+                        "defaultAccessType": "READ",
+                        "deleteAllowed": false,
+                        "exportAllowed": true,
+                        "removeAllowed": false
+                    }
+                ]
+            }
+        ],
+        "namedQueries": [],
+        "publishers": [
+            {
+                "qualifiedName": "AssetRegistry.publishers.LEDGER",
+                "active": true,
+                "code": "LEDGER",
+                "label": "Fixed-asset ledger"
+            },
+            {
+                "qualifiedName": "AssetRegistry.publishers.MANUAL",
+                "active": true,
+                "code": "MANUAL",
+                "label": "Manual entry"
+            },
+            {
+                "qualifiedName": "AssetRegistry.publishers.SURVEY",
+                "active": true,
+                "code": "SURVEY",
+                "label": "Field survey"
+            }
+        ],
+        "referenceRels": [
+            {
+                "qualifiedName": "AssetRegistry.references.AssetHasSite",
+                "brokenValidationLabel": "",
+                "deletePropagation": "RESTRICT",
+                "fromEntity": "AssetRegistry.entities.Asset.Asset",
+                "fromRoleName": "Assets",
+                "mandatoryValidationLabel": "",
+                "oneToMany": false,
+                "physicalName": "ASSETHASSITE",
+                "splitDuplicatePropagation": "NONE",
+                "toEntity": "AssetRegistry.entities.Site.Site",
+                "toRoleName": "Site",
+                "toRolePhysicalName": "SITE_CODE",
+                "validationScope": "PRE_CONSO",
+                "description": "Site where the asset is installed.",
+                "fromRoleLabel": "Asset",
+                "fromRolePluralLabel": "Assets",
+                "label": "Asset - Site",
+                "toRoleLabel": "Site",
+                "foreignAttribute": {
+                    "qualifiedName": "AssetRegistry.references.AssetHasSite.Site",
+                    "_type": "ForeignAttribute",
+                    "physicalName": "SITE_CODE",
+                    "entity": "AssetRegistry.entities.Asset.Asset",
+                    "label": "Site",
+                    "searchable": true
+                }
+            },
+            {
+                "qualifiedName": "AssetRegistry.references.SiteHasParent",
+                "brokenValidationLabel": "",
+                "deletePropagation": "RESTRICT",
+                "fromEntity": "AssetRegistry.entities.Site.Site",
+                "fromRoleName": "ChildSites",
+                "mandatoryValidationLabel": "",
+                "oneToMany": false,
+                "physicalName": "SITEHASPARENT",
+                "splitDuplicatePropagation": "NONE",
+                "toEntity": "AssetRegistry.entities.Site.Site",
+                "toRoleName": "ParentSite",
+                "toRolePhysicalName": "PARENT_SITE",
+                "validationScope": "PRE_CONSO",
+                "description": "Parent site in the site hierarchy. An empty parent marks a root site.",
+                "fromRoleLabel": "Child site",
+                "fromRolePluralLabel": "Child sites",
+                "label": "Site - Parent site",
+                "toRoleLabel": "Parent site",
+                "foreignAttribute": {
+                    "qualifiedName": "AssetRegistry.references.SiteHasParent.ParentSite",
+                    "_type": "ForeignAttribute",
+                    "physicalName": "PARENT_SITE",
+                    "entity": "AssetRegistry.entities.Site.Site",
+                    "label": "Parent site",
+                    "searchable": true
+                }
+            }
+        ],
+        "userDefinedTypes": [],
+        "workflows": [
+            {
+                "qualifiedName": "AssetRegistry.workflows.AssetChangeApproval",
+                "generalProperties": {
+                    "attachmentMaxFileCount": 5,
+                    "attachmentMaxFileSize": 10000,
+                    "attachmentMimeTypes": "*"
+                },
+                "label": "Asset change approval (four-eyes)",
+                "retentionPolicy": {
+                    "retentionTimeUnit": "DAYS",
+                    "retentionType": "FOREVER"
+                },
+                "workflowAdminRole": "AssetSteward",
+                "rootEntities": [
+                    {
+                        "qualifiedName": "AssetRegistry.workflows.AssetChangeApproval.Asset",
+                        "cardinality": "SINGLE_RECORD",
+                        "entity": "AssetRegistry.entities.Asset.Asset",
+                        "semQLAlias": "Asset",
+                        "childEntities": [],
+                        "displayCard": "AssetRegistry.entities.Asset.display_cards.AssetDisplayCard"
+                    }
+                ],
+                "notifications": {
+                    "workflowAdminOnDueDate": false
+                },
+                "steps": [
+                    {
+                        "qualifiedName": "AssetRegistry.workflows.AssetChangeApproval.Start",
+                        "_type": "StartEvent",
+                        "defaultPriority": "NORMAL",
+                        "position": {
+                            "x": -640,
+                            "y": 0
+                        },
+                        "label": "Request a change",
+                        "transition": {
+                            "qualifiedName": "AssetRegistry.workflows.AssetChangeApproval.Start.outgoing",
+                            "_type": "StartEventTransition",
+                            "bendPoints": [],
+                            "toStep": "AssetRegistry.workflows.AssetChangeApproval.Propose"
+                        },
+                        "startupContext": {
+                            "contextType": "START_FROM_SELECTION",
+                            "selectionSourceType": "GOLDEN_DATA",
+                            "authoredEntity": "AssetRegistry.entities.Asset.Asset",
+                            "conditionOnSelection": "1=1"
+                        },
+                        "initiatorRequiredRole": "AssetRequester",
+                        "startupParameters": {
+                            "attachmentParamRequired": false,
+                            "attachmentParamSupported": false,
+                            "commentParamRequired": false,
+                            "commentParamSupported": true,
+                            "descriptionParamSupported": false,
+                            "dueDateParamRequired": false,
+                            "dueDateParamSupported": false,
+                            "nextTaskAssigneeRequired": false,
+                            "nextTaskAssigneeSupported": false,
+                            "priorityParamSupported": true,
+                            "showWaitDialog": true
+                        }
+                    },
+                    {
+                        "qualifiedName": "AssetRegistry.workflows.AssetChangeApproval.Propose",
+                        "_type": "UserTask",
+                        "assigneeCanRelease": true,
+                        "notificationsOnTaskAssignment": {
+                            "toAssignee": true,
+                            "toCandidates": true
+                        },
+                        "notificationsOnTaskExpiration": {
+                            "taskMaxDuration": 0,
+                            "toAdmin": false,
+                            "toCandidatesOrAssignee": false,
+                            "toRole": ""
+                        },
+                        "notificationsOnWorkflowDueDate": {
+                            "toCandidatesOrAssignee": false
+                        },
+                        "label": "Propose the change",
+                        "myTasksConfiguration": {
+                            "collection": "AssetRegistry.entities.Asset.collection_views.AssetCollectionView"
+                        },
+                        "position": {
+                            "x": -420,
+                            "y": 0
+                        },
+                        "taskType": "DATA_AUTHORING",
+                        "application": "AssetRegistry.applications.AssetRegistry",
+                        "assigneeRequiredRole": "AssetRequester",
+                        "entity": "AssetRegistry.entities.Asset.Asset",
+                        "icon": "images://mdi/clipboard-check-outline.svg",
+                        "stepper": "AssetRegistry.entities.Asset.steppers.AuthorAsset",
+                        "transitions": [
+                            {
+                                "qualifiedName": "AssetRegistry.workflows.AssetChangeApproval.Propose.Submit",
+                                "_type": "UserTaskTransition",
+                                "behaviorOnTransition": "KEEP_DATA",
+                                "label": "Submit for approval",
+                                "showWaitDialog": true,
+                                "transitionParameters": {
+                                    "nextTaskAssigneeSupported": false,
+                                    "nextTaskAssigneeRequired": false,
+                                    "descriptionParamSupported": false,
+                                    "commentParamSupported": true,
+                                    "commentParamRequired": false,
+                                    "priorityParamSupported": false,
+                                    "dueDateParamSupported": false,
+                                    "dueDateParamRequired": false,
+                                    "attachmentParamSupported": false,
+                                    "attachmentParamRequired": false
+                                },
+                                "userTaskCompletionRequired": true,
+                                "bendPoints": [],
+                                "toStep": "AssetRegistry.workflows.AssetChangeApproval.Route",
+                                "validations": [
+                                    {
+                                        "_type": "UserTaskTransitionValidation",
+                                        "validationBehavior": "BLOCK",
+                                        "validator": "AssetRegistry.entities.Asset.validations.NameOrSerial",
+                                        "type": "CHECK"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "qualifiedName": "AssetRegistry.workflows.AssetChangeApproval.Route",
+                        "_type": "Router",
+                        "label": "High priority?",
+                        "position": {
+                            "x": -200,
+                            "y": 0
+                        },
+                        "routes": [
+                            {
+                                "qualifiedName": "AssetRegistry.workflows.AssetChangeApproval.Route.HighPriority",
+                                "_type": "Route",
+                                "index": 0,
+                                "label": "High priority",
+                                "bendPoints": [],
+                                "condition": "WorkflowInstance.Priority = 'HIGH'",
+                                "toStep": "AssetRegistry.workflows.AssetChangeApproval.ManagerApproval"
+                            },
+                            {
+                                "qualifiedName": "AssetRegistry.workflows.AssetChangeApproval.Route.Standard",
+                                "_type": "Route",
+                                "index": 1,
+                                "label": "Standard",
+                                "bendPoints": [],
+                                "toStep": "AssetRegistry.workflows.AssetChangeApproval.Approval"
+                            }
+                        ]
+                    },
+                    {
+                        "qualifiedName": "AssetRegistry.workflows.AssetChangeApproval.ManagerApproval",
+                        "_type": "UserTask",
+                        "assigneeCanRelease": true,
+                        "notificationsOnTaskAssignment": {
+                            "toAssignee": true,
+                            "toCandidates": true
+                        },
+                        "notificationsOnTaskExpiration": {
+                            "taskMaxDuration": 0,
+                            "toAdmin": false,
+                            "toCandidatesOrAssignee": false,
+                            "toRole": ""
+                        },
+                        "notificationsOnWorkflowDueDate": {
+                            "toCandidatesOrAssignee": false
+                        },
+                        "label": "Manager approval",
+                        "myTasksConfiguration": {
+                            "collection": "AssetRegistry.entities.Asset.collection_views.AssetCollectionView"
+                        },
+                        "position": {
+                            "x": -20,
+                            "y": -160
+                        },
+                        "taskType": "DATA_AUTHORING",
+                        "application": "AssetRegistry.applications.AssetRegistry",
+                        "assigneeRequiredRole": "AssetManager",
+                        "entity": "AssetRegistry.entities.Asset.Asset",
+                        "icon": "images://mdi/clipboard-check-outline.svg",
+                        "stepper": "AssetRegistry.entities.Asset.steppers.AuthorAsset",
+                        "transitions": [
+                            {
+                                "qualifiedName": "AssetRegistry.workflows.AssetChangeApproval.ManagerApproval.ManagerApprove",
+                                "_type": "UserTaskTransition",
+                                "behaviorOnTransition": "KEEP_DATA",
+                                "label": "Approve",
+                                "showWaitDialog": true,
+                                "transitionParameters": {
+                                    "nextTaskAssigneeSupported": false,
+                                    "nextTaskAssigneeRequired": false,
+                                    "descriptionParamSupported": false,
+                                    "commentParamSupported": true,
+                                    "commentParamRequired": false,
+                                    "priorityParamSupported": false,
+                                    "dueDateParamSupported": false,
+                                    "dueDateParamRequired": false,
+                                    "attachmentParamSupported": false,
+                                    "attachmentParamRequired": false
+                                },
+                                "userTaskCompletionRequired": true,
+                                "bendPoints": [],
+                                "toStep": "AssetRegistry.workflows.AssetChangeApproval.Approval",
+                                "validations": []
+                            },
+                            {
+                                "qualifiedName": "AssetRegistry.workflows.AssetChangeApproval.ManagerApproval.ManagerReject",
+                                "_type": "UserTaskTransition",
+                                "behaviorOnTransition": "REVERT_DATA",
+                                "label": "Reject",
+                                "showWaitDialog": true,
+                                "transitionParameters": {
+                                    "nextTaskAssigneeSupported": false,
+                                    "nextTaskAssigneeRequired": false,
+                                    "descriptionParamSupported": false,
+                                    "commentParamSupported": true,
+                                    "commentParamRequired": false,
+                                    "priorityParamSupported": false,
+                                    "dueDateParamSupported": false,
+                                    "dueDateParamRequired": false,
+                                    "attachmentParamSupported": false,
+                                    "attachmentParamRequired": false
+                                },
+                                "userTaskCompletionRequired": true,
+                                "bendPoints": [],
+                                "toStep": "AssetRegistry.workflows.AssetChangeApproval.NotifyRejected",
+                                "validations": []
+                            }
+                        ]
+                    },
+                    {
+                        "qualifiedName": "AssetRegistry.workflows.AssetChangeApproval.Approval",
+                        "_type": "UserTask",
+                        "assigneeCanRelease": true,
+                        "notificationsOnTaskAssignment": {
+                            "toAssignee": true,
+                            "toCandidates": true
+                        },
+                        "notificationsOnTaskExpiration": {
+                            "taskMaxDuration": 0,
+                            "toAdmin": false,
+                            "toCandidatesOrAssignee": false,
+                            "toRole": ""
+                        },
+                        "notificationsOnWorkflowDueDate": {
+                            "toCandidatesOrAssignee": false
+                        },
+                        "label": "Approval (four-eyes)",
+                        "myTasksConfiguration": {
+                            "collection": "AssetRegistry.entities.Asset.collection_views.AssetCollectionView"
+                        },
+                        "position": {
+                            "x": 160,
+                            "y": 0
+                        },
+                        "taskType": "DATA_AUTHORING",
+                        "application": "AssetRegistry.applications.AssetRegistry",
+                        "assigneeRequiredRole": "AssetApprover",
+                        "entity": "AssetRegistry.entities.Asset.Asset",
+                        "icon": "images://mdi/clipboard-check-outline.svg",
+                        "stepper": "AssetRegistry.entities.Asset.steppers.AuthorAsset",
+                        "transitions": [
+                            {
+                                "qualifiedName": "AssetRegistry.workflows.AssetChangeApproval.Approval.Approve",
+                                "_type": "UserTaskTransition",
+                                "behaviorOnTransition": "KEEP_DATA",
+                                "label": "Approve",
+                                "showWaitDialog": true,
+                                "transitionParameters": {
+                                    "nextTaskAssigneeSupported": false,
+                                    "nextTaskAssigneeRequired": false,
+                                    "descriptionParamSupported": false,
+                                    "commentParamSupported": true,
+                                    "commentParamRequired": false,
+                                    "priorityParamSupported": false,
+                                    "dueDateParamSupported": false,
+                                    "dueDateParamRequired": false,
+                                    "attachmentParamSupported": false,
+                                    "attachmentParamRequired": false
+                                },
+                                "userTaskCompletionRequired": true,
+                                "bendPoints": [],
+                                "toStep": "AssetRegistry.workflows.AssetChangeApproval.Apply",
+                                "validations": [
+                                    {
+                                        "_type": "UserTaskTransitionValidation",
+                                        "validationBehavior": "BLOCK",
+                                        "type": "DETECT_DUPS",
+                                        "matcher": "AssetRegistry.entities.Asset.Asset.AssetMatcher"
+                                    }
+                                ]
+                            },
+                            {
+                                "qualifiedName": "AssetRegistry.workflows.AssetChangeApproval.Approval.Reject",
+                                "_type": "UserTaskTransition",
+                                "behaviorOnTransition": "REVERT_DATA",
+                                "label": "Reject",
+                                "showWaitDialog": true,
+                                "transitionParameters": {
+                                    "nextTaskAssigneeSupported": false,
+                                    "nextTaskAssigneeRequired": false,
+                                    "descriptionParamSupported": false,
+                                    "commentParamSupported": true,
+                                    "commentParamRequired": false,
+                                    "priorityParamSupported": false,
+                                    "dueDateParamSupported": false,
+                                    "dueDateParamRequired": false,
+                                    "attachmentParamSupported": false,
+                                    "attachmentParamRequired": false
+                                },
+                                "userTaskCompletionRequired": true,
+                                "bendPoints": [],
+                                "toStep": "AssetRegistry.workflows.AssetChangeApproval.NotifyRejected",
+                                "validations": []
+                            }
+                        ]
+                    },
+                    {
+                        "qualifiedName": "AssetRegistry.workflows.AssetChangeApproval.NotifyRejected",
+                        "_type": "Automation",
+                        "label": "Tell the requester",
+                        "position": {
+                            "x": 400,
+                            "y": 160
+                        },
+                        "transition": {
+                            "qualifiedName": "AssetRegistry.workflows.AssetChangeApproval.NotifyRejected.outgoing",
+                            "_type": "AutomationTransition",
+                            "bendPoints": [],
+                            "label": "Outgoing",
+                            "toStep": "AssetRegistry.workflows.AssetChangeApproval.End"
+                        },
+                        "contentType": "HTML_PREFORMATTED",
+                        "failOnError": false,
+                        "recipientMaxCount": 10,
+                        "application": "AssetRegistry.applications.AssetRegistry",
+                        "body": "Your asset change request was rejected. No change was applied.",
+                        "subject": "Asset change request rejected",
+                        "type": "EMAIL",
+                        "to": [
+                            {
+                                "qualifiedName": "AssetRegistry.workflows.AssetChangeApproval.NotifyRejected.Initiator",
+                                "sourceType": "SEMQL_USERNAMES",
+                                "semqlValue": "WorkflowInstance.InitiatorName"
+                            }
+                        ],
+                        "customParameters": [
+                            {
+                                "qualifiedName": "AssetRegistry.workflows.AssetChangeApproval.NotifyRejected.Requester",
+                                "parameterType": "SEMQL",
+                                "expression": "WorkflowInstance.InitiatorName"
+                            },
+                            {
+                                "qualifiedName": "AssetRegistry.workflows.AssetChangeApproval.NotifyRejected.RejectedAsset",
+                                "parameterType": "CURRENT_DATASET_AS_CHIPS",
+                                "rootEntity": "AssetRegistry.workflows.AssetChangeApproval.Asset"
+                            }
+                        ]
+                    },
+                    {
+                        "qualifiedName": "AssetRegistry.workflows.AssetChangeApproval.Apply",
+                        "_type": "Automation",
+                        "label": "Apply the change",
+                        "position": {
+                            "x": 400,
+                            "y": 0
+                        },
+                        "transition": {
+                            "qualifiedName": "AssetRegistry.workflows.AssetChangeApproval.Apply.outgoing",
+                            "_type": "AutomationTransition",
+                            "bendPoints": [],
+                            "label": "Outgoing",
+                            "toStep": "AssetRegistry.workflows.AssetChangeApproval.End"
+                        },
+                        "integrationJob": "AssetRegistry.certification_jobs.INGEST_ALL",
+                        "submitUserExpression": "WorkflowInstance.InitiatorName",
+                        "type": "SUBMIT"
+                    },
+                    {
+                        "qualifiedName": "AssetRegistry.workflows.AssetChangeApproval.End",
+                        "_type": "EndEvent",
+                        "position": {
+                            "x": 640,
+                            "y": 0
+                        }
+                    }
+                ]
+            },
+            {
+                "qualifiedName": "AssetRegistry.workflows.AssetJointReview",
+                "generalProperties": {
+                    "attachmentMaxFileCount": 5,
+                    "attachmentMaxFileSize": 10000,
+                    "attachmentMimeTypes": "*"
+                },
+                "label": "Asset joint review (parallel)",
+                "retentionPolicy": {
+                    "retentionTimeUnit": "DAYS",
+                    "retentionType": "FOREVER"
+                },
+                "workflowAdminRole": "AssetSteward",
+                "rootEntities": [
+                    {
+                        "qualifiedName": "AssetRegistry.workflows.AssetJointReview.Asset",
+                        "cardinality": "SINGLE_RECORD",
+                        "entity": "AssetRegistry.entities.Asset.Asset",
+                        "semQLAlias": "Asset",
+                        "childEntities": [],
+                        "displayCard": "AssetRegistry.entities.Asset.display_cards.AssetDisplayCard"
+                    }
+                ],
+                "notifications": {
+                    "workflowAdminOnDueDate": false
+                },
+                "steps": [
+                    {
+                        "qualifiedName": "AssetRegistry.workflows.AssetJointReview.Start",
+                        "_type": "StartEvent",
+                        "defaultPriority": "NORMAL",
+                        "position": {
+                            "x": -640,
+                            "y": 0
+                        },
+                        "label": "Start a joint review",
+                        "transition": {
+                            "qualifiedName": "AssetRegistry.workflows.AssetJointReview.Start.outgoing",
+                            "_type": "StartEventTransition",
+                            "bendPoints": [],
+                            "toStep": "AssetRegistry.workflows.AssetJointReview.Reviews"
+                        },
+                        "startupContext": {
+                            "contextType": "START_FROM_SELECTION",
+                            "selectionSourceType": "GOLDEN_DATA",
+                            "authoredEntity": "AssetRegistry.entities.Asset.Asset",
+                            "conditionOnSelection": "1=1"
+                        },
+                        "initiatorRequiredRole": "AssetRequester",
+                        "startupParameters": {
+                            "attachmentParamRequired": false,
+                            "attachmentParamSupported": false,
+                            "commentParamRequired": false,
+                            "commentParamSupported": true,
+                            "descriptionParamSupported": false,
+                            "dueDateParamRequired": false,
+                            "dueDateParamSupported": false,
+                            "nextTaskAssigneeRequired": false,
+                            "nextTaskAssigneeSupported": false,
+                            "priorityParamSupported": true,
+                            "showWaitDialog": true
+                        }
+                    },
+                    {
+                        "qualifiedName": "AssetRegistry.workflows.AssetJointReview.Reviews",
+                        "_type": "ParallelBlock",
+                        "label": "Finance and field reviews",
+                        "position": {
+                            "x": -300,
+                            "y": 0
+                        },
+                        "branches": [
+                            {
+                                "qualifiedName": "AssetRegistry.workflows.AssetJointReview.Reviews.FinanceBranch",
+                                "index": 0,
+                                "label": "Finance review",
+                                "steps": [
+                                    {
+                                        "qualifiedName": "AssetRegistry.workflows.AssetJointReview.Reviews.FinanceBranch.FinanceStart",
+                                        "_type": "BranchStartEvent",
+                                        "position": {
+                                            "x": -60,
+                                            "y": -120
+                                        },
+                                        "transition": {
+                                            "qualifiedName": "AssetRegistry.workflows.AssetJointReview.Reviews.FinanceBranch.FinanceStart.outgoing",
+                                            "_type": "StartEventTransition",
+                                            "bendPoints": [],
+                                            "toStep": "AssetRegistry.workflows.AssetJointReview.Reviews.FinanceBranch.FinanceReview"
+                                        }
+                                    },
+                                    {
+                                        "qualifiedName": "AssetRegistry.workflows.AssetJointReview.Reviews.FinanceBranch.FinanceReview",
+                                        "_type": "UserTask",
+                                        "assigneeCanRelease": true,
+                                        "notificationsOnTaskAssignment": {
+                                            "toAssignee": true,
+                                            "toCandidates": true
+                                        },
+                                        "notificationsOnTaskExpiration": {
+                                            "taskMaxDuration": 0,
+                                            "toAdmin": false,
+                                            "toCandidatesOrAssignee": false,
+                                            "toRole": ""
+                                        },
+                                        "notificationsOnWorkflowDueDate": {
+                                            "toCandidatesOrAssignee": false
+                                        },
+                                        "label": "Finance review",
+                                        "myTasksConfiguration": {
+                                            "collection": "AssetRegistry.entities.Asset.collection_views.AssetCollectionView"
+                                        },
+                                        "position": {
+                                            "x": 240,
+                                            "y": -120
+                                        },
+                                        "taskType": "DATA_AUTHORING",
+                                        "application": "AssetRegistry.applications.AssetRegistry",
+                                        "assigneeRequiredRole": "AssetApprover",
+                                        "entity": "AssetRegistry.entities.Asset.Asset",
+                                        "icon": "images://mdi/clipboard-check-outline.svg",
+                                        "stepper": "AssetRegistry.entities.Asset.steppers.AuthorAsset",
+                                        "transitions": [
+                                            {
+                                                "qualifiedName": "AssetRegistry.workflows.AssetJointReview.Reviews.FinanceBranch.FinanceReview.Done",
+                                                "_type": "UserTaskTransition",
+                                                "behaviorOnTransition": "KEEP_DATA",
+                                                "label": "Review done",
+                                                "showWaitDialog": true,
+                                                "transitionParameters": {
+                                                    "nextTaskAssigneeSupported": false,
+                                                    "nextTaskAssigneeRequired": false,
+                                                    "descriptionParamSupported": false,
+                                                    "commentParamSupported": true,
+                                                    "commentParamRequired": false,
+                                                    "priorityParamSupported": false,
+                                                    "dueDateParamSupported": false,
+                                                    "dueDateParamRequired": false,
+                                                    "attachmentParamSupported": false,
+                                                    "attachmentParamRequired": false
+                                                },
+                                                "userTaskCompletionRequired": true,
+                                                "bendPoints": [],
+                                                "toStep": "AssetRegistry.workflows.AssetJointReview.Reviews.FinanceBranch.FinanceEnd",
+                                                "validations": []
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "qualifiedName": "AssetRegistry.workflows.AssetJointReview.Reviews.FinanceBranch.FinanceEnd",
+                                        "_type": "BranchEndEvent",
+                                        "position": {
+                                            "x": 420,
+                                            "y": -120
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "qualifiedName": "AssetRegistry.workflows.AssetJointReview.Reviews.FieldBranch",
+                                "index": 1,
+                                "label": "Field review",
+                                "steps": [
+                                    {
+                                        "qualifiedName": "AssetRegistry.workflows.AssetJointReview.Reviews.FieldBranch.FieldStart",
+                                        "_type": "BranchStartEvent",
+                                        "position": {
+                                            "x": -60,
+                                            "y": 120
+                                        },
+                                        "transition": {
+                                            "qualifiedName": "AssetRegistry.workflows.AssetJointReview.Reviews.FieldBranch.FieldStart.outgoing",
+                                            "_type": "StartEventTransition",
+                                            "bendPoints": [],
+                                            "toStep": "AssetRegistry.workflows.AssetJointReview.Reviews.FieldBranch.FieldReview"
+                                        }
+                                    },
+                                    {
+                                        "qualifiedName": "AssetRegistry.workflows.AssetJointReview.Reviews.FieldBranch.FieldReview",
+                                        "_type": "UserTask",
+                                        "assigneeCanRelease": true,
+                                        "notificationsOnTaskAssignment": {
+                                            "toAssignee": true,
+                                            "toCandidates": true
+                                        },
+                                        "notificationsOnTaskExpiration": {
+                                            "taskMaxDuration": 0,
+                                            "toAdmin": false,
+                                            "toCandidatesOrAssignee": false,
+                                            "toRole": ""
+                                        },
+                                        "notificationsOnWorkflowDueDate": {
+                                            "toCandidatesOrAssignee": false
+                                        },
+                                        "label": "Field review",
+                                        "myTasksConfiguration": {
+                                            "collection": "AssetRegistry.entities.Asset.collection_views.AssetCollectionView"
+                                        },
+                                        "position": {
+                                            "x": 240,
+                                            "y": 120
+                                        },
+                                        "taskType": "DATA_AUTHORING",
+                                        "application": "AssetRegistry.applications.AssetRegistry",
+                                        "assigneeRequiredRole": "AssetSteward",
+                                        "entity": "AssetRegistry.entities.Asset.Asset",
+                                        "icon": "images://mdi/clipboard-check-outline.svg",
+                                        "stepper": "AssetRegistry.entities.Asset.steppers.AuthorAsset",
+                                        "transitions": [
+                                            {
+                                                "qualifiedName": "AssetRegistry.workflows.AssetJointReview.Reviews.FieldBranch.FieldReview.Done",
+                                                "_type": "UserTaskTransition",
+                                                "behaviorOnTransition": "KEEP_DATA",
+                                                "label": "Review done",
+                                                "showWaitDialog": true,
+                                                "transitionParameters": {
+                                                    "nextTaskAssigneeSupported": false,
+                                                    "nextTaskAssigneeRequired": false,
+                                                    "descriptionParamSupported": false,
+                                                    "commentParamSupported": true,
+                                                    "commentParamRequired": false,
+                                                    "priorityParamSupported": false,
+                                                    "dueDateParamSupported": false,
+                                                    "dueDateParamRequired": false,
+                                                    "attachmentParamSupported": false,
+                                                    "attachmentParamRequired": false
+                                                },
+                                                "userTaskCompletionRequired": true,
+                                                "bendPoints": [],
+                                                "toStep": "AssetRegistry.workflows.AssetJointReview.Reviews.FieldBranch.FieldEnd",
+                                                "validations": []
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "qualifiedName": "AssetRegistry.workflows.AssetJointReview.Reviews.FieldBranch.FieldEnd",
+                                        "_type": "BranchEndEvent",
+                                        "position": {
+                                            "x": 420,
+                                            "y": 120
+                                        }
+                                    }
+                                ]
+                            }
+                        ],
+                        "transition": {
+                            "qualifiedName": "AssetRegistry.workflows.AssetJointReview.Reviews.outgoing",
+                            "_type": "ParallelBlockTransition",
+                            "bendPoints": [],
+                            "toStep": "AssetRegistry.workflows.AssetJointReview.Apply"
+                        }
+                    },
+                    {
+                        "qualifiedName": "AssetRegistry.workflows.AssetJointReview.Apply",
+                        "_type": "Automation",
+                        "label": "Apply the change",
+                        "position": {
+                            "x": 600,
+                            "y": 0
+                        },
+                        "transition": {
+                            "qualifiedName": "AssetRegistry.workflows.AssetJointReview.Apply.outgoing",
+                            "_type": "AutomationTransition",
+                            "bendPoints": [],
+                            "label": "Outgoing",
+                            "toStep": "AssetRegistry.workflows.AssetJointReview.End"
+                        },
+                        "integrationJob": "AssetRegistry.certification_jobs.INGEST_ALL",
+                        "submitUserExpression": "WorkflowInstance.InitiatorName",
+                        "type": "SUBMIT"
+                    },
+                    {
+                        "qualifiedName": "AssetRegistry.workflows.AssetJointReview.End",
+                        "_type": "EndEvent",
+                        "position": {
+                            "x": 840,
+                            "y": 0
+                        }
+                    }
+                ]
+            }
+        ],
+        "entities": [
+            {
+                "qualifiedName": "AssetRegistry.entities.Site.Site",
+                "dataEntryAllowed": true,
+                "historizeGolden": false,
+                "historizeMaster": false,
+                "description": "Location where assets are installed. Sites form a hierarchy (region, plant, building).",
+                "enableDelete": true,
+                "entityType": "BASIC",
+                "iconUrl": "images://mdi/map-marker.svg",
+                "label": "Site",
+                "physicalTableName": "SITE",
+                "pluralLabel": "Sites",
+                "pkAttributes": [
+                    {
+                        "qualifiedName": "AssetRegistry.entities.Site.Site.SiteCode",
+                        "_type": "PKAttribute",
+                        "abstractAtomicType": "String",
+                        "goldenAttribute": true,
+                        "i18ned": false,
+                        "mandatory": true,
+                        "multiValued": false,
+                        "physicalColName": "SITECODE",
+                        "valueSeparator": "",
+                        "description": "Unique code of the site.",
+                        "idGenerationType": "MANUAL",
+                        "label": "Site code",
+                        "length": 20,
+                        "searchable": true
+                    }
+                ],
+                "atomicAttributes": [
+                    {
+                        "qualifiedName": "AssetRegistry.entities.Site.Site.SiteName",
+                        "_type": "AtomicAttribute",
+                        "abstractAtomicType": "String",
+                        "goldenAttribute": true,
+                        "i18ned": false,
+                        "lovValidationScope": "NONE",
+                        "mandatory": true,
+                        "mandatoryValidationLabel": "",
+                        "mandatoryValidationScope": "PRE_CONSO",
+                        "multiValued": false,
+                        "physicalColName": "SITENAME",
+                        "valueSeparator": "",
+                        "description": "Business name of the site.",
+                        "label": "Site name",
+                        "length": 100,
+                        "searchable": true
+                    },
+                    {
+                        "qualifiedName": "AssetRegistry.entities.Site.Site.SiteType",
+                        "_type": "AtomicAttribute",
+                        "abstractAtomicType": "String",
+                        "goldenAttribute": true,
+                        "i18ned": false,
+                        "lovValidationScope": "NONE",
+                        "mandatory": false,
+                        "mandatoryValidationLabel": "",
+                        "mandatoryValidationScope": "NONE",
+                        "multiValued": false,
+                        "physicalColName": "SITETYPE",
+                        "valueSeparator": "",
+                        "description": "Level of the site in the hierarchy (REGION, PLANT, BUILDING).",
+                        "label": "Site type",
+                        "length": 20,
+                        "searchable": true
+                    }
+                ],
+                "complexAttributes": [],
+                "abstractRowCheckConstraints": [],
+                "actionSets": [
+                    {
+                        "qualifiedName": "AssetRegistry.entities.Site.action_sets.SiteActionSet",
+                        "defaultActionSet": true,
+                        "description": "",
+                        "label": "Site actions",
+                        "actions": [
+                            {
+                                "qualifiedName": "AssetRegistry.entities.Site.action_sets.SiteActionSet.Create",
+                                "_type": "CreateAction",
+                                "description": "",
+                                "label": "Create",
+                                "useCustomLabel": true,
+                                "waitDialogEnabled": false,
+                                "allowOtherPublishers": true,
+                                "createdRecordType": "GOLDEN",
+                                "createMultiple": false,
+                                "stepper": "AssetRegistry.entities.Site.steppers.AuthorSite"
+                            },
+                            {
+                                "qualifiedName": "AssetRegistry.entities.Site.action_sets.SiteActionSet.Edit",
+                                "_type": "EditAction",
+                                "description": "",
+                                "label": "Edit",
+                                "useCustomLabel": true,
+                                "waitDialogEnabled": false,
+                                "multipleSelectionAllowed": true,
+                                "availableForErrorData": false,
+                                "availableForGoldenData": true,
+                                "availableForMasterData": false,
+                                "stepper": "AssetRegistry.entities.Site.steppers.AuthorSite"
+                            },
+                            {
+                                "qualifiedName": "AssetRegistry.entities.Site.action_sets.SiteActionSet.Export",
+                                "_type": "ExportAction",
+                                "description": "",
+                                "label": "Export",
+                                "useCustomLabel": true,
+                                "waitDialogEnabled": false
+                            }
+                        ]
+                    }
+                ],
+                "businessObjectViews": [
+                    {
+                        "qualifiedName": "AssetRegistry.entities.Site.business_views.SiteBusinessView",
+                        "displayRootNodeAs": "ICON_LABEL",
+                        "enableHierarchyView": true,
+                        "filter": "ParentSite.SiteCode IS NULL",
+                        "rootBoViewEntity": "AssetRegistry.entities.Site.business_views.SiteBusinessView.Site",
+                        "rootDescription": "",
+                        "rootLabel": "Sites",
+                        "rootPluralLabel": "Sites",
+                        "useHierarchyOnOpen": true,
+                        "visible": true,
+                        "label": "Site hierarchy",
+                        "boViewEntities": [
+                            {
+                                "qualifiedName": "AssetRegistry.entities.Site.business_views.SiteBusinessView.Site",
+                                "collection": "AssetRegistry.entities.Site.collection_views.SiteCollectionView",
+                                "displayRecordCount": "ALWAYS",
+                                "enableUserDefinedSort": true,
+                                "entity": "AssetRegistry.entities.Site.Site",
+                                "form": "AssetRegistry.entities.Site.forms.SiteForm",
+                                "gridAllowed": false,
+                                "listAllowed": true,
+                                "outlineVisible": false,
+                                "overrideDefaultSort": false,
+                                "sortExpression": "",
+                                "tableAllowed": true,
+                                "actionSet": "AssetRegistry.entities.Site.action_sets.SiteActionSet",
+                                "businessEntitySearchConfigs": [
+                                    {
+                                        "qualifiedName": "AssetRegistry.entities.Site.business_views.SiteBusinessView.Site.TextConfig",
+                                        "searchTypeConfig": {
+                                            "searchType": "TEXT"
+                                        }
+                                    }
+                                ],
+                                "displayCard": "AssetRegistry.entities.Site.display_cards.SiteDisplayCard",
+                                "transitions": [
+                                    {
+                                        "qualifiedName": "AssetRegistry.entities.Site.business_views.SiteBusinessView.Site.ChildSitesTree",
+                                        "enableHierarchyInterpreter": "SEMQL",
+                                        "expandHierarchyByDefault": true,
+                                        "filter": "1 = 1",
+                                        "targetBoViewEntity": "AssetRegistry.entities.Site.business_views.SiteBusinessView.Site",
+                                        "transitionPath": "ChildSites",
+                                        "useCustomLabel": true,
+                                        "displayFormTabAs": "ICON_LABEL",
+                                        "displayTransitionNodeAs": "ICON_LABEL",
+                                        "enableHierarchy": "any ChildSites has (1=1)",
+                                        "iconUrl": "images://mdi/map-marker.svg",
+                                        "label": "Child sites",
+                                        "pluralLabel": "Child sites",
+                                        "transitionType": "FULLY_QUALIFIED",
+                                        "transitionVisible": "0",
+                                        "transitionVisibleInterpreter": "LITERAL",
+                                        "visibleInFormTabCondition": "any ChildSites has (1=1)"
+                                    },
+                                    {
+                                        "qualifiedName": "AssetRegistry.entities.Site.business_views.SiteBusinessView.Site.InstalledAssets",
+                                        "enableHierarchyInterpreter": "LITERAL",
+                                        "expandHierarchyByDefault": false,
+                                        "filter": "1 = 1",
+                                        "targetBoViewEntity": "AssetRegistry.entities.Site.business_views.SiteBusinessView.Site.InstalledAssets.SiteAsset",
+                                        "transitionPath": "Assets",
+                                        "useCustomLabel": true,
+                                        "displayFormTabAs": "ICON_LABEL",
+                                        "displayTransitionNodeAs": "ICON_LABEL",
+                                        "iconUrl": "images://mdi/cog.svg",
+                                        "label": "Installed assets",
+                                        "pluralLabel": "Installed assets",
+                                        "transitionType": "FULLY_QUALIFIED",
+                                        "visibleInFormTabCondition": "any Assets has (1=1)"
+                                    }
+                                ]
+                            },
+                            {
+                                "qualifiedName": "AssetRegistry.entities.Site.business_views.SiteBusinessView.Site.InstalledAssets.SiteAsset",
+                                "collection": "AssetRegistry.entities.Asset.collection_views.AssetCollectionView",
+                                "displayRecordCount": "ALWAYS",
+                                "enableUserDefinedSort": true,
+                                "entity": "AssetRegistry.entities.Asset.Asset",
+                                "form": "AssetRegistry.entities.Asset.forms.AssetForm",
+                                "gridAllowed": false,
+                                "listAllowed": true,
+                                "outlineVisible": false,
+                                "overrideDefaultSort": false,
+                                "sortExpression": "",
+                                "tableAllowed": true,
+                                "actionSet": "AssetRegistry.entities.Asset.action_sets.AssetActionSet",
+                                "displayCard": "AssetRegistry.entities.Asset.display_cards.AssetDisplayCard"
+                            }
+                        ]
+                    },
+                    {
+                        "qualifiedName": "AssetRegistry.entities.Site.business_views.SiteFlatBusinessView",
+                        "displayRootNodeAs": "ICON_LABEL",
+                        "enableHierarchyView": false,
+                        "filter": "1 = 1",
+                        "rootBoViewEntity": "AssetRegistry.entities.Site.business_views.SiteFlatBusinessView.Site",
+                        "rootDescription": "",
+                        "rootLabel": "Sites",
+                        "rootPluralLabel": "Sites",
+                        "useHierarchyOnOpen": false,
+                        "visible": true,
+                        "description": "Flat companion of the site hierarchy. Filtered navigation (errors, worklists) points here, because a filtered browse on a hierarchical view lists only the roots.",
+                        "label": "Sites (flat list)",
+                        "boViewEntities": [
+                            {
+                                "qualifiedName": "AssetRegistry.entities.Site.business_views.SiteFlatBusinessView.Site",
+                                "collection": "AssetRegistry.entities.Site.collection_views.SiteCollectionView",
+                                "displayRecordCount": "ALWAYS",
+                                "enableUserDefinedSort": true,
+                                "entity": "AssetRegistry.entities.Site.Site",
+                                "form": "AssetRegistry.entities.Site.forms.SiteForm",
+                                "gridAllowed": false,
+                                "listAllowed": true,
+                                "outlineVisible": false,
+                                "overrideDefaultSort": false,
+                                "sortExpression": "",
+                                "tableAllowed": true,
+                                "actionSet": "AssetRegistry.entities.Site.action_sets.SiteActionSet",
+                                "businessEntitySearchConfigs": [
+                                    {
+                                        "qualifiedName": "AssetRegistry.entities.Site.business_views.SiteFlatBusinessView.Site.TextConfig",
+                                        "searchTypeConfig": {
+                                            "searchType": "TEXT"
+                                        }
+                                    }
+                                ],
+                                "displayCard": "AssetRegistry.entities.Site.display_cards.SiteDisplayCard",
+                                "businessEntityBuiltInFilters": [
+                                    {
+                                        "qualifiedName": "AssetRegistry.entities.Site.business_views.SiteFlatBusinessView.Site.Orphans",
+                                        "_type": "BusinessEntityBuiltInFilter",
+                                        "semQlCondition": "SiteType IS NULL",
+                                        "visible": true,
+                                        "label": "Sites without a type"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "collections": [
+                    {
+                        "qualifiedName": "AssetRegistry.entities.Site.collection_views.SiteCollectionView",
+                        "default": true,
+                        "gridAllowed": false,
+                        "gridColumns": 4,
+                        "gridTextPosition": "BOTTOM",
+                        "gridTileHeight": "1:1",
+                        "gridTileLines": 1,
+                        "listAllowed": true,
+                        "listItemLines": 1,
+                        "listShowDisplayCardAvatar": false,
+                        "listShowDivider": false,
+                        "tableAllowed": true,
+                        "tableDisplayCardColumnLabel": "Site",
+                        "tableRowLines": 1,
+                        "tableShowDisplayCard": true,
+                        "displayCard": "AssetRegistry.entities.Site.display_cards.SiteDisplayCard",
+                        "tableColumns": [
+                            {
+                                "qualifiedName": "AssetRegistry.entities.Site.collection_views.SiteCollectionView.SiteType",
+                                "_type": "TableColumn",
+                                "columnAlign": "LEFT",
+                                "componentName": "semTextField",
+                                "documentationInterpreter": "LITERAL",
+                                "posInParent": 0,
+                                "useCustomLabel": false,
+                                "value": "SiteType",
+                                "visibleByDefault": true,
+                                "valueDataType": "STRING",
+                                "componentProperties": []
+                            },
+                            {
+                                "qualifiedName": "AssetRegistry.entities.Site.collection_views.SiteCollectionView.ParentSite",
+                                "_type": "TableColumn",
+                                "columnAlign": "LEFT",
+                                "componentName": "semReferenceField",
+                                "documentationInterpreter": "LITERAL",
+                                "posInParent": 1,
+                                "useCustomLabel": false,
+                                "value": "FDN_ParentSite",
+                                "visibleByDefault": true,
+                                "referencedEntity": "AssetRegistry.entities.Site.Site",
+                                "valueDataType": "STRING",
+                                "componentProperties": []
+                            }
+                        ]
+                    }
+                ],
+                "displayCards": [
+                    {
+                        "qualifiedName": "AssetRegistry.entities.Site.display_cards.SiteDisplayCard",
+                        "avatarImageValueInterpreter": "LITERAL",
+                        "default": true,
+                        "primaryImageFallbackValueInterpreter": "LITERAL",
+                        "primaryImageValueInterpreter": "LITERAL",
+                        "avatarImageAlign": "MIDDLE_CENTER",
+                        "avatarImageMode": "FIT",
+                        "avatarImageSourceType": "URL",
+                        "avatarImageValue": "images://mdi/map-marker.svg",
+                        "primaryImageAlign": "MIDDLE_CENTER",
+                        "primaryImageFallbackSourceType": "URL",
+                        "primaryImageMode": "FIT",
+                        "primaryImageSourceType": "URL",
+                        "primaryTextExpression": "SiteName",
+                        "secondaryTextExpression": "SiteCode"
+                    }
+                ],
+                "dupsManagers": [],
+                "enrichers": [],
+                "forms": [
+                    {
+                        "default": true,
+                        "qualifiedName": "AssetRegistry.entities.Site.forms.SiteForm",
+                        "formCharts": [],
+                        "formCollections": [],
+                        "formContainers": [
+                            {
+                                "qualifiedName": "AssetRegistry.entities.Site.forms.SiteForm.Site",
+                                "_type": "FormTab",
+                                "documentationInterpreter": "LITERAL",
+                                "posInParent": 0,
+                                "visibleValueInterpreter": "LITERAL",
+                                "displayFormTabAs": "ICON_LABEL",
+                                "iconUrl": "images://mdi/map-marker.svg",
+                                "label": "Site",
+                                "labelWidth": "150",
+                                "visibleValue": "1"
+                            },
+                            {
+                                "qualifiedName": "AssetRegistry.entities.Site.forms.SiteForm.Site.Identification",
+                                "_type": "FormSection2",
+                                "documentationInterpreter": "LITERAL",
+                                "layoutDirection": "COLUMN",
+                                "posInParent": 0,
+                                "visibleValueInterpreter": "LITERAL",
+                                "label": "Identification",
+                                "parentFormContainer": "AssetRegistry.entities.Site.forms.SiteForm.Site"
+                            }
+                        ],
+                        "formDashboards": [],
+                        "formFields": [
+                            {
+                                "qualifiedName": "AssetRegistry.entities.Site.forms.SiteForm.Site.Identification.SiteCode",
+                                "_type": "FormField",
+                                "componentName": "semIdField",
+                                "documentationInterpreter": "LITERAL",
+                                "posInParent": 0,
+                                "useCustomLabel": false,
+                                "value": "SiteCode",
+                                "parentFormContainer": "AssetRegistry.entities.Site.forms.SiteForm.Site.Identification",
+                                "valueDataType": "STRING",
+                                "visibleValue": "1",
+                                "visibleValueInterpreter": "LITERAL",
+                                "componentProperties": []
+                            },
+                            {
+                                "qualifiedName": "AssetRegistry.entities.Site.forms.SiteForm.Site.Identification.SiteName",
+                                "_type": "FormField",
+                                "componentName": "semTextField",
+                                "documentationInterpreter": "LITERAL",
+                                "posInParent": 1,
+                                "useCustomLabel": false,
+                                "value": "SiteName",
+                                "parentFormContainer": "AssetRegistry.entities.Site.forms.SiteForm.Site.Identification",
+                                "valueDataType": "STRING",
+                                "visibleValue": "1",
+                                "visibleValueInterpreter": "LITERAL",
+                                "componentProperties": []
+                            },
+                            {
+                                "qualifiedName": "AssetRegistry.entities.Site.forms.SiteForm.Site.Identification.SiteType",
+                                "_type": "FormField",
+                                "componentName": "semTextField",
+                                "documentationInterpreter": "LITERAL",
+                                "posInParent": 2,
+                                "useCustomLabel": false,
+                                "value": "SiteType",
+                                "parentFormContainer": "AssetRegistry.entities.Site.forms.SiteForm.Site.Identification",
+                                "valueDataType": "STRING",
+                                "visibleValue": "1",
+                                "visibleValueInterpreter": "LITERAL",
+                                "componentProperties": []
+                            },
+                            {
+                                "qualifiedName": "AssetRegistry.entities.Site.forms.SiteForm.Site.Identification.FDN_ParentSite",
+                                "_type": "FormField",
+                                "componentName": "semReferenceField",
+                                "documentationInterpreter": "LITERAL",
+                                "posInParent": 3,
+                                "useCustomLabel": false,
+                                "value": "FDN_ParentSite",
+                                "parentFormContainer": "AssetRegistry.entities.Site.forms.SiteForm.Site.Identification",
+                                "referencedEntity": "AssetRegistry.entities.Site.Site",
+                                "valueDataType": "STRING",
+                                "visibleValue": "1",
+                                "visibleValueInterpreter": "LITERAL",
+                                "componentProperties": []
+                            }
+                        ]
+                    }
+                ],
+                "searchForms": [],
+                "steppers": [
+                    {
+                        "qualifiedName": "AssetRegistry.entities.Site.steppers.AuthorSite",
+                        "label": "Sites",
+                        "rootCollectionStep": "AssetRegistry.entities.Site.steppers.AuthorSite.SiteCollection",
+                        "steps": [
+                            {
+                                "qualifiedName": "AssetRegistry.entities.Site.steppers.AuthorSite.SiteCollection",
+                                "_type": "CollectionStep",
+                                "canFinishSubLevel": true,
+                                "childDeleteType": "HARD_DELETE",
+                                "childImportModeOnParentEdit": "CREATE_AND_UPDATE",
+                                "collectionView": "AssetRegistry.entities.Site.collection_views.SiteCollectionView",
+                                "createChildUsingManyToManyPicker": false,
+                                "customSortEnabled": false,
+                                "defaultDisplayType": "TABLE",
+                                "displayGridAllowed": false,
+                                "displayListAllowed": true,
+                                "displayTableAllowed": true,
+                                "enableChildCopyOnParentCreate": false,
+                                "enableChildCopyOnParentEdit": false,
+                                "enableChildCreationOnParentCreate": false,
+                                "enableChildCreationOnParentEdit": false,
+                                "enableChildDeleteOnParentEdit": false,
+                                "enableChildEditOnParentCreate": false,
+                                "enableChildEditOnParentEdit": false,
+                                "enableChildExport": false,
+                                "enableChildImportOnParentCreate": true,
+                                "enableChildImportOnParentEdit": false,
+                                "enableChildRemoveOnParentCreate": false,
+                                "enableChildRemoveOnParentEdit": false,
+                                "enabledOnParentCreate": true,
+                                "enabledOnParentEdit": true,
+                                "formFieldsMode": "AUTO",
+                                "linear": false,
+                                "manyToManyCustomSortEnabled": false,
+                                "manyToManyDefaultDisplayType": "GRID",
+                                "manyToManyDisplayGridAllowed": false,
+                                "manyToManyDisplayListAllowed": false,
+                                "manyToManyDisplayTableAllowed": false,
+                                "manyToManyUserDefinedSortEnabled": false,
+                                "skipToChildCreationOnParentCreate": false,
+                                "skipToChildEditingOnParentEdit": false,
+                                "useCustomCollectionLabel": false,
+                                "userDefinedSortEnabled": true,
+                                "label": "Sites"
+                            },
+                            {
+                                "qualifiedName": "AssetRegistry.entities.Site.steppers.AuthorSite.SiteCollection.Site",
+                                "_type": "FormStep",
+                                "canFinishSubLevel": true,
+                                "enabledOnParentCreate": true,
+                                "enabledOnParentEdit": true,
+                                "enableMasterValuePicking": false,
+                                "formFieldsMode": "AUTO",
+                                "formTab": "AssetRegistry.entities.Site.forms.SiteForm.Site",
+                                "label": "Site",
+                                "parentCollectionStep": "AssetRegistry.entities.Site.steppers.AuthorSite.SiteCollection"
+                            }
+                        ]
+                    }
+                ],
+                "survivorshipRules": [],
+                "uniqueKeys": [],
+                "fuzzyLookupRules": []
+            },
+            {
+                "qualifiedName": "AssetRegistry.entities.Asset.Asset",
+                "dataEntryAllowed": true,
+                "historizeGolden": true,
+                "historizeMaster": true,
+                "description": "Field equipment consolidated from the fixed-asset ledger and the field survey.\n\nAI agent instructions: Count golden records only; master and source records describe provenance.",
+                "enableDelete": true,
+                "entityType": "FUZZY_MATCHED",
+                "iconUrl": "images://mdi/cog.svg",
+                "label": "Asset",
+                "physicalTableName": "ASSET",
+                "pluralLabel": "Assets",
+                "pkAttributes": [
+                    {
+                        "qualifiedName": "AssetRegistry.entities.Asset.Asset.AssetID",
+                        "_type": "PKAttribute",
+                        "abstractAtomicType": "LongInteger",
+                        "goldenAttribute": true,
+                        "i18ned": false,
+                        "mandatory": true,
+                        "multiValued": false,
+                        "physicalColName": "ASSETID",
+                        "valueSeparator": "",
+                        "description": "Identifier of the asset in its source system.",
+                        "fuzzyMatchedEntityGoldenIdGenerationType": "SEQUENCE",
+                        "fuzzyMatchedEntityGoldenIdSequenceStartsWith": 1,
+                        "idGenerationType": "MANUAL",
+                        "idSequenceStartsWith": 1,
+                        "label": "Asset ID",
+                        "precision": 18,
+                        "searchable": true
+                    }
+                ],
+                "atomicAttributes": [
+                    {
+                        "qualifiedName": "AssetRegistry.entities.Asset.Asset.SerialNumber",
+                        "_type": "AtomicAttribute",
+                        "abstractAtomicType": "String",
+                        "goldenAttribute": true,
+                        "i18ned": false,
+                        "lovValidationScope": "NONE",
+                        "mandatory": false,
+                        "mandatoryValidationLabel": "",
+                        "mandatoryValidationScope": "NONE",
+                        "multiValued": false,
+                        "physicalColName": "SERIALNUMBER",
+                        "valueSeparator": "",
+                        "description": "Manufacturer serial number.",
+                        "label": "Serial number",
+                        "length": 50,
+                        "searchable": true
+                    },
+                    {
+                        "qualifiedName": "AssetRegistry.entities.Asset.Asset.AssetName",
+                        "_type": "AtomicAttribute",
+                        "abstractAtomicType": "String",
+                        "goldenAttribute": true,
+                        "i18ned": false,
+                        "lovValidationScope": "NONE",
+                        "mandatory": false,
+                        "mandatoryValidationLabel": "",
+                        "mandatoryValidationScope": "NONE",
+                        "multiValued": false,
+                        "physicalColName": "ASSETNAME",
+                        "valueSeparator": "",
+                        "description": "Name of the asset as entered in the source.",
+                        "label": "Asset name",
+                        "length": 150,
+                        "searchable": true
+                    },
+                    {
+                        "qualifiedName": "AssetRegistry.entities.Asset.Asset.AssetNameNorm",
+                        "_type": "AtomicAttribute",
+                        "abstractAtomicType": "String",
+                        "goldenAttribute": true,
+                        "i18ned": false,
+                        "lovValidationScope": "NONE",
+                        "mandatory": false,
+                        "mandatoryValidationLabel": "",
+                        "mandatoryValidationScope": "NONE",
+                        "multiValued": false,
+                        "physicalColName": "ASSETNAMENORM",
+                        "valueSeparator": "",
+                        "description": "Upper-cased, trimmed name used for matching. AI agent instructions: technical attribute, do not display.",
+                        "label": "Normalized name",
+                        "length": 150,
+                        "searchable": false
+                    },
+                    {
+                        "qualifiedName": "AssetRegistry.entities.Asset.Asset.AssetNamePhonetic",
+                        "_type": "AtomicAttribute",
+                        "abstractAtomicType": "String",
+                        "goldenAttribute": true,
+                        "i18ned": false,
+                        "lovValidationScope": "NONE",
+                        "mandatory": false,
+                        "mandatoryValidationLabel": "",
+                        "mandatoryValidationScope": "NONE",
+                        "multiValued": false,
+                        "physicalColName": "ASSETNAMEPHON",
+                        "valueSeparator": "",
+                        "description": "Phonetic key of the name used for matching. AI agent instructions: technical attribute, do not display.",
+                        "label": "Phonetic name",
+                        "length": 20,
+                        "searchable": false
+                    },
+                    {
+                        "qualifiedName": "AssetRegistry.entities.Asset.Asset.ModelCode",
+                        "_type": "AtomicAttribute",
+                        "abstractAtomicType": "String",
+                        "goldenAttribute": true,
+                        "i18ned": false,
+                        "lovValidationScope": "NONE",
+                        "mandatory": false,
+                        "mandatoryValidationLabel": "",
+                        "mandatoryValidationScope": "NONE",
+                        "multiValued": false,
+                        "physicalColName": "MODELCODE",
+                        "valueSeparator": "",
+                        "description": "Manufacturer model code.",
+                        "label": "Model code",
+                        "length": 40,
+                        "searchable": true
+                    },
+                    {
+                        "qualifiedName": "AssetRegistry.entities.Asset.Asset.Status",
+                        "_type": "AtomicAttribute",
+                        "abstractAtomicType": "String",
+                        "goldenAttribute": true,
+                        "i18ned": false,
+                        "lovValidationScope": "NONE",
+                        "mandatory": false,
+                        "mandatoryValidationLabel": "",
+                        "mandatoryValidationScope": "NONE",
+                        "multiValued": false,
+                        "physicalColName": "STATUS",
+                        "valueSeparator": "",
+                        "description": "Lifecycle status (IN_SERVICE, IDLE, RETIRED).",
+                        "label": "Status",
+                        "length": 20,
+                        "searchable": true
+                    },
+                    {
+                        "qualifiedName": "AssetRegistry.entities.Asset.Asset.PurchaseValue",
+                        "_type": "AtomicAttribute",
+                        "abstractAtomicType": "Decimal",
+                        "goldenAttribute": true,
+                        "i18ned": false,
+                        "lovValidationScope": "NONE",
+                        "mandatory": false,
+                        "mandatoryValidationLabel": "",
+                        "mandatoryValidationScope": "NONE",
+                        "multiValued": false,
+                        "physicalColName": "PURCHASEVALUE",
+                        "valueSeparator": "",
+                        "description": "Purchase value in the ledger currency.",
+                        "label": "Purchase value",
+                        "precision": 15,
+                        "scale": 2,
+                        "searchable": true
+                    },
+                    {
+                        "qualifiedName": "AssetRegistry.entities.Asset.Asset.LastInspectionDate",
+                        "_type": "AtomicAttribute",
+                        "abstractAtomicType": "Date",
+                        "goldenAttribute": true,
+                        "i18ned": false,
+                        "lovValidationScope": "NONE",
+                        "mandatory": false,
+                        "mandatoryValidationLabel": "",
+                        "mandatoryValidationScope": "NONE",
+                        "multiValued": false,
+                        "physicalColName": "LASTINSPECTION",
+                        "valueSeparator": "",
+                        "description": "Date of the latest field inspection.",
+                        "label": "Last inspection",
+                        "searchable": true
+                    },
+                    {
+                        "qualifiedName": "AssetRegistry.entities.Asset.Asset.Notes",
+                        "_type": "AtomicAttribute",
+                        "abstractAtomicType": "String",
+                        "goldenAttribute": true,
+                        "i18ned": false,
+                        "lovValidationScope": "NONE",
+                        "mandatory": false,
+                        "mandatoryValidationLabel": "",
+                        "mandatoryValidationScope": "NONE",
+                        "multiValued": false,
+                        "physicalColName": "NOTES",
+                        "valueSeparator": "",
+                        "description": "Free-text notes from the latest inspection.",
+                        "label": "Notes",
+                        "length": 1000,
+                        "searchable": false
+                    }
+                ],
+                "complexAttributes": [],
+                "matcher": {
+                    "_type": "SemQLMatcher",
+                    "qualifiedName": "AssetRegistry.entities.Asset.Asset.AssetMatcher",
+                    "autoConfirmGoldenThreshold": 95,
+                    "autoConfirmSingletons": false,
+                    "mergeThresholdMergingConfirmed": 85,
+                    "mergeThresholdMergingConfirmedWithNewMasters": 85,
+                    "mergeThresholdMergingConfirmedWithUnconfirmed": 85,
+                    "mergeThresholdMergingUnconfirmed": 85,
+                    "mergeThresholdMergingUnconfirmedWithNewMasters": 85,
+                    "mergeThresholdNewGroup": 85,
+                    "mergeThresholdRemergingPreviouslySplit": 100,
+                    "useMultiIterationGrouping": true,
+                    "useTransitiveMatchScore": true,
+                    "matchRules": [
+                        {
+                            "qualifiedName": "AssetRegistry.entities.Asset.Asset.AssetMatcher.ExactSerial",
+                            "condition": "Record1.SerialNumber IS NOT NULL AND Record1.SerialNumber = Record2.SerialNumber",
+                            "matchScore": 100,
+                            "binningExpressions": [
+                                {
+                                    "expression": "SerialNumber"
+                                }
+                            ],
+                            "label": "Same serial number"
+                        },
+                        {
+                            "qualifiedName": "AssetRegistry.entities.Asset.Asset.AssetMatcher.SameModelSameSiteSimilarName",
+                            "condition": "Record1.ModelCode = Record2.ModelCode AND Record1.Site.SiteCode = Record2.Site.SiteCode AND SEM_EDIT_DISTANCE_SIMILARITY(Record1.AssetNameNorm, Record2.AssetNameNorm) >= 85",
+                            "matchScore": 95,
+                            "binningExpressions": [
+                                {
+                                    "expression": "ModelCode"
+                                }
+                            ],
+                            "label": "Same model and site, similar name"
+                        },
+                        {
+                            "qualifiedName": "AssetRegistry.entities.Asset.Asset.AssetMatcher.SameModelVerySimilarName",
+                            "condition": "Record1.ModelCode = Record2.ModelCode AND SEM_EDIT_DISTANCE_SIMILARITY(Record1.AssetNameNorm, Record2.AssetNameNorm) >= 92",
+                            "matchScore": 90,
+                            "binningExpressions": [
+                                {
+                                    "expression": "ModelCode"
+                                }
+                            ],
+                            "label": "Same model, very similar name"
+                        },
+                        {
+                            "qualifiedName": "AssetRegistry.entities.Asset.Asset.AssetMatcher.PhoneticName",
+                            "condition": "Record1.AssetNamePhonetic = Record2.AssetNamePhonetic",
+                            "matchScore": 40,
+                            "binningExpressions": [
+                                {
+                                    "expression": "AssetNamePhonetic"
+                                }
+                            ],
+                            "label": "Phonetic name (suspect only)"
+                        }
+                    ]
+                },
+                "abstractRowCheckConstraints": [
+                    {
+                        "qualifiedName": "AssetRegistry.entities.Asset.validations.NameOrSerial",
+                        "_type": "CheckConstraint",
+                        "condition": "AssetName IS NOT NULL OR SerialNumber IS NOT NULL",
+                        "validationLabel": "An asset needs a name or a serial number.",
+                        "validationScope": "PRE_CONSO",
+                        "description": "An asset needs a name or a serial number to be matched.",
+                        "label": "Name or serial number required"
+                    }
+                ],
+                "actionSets": [
+                    {
+                        "qualifiedName": "AssetRegistry.entities.Asset.action_sets.AssetActionSet",
+                        "defaultActionSet": true,
+                        "description": "",
+                        "label": "Asset actions",
+                        "actions": [
+                            {
+                                "qualifiedName": "AssetRegistry.entities.Asset.action_sets.AssetActionSet.Create",
+                                "_type": "CreateAction",
+                                "description": "",
+                                "label": "Create",
+                                "useCustomLabel": true,
+                                "waitDialogEnabled": false,
+                                "allowOtherPublishers": true,
+                                "createdRecordType": "GOLDEN",
+                                "createMultiple": false,
+                                "stepper": "AssetRegistry.entities.Asset.steppers.AuthorAsset"
+                            },
+                            {
+                                "qualifiedName": "AssetRegistry.entities.Asset.action_sets.AssetActionSet.Edit",
+                                "_type": "EditAction",
+                                "description": "",
+                                "label": "Edit",
+                                "useCustomLabel": true,
+                                "waitDialogEnabled": false,
+                                "multipleSelectionAllowed": true,
+                                "availableForErrorData": false,
+                                "availableForGoldenData": true,
+                                "availableForMasterData": false,
+                                "stepper": "AssetRegistry.entities.Asset.steppers.AuthorAsset"
+                            },
+                            {
+                                "qualifiedName": "AssetRegistry.entities.Asset.action_sets.AssetActionSet.RequestChange",
+                                "_type": "StartWorkflowEntityAction",
+                                "description": "",
+                                "label": "Request a change",
+                                "useCustomLabel": true,
+                                "waitDialogEnabled": false,
+                                "startEventName": "AssetRegistry.workflows.AssetChangeApproval.Start",
+                                "workflowName": "AssetRegistry.workflows.AssetChangeApproval"
+                            },
+                            {
+                                "qualifiedName": "AssetRegistry.entities.Asset.action_sets.AssetActionSet.StartReview",
+                                "_type": "StartWorkflowEntityAction",
+                                "description": "",
+                                "label": "Start a joint review",
+                                "useCustomLabel": true,
+                                "waitDialogEnabled": false,
+                                "startEventName": "AssetRegistry.workflows.AssetJointReview.Start",
+                                "workflowName": "AssetRegistry.workflows.AssetJointReview"
+                            },
+                            {
+                                "qualifiedName": "AssetRegistry.entities.Asset.action_sets.AssetActionSet.DirectConfirmDuplicates",
+                                "_type": "DirectConfirmDupsAction",
+                                "description": "",
+                                "label": "Direct confirmation",
+                                "useCustomLabel": false,
+                                "waitDialogEnabled": false
+                            },
+                            {
+                                "qualifiedName": "AssetRegistry.entities.Asset.action_sets.AssetActionSet.ReviewAndConfirm",
+                                "_type": "ReviewAndConfirm",
+                                "description": "",
+                                "label": "Review and confirm duplicates",
+                                "useCustomLabel": true,
+                                "waitDialogEnabled": false,
+                                "dupsManager": "AssetRegistry.entities.Asset.dups_managers.ManageAssetDups",
+                                "enableEdit": true,
+                                "mandateConfirmAll": false
+                            },
+                            {
+                                "qualifiedName": "AssetRegistry.entities.Asset.action_sets.AssetActionSet.MergeOrSplit",
+                                "_type": "MergeOrSplit",
+                                "description": "",
+                                "label": "Merge or split",
+                                "useCustomLabel": true,
+                                "waitDialogEnabled": false,
+                                "dupsManager": "AssetRegistry.entities.Asset.dups_managers.ManageAssetDups",
+                                "enableEdit": true
+                            },
+                            {
+                                "qualifiedName": "AssetRegistry.entities.Asset.action_sets.AssetActionSet.ReviewSuggestions",
+                                "_type": "ReviewSuggestions",
+                                "description": "",
+                                "label": "Review suggestions",
+                                "useCustomLabel": true,
+                                "waitDialogEnabled": false,
+                                "dupsManager": "AssetRegistry.entities.Asset.dups_managers.ManageAssetDups",
+                                "enableEdit": true,
+                                "mandateResolveAllSuggestions": false,
+                                "onAcceptPromptGoldenId": false
+                            },
+                            {
+                                "qualifiedName": "AssetRegistry.entities.Asset.action_sets.AssetActionSet.ExplainRecord",
+                                "_type": "ExplainRecordAction",
+                                "description": "",
+                                "label": "Explain record",
+                                "useCustomLabel": true,
+                                "waitDialogEnabled": false,
+                                "displayCard": "AssetRegistry.entities.Asset.display_cards.AssetDisplayCard",
+                                "formTab": "AssetRegistry.entities.Asset.forms.AssetForm.Asset"
+                            }
+                        ]
+                    }
+                ],
+                "businessObjectViews": [
+                    {
+                        "qualifiedName": "AssetRegistry.entities.Asset.business_views.AssetBusinessView",
+                        "displayRootNodeAs": "ICON_LABEL",
+                        "enableHierarchyView": false,
+                        "filter": "1 = 1",
+                        "rootBoViewEntity": "AssetRegistry.entities.Asset.business_views.AssetBusinessView.Asset",
+                        "rootDescription": "",
+                        "rootLabel": "Assets",
+                        "rootPluralLabel": "Assets",
+                        "useHierarchyOnOpen": false,
+                        "visible": true,
+                        "label": "Assets",
+                        "boViewEntities": [
+                            {
+                                "qualifiedName": "AssetRegistry.entities.Asset.business_views.AssetBusinessView.Asset",
+                                "collection": "AssetRegistry.entities.Asset.collection_views.AssetCollectionView",
+                                "displayRecordCount": "ALWAYS",
+                                "enableUserDefinedSort": true,
+                                "entity": "AssetRegistry.entities.Asset.Asset",
+                                "form": "AssetRegistry.entities.Asset.forms.AssetForm",
+                                "gridAllowed": false,
+                                "listAllowed": true,
+                                "outlineVisible": false,
+                                "overrideDefaultSort": false,
+                                "sortExpression": "",
+                                "tableAllowed": true,
+                                "actionSet": "AssetRegistry.entities.Asset.action_sets.AssetActionSet",
+                                "businessEntitySearchConfigs": [
+                                    {
+                                        "qualifiedName": "AssetRegistry.entities.Asset.business_views.AssetBusinessView.Asset.TextConfig",
+                                        "searchTypeConfig": {
+                                            "searchType": "TEXT"
+                                        }
+                                    }
+                                ],
+                                "displayCard": "AssetRegistry.entities.Asset.display_cards.AssetDisplayCard",
+                                "transitions": [
+                                    {
+                                        "qualifiedName": "AssetRegistry.entities.Asset.business_views.AssetBusinessView.Asset.MasterRecordsTab",
+                                        "enableHierarchyInterpreter": "LITERAL",
+                                        "expandHierarchyByDefault": false,
+                                        "filter": "1 = 1",
+                                        "targetBoViewEntity": "AssetRegistry.entities.Asset.business_views.AssetBusinessView.Asset.MasterRecordsTab.AssetMaster",
+                                        "transitionPath": "MasterRecords",
+                                        "useCustomLabel": true,
+                                        "displayFormTabAs": "ICON_LABEL",
+                                        "displayTransitionNodeAs": "ICON_LABEL",
+                                        "iconUrl": "images://mdi/puzzle.svg",
+                                        "label": "Contributing sources",
+                                        "pluralLabel": "Contributing sources",
+                                        "transitionType": "FULLY_QUALIFIED"
+                                    },
+                                    {
+                                        "qualifiedName": "AssetRegistry.entities.Asset.business_views.AssetBusinessView.Asset.GoldenHistoryTab",
+                                        "enableHierarchyInterpreter": "LITERAL",
+                                        "expandHierarchyByDefault": false,
+                                        "filter": "1 = 1",
+                                        "targetBoViewEntity": "AssetRegistry.entities.Asset.business_views.AssetBusinessView.Asset.GoldenHistoryTab.AssetGoldenHist",
+                                        "transitionPath": "GoldenHistoryRecords",
+                                        "useCustomLabel": true,
+                                        "displayFormTabAs": "ICON_LABEL",
+                                        "displayTransitionNodeAs": "ICON_LABEL",
+                                        "iconUrl": "images://mdi/history.svg",
+                                        "label": "Change history",
+                                        "pluralLabel": "Change history",
+                                        "transitionType": "FULLY_QUALIFIED"
+                                    }
+                                ]
+                            },
+                            {
+                                "qualifiedName": "AssetRegistry.entities.Asset.business_views.AssetBusinessView.Asset.MasterRecordsTab.AssetMaster",
+                                "collection": "AssetRegistry.entities.Asset.collection_views.AssetCollectionView",
+                                "displayRecordCount": "ALWAYS",
+                                "enableUserDefinedSort": true,
+                                "entity": "AssetRegistry.entities.Asset.Asset",
+                                "form": "AssetRegistry.entities.Asset.forms.AssetForm",
+                                "gridAllowed": false,
+                                "listAllowed": true,
+                                "outlineVisible": false,
+                                "overrideDefaultSort": false,
+                                "sortExpression": "",
+                                "tableAllowed": true,
+                                "businessEntitySearchConfigs": [
+                                    {
+                                        "qualifiedName": "AssetRegistry.entities.Asset.business_views.AssetBusinessView.Asset.MasterRecordsTab.AssetMaster.TextConfig",
+                                        "searchTypeConfig": {
+                                            "searchType": "TEXT"
+                                        }
+                                    }
+                                ],
+                                "displayCard": "AssetRegistry.entities.Asset.display_cards.AssetDisplayCard",
+                                "transitions": [
+                                    {
+                                        "qualifiedName": "AssetRegistry.entities.Asset.business_views.AssetBusinessView.Asset.MasterRecordsTab.AssetMaster.SourceRecordsTab",
+                                        "enableHierarchyInterpreter": "LITERAL",
+                                        "expandHierarchyByDefault": false,
+                                        "filter": "1 = 1",
+                                        "targetBoViewEntity": "AssetRegistry.entities.Asset.business_views.AssetBusinessView.Asset.MasterRecordsTab.AssetMaster.SourceRecordsTab.AssetSource",
+                                        "transitionPath": "SourceRecords",
+                                        "useCustomLabel": true,
+                                        "displayFormTabAs": "ICON_LABEL",
+                                        "displayTransitionNodeAs": "ICON_LABEL",
+                                        "iconUrl": "images://mdi/database-arrow-right.svg",
+                                        "label": "Source data",
+                                        "pluralLabel": "Source data",
+                                        "transitionType": "FULLY_QUALIFIED"
+                                    },
+                                    {
+                                        "qualifiedName": "AssetRegistry.entities.Asset.business_views.AssetBusinessView.Asset.MasterRecordsTab.AssetMaster.MasterHistoryTab",
+                                        "enableHierarchyInterpreter": "LITERAL",
+                                        "expandHierarchyByDefault": false,
+                                        "filter": "1 = 1",
+                                        "targetBoViewEntity": "AssetRegistry.entities.Asset.business_views.AssetBusinessView.Asset.MasterRecordsTab.AssetMaster.MasterHistoryTab.AssetMasterHist",
+                                        "transitionPath": "MasterHistoryRecords",
+                                        "useCustomLabel": true,
+                                        "displayFormTabAs": "ICON_LABEL",
+                                        "displayTransitionNodeAs": "ICON_LABEL",
+                                        "iconUrl": "images://mdi/history.svg",
+                                        "label": "Source history",
+                                        "pluralLabel": "Source history",
+                                        "transitionType": "FULLY_QUALIFIED"
+                                    }
+                                ]
+                            },
+                            {
+                                "qualifiedName": "AssetRegistry.entities.Asset.business_views.AssetBusinessView.Asset.MasterRecordsTab.AssetMaster.SourceRecordsTab.AssetSource",
+                                "collection": "AssetRegistry.entities.Asset.collection_views.AssetCollectionView",
+                                "displayRecordCount": "ALWAYS",
+                                "enableUserDefinedSort": true,
+                                "entity": "AssetRegistry.entities.Asset.Asset",
+                                "form": "AssetRegistry.entities.Asset.forms.AssetForm",
+                                "gridAllowed": false,
+                                "listAllowed": true,
+                                "outlineVisible": false,
+                                "overrideDefaultSort": false,
+                                "sortExpression": "",
+                                "tableAllowed": true,
+                                "businessEntitySearchConfigs": [
+                                    {
+                                        "qualifiedName": "AssetRegistry.entities.Asset.business_views.AssetBusinessView.Asset.MasterRecordsTab.AssetMaster.SourceRecordsTab.AssetSource.TextConfig",
+                                        "searchTypeConfig": {
+                                            "searchType": "TEXT"
+                                        }
+                                    }
+                                ],
+                                "displayCard": "AssetRegistry.entities.Asset.display_cards.AssetDisplayCard"
+                            },
+                            {
+                                "qualifiedName": "AssetRegistry.entities.Asset.business_views.AssetBusinessView.Asset.MasterRecordsTab.AssetMaster.MasterHistoryTab.AssetMasterHist",
+                                "collection": "AssetRegistry.entities.Asset.collection_views.AssetCollectionView",
+                                "displayRecordCount": "ALWAYS",
+                                "enableUserDefinedSort": true,
+                                "entity": "AssetRegistry.entities.Asset.Asset",
+                                "form": "AssetRegistry.entities.Asset.forms.AssetForm",
+                                "gridAllowed": false,
+                                "listAllowed": true,
+                                "outlineVisible": false,
+                                "overrideDefaultSort": false,
+                                "sortExpression": "",
+                                "tableAllowed": true,
+                                "businessEntitySearchConfigs": [
+                                    {
+                                        "qualifiedName": "AssetRegistry.entities.Asset.business_views.AssetBusinessView.Asset.MasterRecordsTab.AssetMaster.MasterHistoryTab.AssetMasterHist.TextConfig",
+                                        "searchTypeConfig": {
+                                            "searchType": "TEXT"
+                                        }
+                                    }
+                                ],
+                                "displayCard": "AssetRegistry.entities.Asset.display_cards.AssetDisplayCard"
+                            },
+                            {
+                                "qualifiedName": "AssetRegistry.entities.Asset.business_views.AssetBusinessView.Asset.GoldenHistoryTab.AssetGoldenHist",
+                                "collection": "AssetRegistry.entities.Asset.collection_views.AssetCollectionView",
+                                "displayRecordCount": "ALWAYS",
+                                "enableUserDefinedSort": true,
+                                "entity": "AssetRegistry.entities.Asset.Asset",
+                                "form": "AssetRegistry.entities.Asset.forms.AssetForm",
+                                "gridAllowed": false,
+                                "listAllowed": true,
+                                "outlineVisible": false,
+                                "overrideDefaultSort": false,
+                                "sortExpression": "",
+                                "tableAllowed": true,
+                                "businessEntitySearchConfigs": [
+                                    {
+                                        "qualifiedName": "AssetRegistry.entities.Asset.business_views.AssetBusinessView.Asset.GoldenHistoryTab.AssetGoldenHist.TextConfig",
+                                        "searchTypeConfig": {
+                                            "searchType": "TEXT"
+                                        }
+                                    }
+                                ],
+                                "displayCard": "AssetRegistry.entities.Asset.display_cards.AssetDisplayCard"
+                            }
+                        ]
+                    },
+                    {
+                        "qualifiedName": "AssetRegistry.entities.Asset.business_views.AssetInServiceBusinessView",
+                        "displayRootNodeAs": "ICON_LABEL",
+                        "enableHierarchyView": false,
+                        "filter": "Status = 'IN_SERVICE'",
+                        "rootBoViewEntity": "AssetRegistry.entities.Asset.business_views.AssetInServiceBusinessView.Asset",
+                        "rootDescription": "",
+                        "rootLabel": "Assets in service",
+                        "rootPluralLabel": "Assets in service",
+                        "useHierarchyOnOpen": false,
+                        "visible": true,
+                        "label": "Assets in service",
+                        "boViewEntities": [
+                            {
+                                "qualifiedName": "AssetRegistry.entities.Asset.business_views.AssetInServiceBusinessView.Asset",
+                                "collection": "AssetRegistry.entities.Asset.collection_views.AssetCollectionView",
+                                "displayRecordCount": "ALWAYS",
+                                "enableUserDefinedSort": true,
+                                "entity": "AssetRegistry.entities.Asset.Asset",
+                                "form": "AssetRegistry.entities.Asset.forms.AssetForm",
+                                "gridAllowed": false,
+                                "listAllowed": true,
+                                "outlineVisible": false,
+                                "overrideDefaultSort": false,
+                                "sortExpression": "",
+                                "tableAllowed": true,
+                                "actionSet": "AssetRegistry.entities.Asset.action_sets.AssetActionSet",
+                                "businessEntitySearchConfigs": [
+                                    {
+                                        "qualifiedName": "AssetRegistry.entities.Asset.business_views.AssetInServiceBusinessView.Asset.TextConfig",
+                                        "searchTypeConfig": {
+                                            "searchType": "TEXT"
+                                        }
+                                    }
+                                ],
+                                "displayCard": "AssetRegistry.entities.Asset.display_cards.AssetDisplayCard",
+                                "transitions": [
+                                    {
+                                        "qualifiedName": "AssetRegistry.entities.Asset.business_views.AssetInServiceBusinessView.Asset.MasterRecordsTab",
+                                        "enableHierarchyInterpreter": "LITERAL",
+                                        "expandHierarchyByDefault": false,
+                                        "filter": "1 = 1",
+                                        "targetBoViewEntity": "AssetRegistry.entities.Asset.business_views.AssetInServiceBusinessView.Asset.MasterRecordsTab.AssetMaster",
+                                        "transitionPath": "MasterRecords",
+                                        "useCustomLabel": true,
+                                        "displayFormTabAs": "ICON_LABEL",
+                                        "displayTransitionNodeAs": "ICON_LABEL",
+                                        "iconUrl": "images://mdi/puzzle.svg",
+                                        "label": "Contributing sources",
+                                        "pluralLabel": "Contributing sources",
+                                        "transitionType": "FULLY_QUALIFIED"
+                                    },
+                                    {
+                                        "qualifiedName": "AssetRegistry.entities.Asset.business_views.AssetInServiceBusinessView.Asset.GoldenHistoryTab",
+                                        "enableHierarchyInterpreter": "LITERAL",
+                                        "expandHierarchyByDefault": false,
+                                        "filter": "1 = 1",
+                                        "targetBoViewEntity": "AssetRegistry.entities.Asset.business_views.AssetInServiceBusinessView.Asset.GoldenHistoryTab.AssetGoldenHist",
+                                        "transitionPath": "GoldenHistoryRecords",
+                                        "useCustomLabel": true,
+                                        "displayFormTabAs": "ICON_LABEL",
+                                        "displayTransitionNodeAs": "ICON_LABEL",
+                                        "iconUrl": "images://mdi/history.svg",
+                                        "label": "Change history",
+                                        "pluralLabel": "Change history",
+                                        "transitionType": "FULLY_QUALIFIED"
+                                    }
+                                ]
+                            },
+                            {
+                                "qualifiedName": "AssetRegistry.entities.Asset.business_views.AssetInServiceBusinessView.Asset.MasterRecordsTab.AssetMaster",
+                                "collection": "AssetRegistry.entities.Asset.collection_views.AssetCollectionView",
+                                "displayRecordCount": "ALWAYS",
+                                "enableUserDefinedSort": true,
+                                "entity": "AssetRegistry.entities.Asset.Asset",
+                                "form": "AssetRegistry.entities.Asset.forms.AssetForm",
+                                "gridAllowed": false,
+                                "listAllowed": true,
+                                "outlineVisible": false,
+                                "overrideDefaultSort": false,
+                                "sortExpression": "",
+                                "tableAllowed": true,
+                                "businessEntitySearchConfigs": [
+                                    {
+                                        "qualifiedName": "AssetRegistry.entities.Asset.business_views.AssetInServiceBusinessView.Asset.MasterRecordsTab.AssetMaster.TextConfig",
+                                        "searchTypeConfig": {
+                                            "searchType": "TEXT"
+                                        }
+                                    }
+                                ],
+                                "displayCard": "AssetRegistry.entities.Asset.display_cards.AssetDisplayCard",
+                                "transitions": [
+                                    {
+                                        "qualifiedName": "AssetRegistry.entities.Asset.business_views.AssetInServiceBusinessView.Asset.MasterRecordsTab.AssetMaster.SourceRecordsTab",
+                                        "enableHierarchyInterpreter": "LITERAL",
+                                        "expandHierarchyByDefault": false,
+                                        "filter": "1 = 1",
+                                        "targetBoViewEntity": "AssetRegistry.entities.Asset.business_views.AssetInServiceBusinessView.Asset.MasterRecordsTab.AssetMaster.SourceRecordsTab.AssetSource",
+                                        "transitionPath": "SourceRecords",
+                                        "useCustomLabel": true,
+                                        "displayFormTabAs": "ICON_LABEL",
+                                        "displayTransitionNodeAs": "ICON_LABEL",
+                                        "iconUrl": "images://mdi/database-arrow-right.svg",
+                                        "label": "Source data",
+                                        "pluralLabel": "Source data",
+                                        "transitionType": "FULLY_QUALIFIED"
+                                    },
+                                    {
+                                        "qualifiedName": "AssetRegistry.entities.Asset.business_views.AssetInServiceBusinessView.Asset.MasterRecordsTab.AssetMaster.MasterHistoryTab",
+                                        "enableHierarchyInterpreter": "LITERAL",
+                                        "expandHierarchyByDefault": false,
+                                        "filter": "1 = 1",
+                                        "targetBoViewEntity": "AssetRegistry.entities.Asset.business_views.AssetInServiceBusinessView.Asset.MasterRecordsTab.AssetMaster.MasterHistoryTab.AssetMasterHist",
+                                        "transitionPath": "MasterHistoryRecords",
+                                        "useCustomLabel": true,
+                                        "displayFormTabAs": "ICON_LABEL",
+                                        "displayTransitionNodeAs": "ICON_LABEL",
+                                        "iconUrl": "images://mdi/history.svg",
+                                        "label": "Source history",
+                                        "pluralLabel": "Source history",
+                                        "transitionType": "FULLY_QUALIFIED"
+                                    }
+                                ]
+                            },
+                            {
+                                "qualifiedName": "AssetRegistry.entities.Asset.business_views.AssetInServiceBusinessView.Asset.MasterRecordsTab.AssetMaster.SourceRecordsTab.AssetSource",
+                                "collection": "AssetRegistry.entities.Asset.collection_views.AssetCollectionView",
+                                "displayRecordCount": "ALWAYS",
+                                "enableUserDefinedSort": true,
+                                "entity": "AssetRegistry.entities.Asset.Asset",
+                                "form": "AssetRegistry.entities.Asset.forms.AssetForm",
+                                "gridAllowed": false,
+                                "listAllowed": true,
+                                "outlineVisible": false,
+                                "overrideDefaultSort": false,
+                                "sortExpression": "",
+                                "tableAllowed": true,
+                                "businessEntitySearchConfigs": [
+                                    {
+                                        "qualifiedName": "AssetRegistry.entities.Asset.business_views.AssetInServiceBusinessView.Asset.MasterRecordsTab.AssetMaster.SourceRecordsTab.AssetSource.TextConfig",
+                                        "searchTypeConfig": {
+                                            "searchType": "TEXT"
+                                        }
+                                    }
+                                ],
+                                "displayCard": "AssetRegistry.entities.Asset.display_cards.AssetDisplayCard"
+                            },
+                            {
+                                "qualifiedName": "AssetRegistry.entities.Asset.business_views.AssetInServiceBusinessView.Asset.MasterRecordsTab.AssetMaster.MasterHistoryTab.AssetMasterHist",
+                                "collection": "AssetRegistry.entities.Asset.collection_views.AssetCollectionView",
+                                "displayRecordCount": "ALWAYS",
+                                "enableUserDefinedSort": true,
+                                "entity": "AssetRegistry.entities.Asset.Asset",
+                                "form": "AssetRegistry.entities.Asset.forms.AssetForm",
+                                "gridAllowed": false,
+                                "listAllowed": true,
+                                "outlineVisible": false,
+                                "overrideDefaultSort": false,
+                                "sortExpression": "",
+                                "tableAllowed": true,
+                                "businessEntitySearchConfigs": [
+                                    {
+                                        "qualifiedName": "AssetRegistry.entities.Asset.business_views.AssetInServiceBusinessView.Asset.MasterRecordsTab.AssetMaster.MasterHistoryTab.AssetMasterHist.TextConfig",
+                                        "searchTypeConfig": {
+                                            "searchType": "TEXT"
+                                        }
+                                    }
+                                ],
+                                "displayCard": "AssetRegistry.entities.Asset.display_cards.AssetDisplayCard"
+                            },
+                            {
+                                "qualifiedName": "AssetRegistry.entities.Asset.business_views.AssetInServiceBusinessView.Asset.GoldenHistoryTab.AssetGoldenHist",
+                                "collection": "AssetRegistry.entities.Asset.collection_views.AssetCollectionView",
+                                "displayRecordCount": "ALWAYS",
+                                "enableUserDefinedSort": true,
+                                "entity": "AssetRegistry.entities.Asset.Asset",
+                                "form": "AssetRegistry.entities.Asset.forms.AssetForm",
+                                "gridAllowed": false,
+                                "listAllowed": true,
+                                "outlineVisible": false,
+                                "overrideDefaultSort": false,
+                                "sortExpression": "",
+                                "tableAllowed": true,
+                                "businessEntitySearchConfigs": [
+                                    {
+                                        "qualifiedName": "AssetRegistry.entities.Asset.business_views.AssetInServiceBusinessView.Asset.GoldenHistoryTab.AssetGoldenHist.TextConfig",
+                                        "searchTypeConfig": {
+                                            "searchType": "TEXT"
+                                        }
+                                    }
+                                ],
+                                "displayCard": "AssetRegistry.entities.Asset.display_cards.AssetDisplayCard"
+                            }
+                        ]
+                    },
+                    {
+                        "qualifiedName": "AssetRegistry.entities.Asset.business_views.AssetMatchingReviewBusinessView",
+                        "displayRootNodeAs": "ICON_LABEL",
+                        "enableHierarchyView": false,
+                        "filter": "1 = 1",
+                        "rootBoViewEntity": "AssetRegistry.entities.Asset.business_views.AssetMatchingReviewBusinessView.Asset",
+                        "rootDescription": "",
+                        "rootLabel": "Assets to review",
+                        "rootPluralLabel": "Assets to review",
+                        "useHierarchyOnOpen": false,
+                        "visible": true,
+                        "label": "Matching review",
+                        "boViewEntities": [
+                            {
+                                "qualifiedName": "AssetRegistry.entities.Asset.business_views.AssetMatchingReviewBusinessView.Asset",
+                                "collection": "AssetRegistry.entities.Asset.collection_views.AssetStewardshipCollectionView",
+                                "displayRecordCount": "ALWAYS",
+                                "enableUserDefinedSort": true,
+                                "entity": "AssetRegistry.entities.Asset.Asset",
+                                "form": "AssetRegistry.entities.Asset.forms.AssetForm",
+                                "gridAllowed": false,
+                                "listAllowed": true,
+                                "outlineVisible": false,
+                                "overrideDefaultSort": false,
+                                "sortExpression": "",
+                                "tableAllowed": true,
+                                "actionSet": "AssetRegistry.entities.Asset.action_sets.AssetActionSet",
+                                "businessEntitySearchConfigs": [
+                                    {
+                                        "qualifiedName": "AssetRegistry.entities.Asset.business_views.AssetMatchingReviewBusinessView.Asset.TextConfig",
+                                        "searchTypeConfig": {
+                                            "searchType": "TEXT"
+                                        }
+                                    }
+                                ],
+                                "displayCard": "AssetRegistry.entities.Asset.display_cards.AssetDisplayCard",
+                                "businessEntityBuiltInFilters": [
+                                    {
+                                        "qualifiedName": "AssetRegistry.entities.Asset.business_views.AssetMatchingReviewBusinessView.Asset.SuggestedMerges",
+                                        "_type": "BusinessEntityBuiltInFilter",
+                                        "semQlCondition": "SuggestedMergeID IS NOT NULL",
+                                        "visible": true,
+                                        "label": "Suggestions to validate"
+                                    },
+                                    {
+                                        "qualifiedName": "AssetRegistry.entities.Asset.business_views.AssetMatchingReviewBusinessView.Asset.SuspectDuplicates",
+                                        "_type": "BusinessEntityBuiltInFilter",
+                                        "semQlCondition": "MastersCount > 1 and ConfirmationStatus = 'PARTIALLY_CONFIRMED'",
+                                        "visible": true,
+                                        "label": "Suspect duplicates"
+                                    }
+                                ],
+                                "transitions": [
+                                    {
+                                        "qualifiedName": "AssetRegistry.entities.Asset.business_views.AssetMatchingReviewBusinessView.Asset.MasterRecordsTab",
+                                        "enableHierarchyInterpreter": "LITERAL",
+                                        "expandHierarchyByDefault": false,
+                                        "filter": "1 = 1",
+                                        "targetBoViewEntity": "AssetRegistry.entities.Asset.business_views.AssetMatchingReviewBusinessView.Asset.MasterRecordsTab.AssetMaster",
+                                        "transitionPath": "MasterRecords",
+                                        "useCustomLabel": true,
+                                        "displayFormTabAs": "ICON_LABEL",
+                                        "displayTransitionNodeAs": "ICON_LABEL",
+                                        "iconUrl": "images://mdi/puzzle.svg",
+                                        "label": "Contributing sources",
+                                        "pluralLabel": "Contributing sources",
+                                        "transitionType": "FULLY_QUALIFIED"
+                                    },
+                                    {
+                                        "qualifiedName": "AssetRegistry.entities.Asset.business_views.AssetMatchingReviewBusinessView.Asset.GoldenHistoryTab",
+                                        "enableHierarchyInterpreter": "LITERAL",
+                                        "expandHierarchyByDefault": false,
+                                        "filter": "1 = 1",
+                                        "targetBoViewEntity": "AssetRegistry.entities.Asset.business_views.AssetMatchingReviewBusinessView.Asset.GoldenHistoryTab.AssetGoldenHist",
+                                        "transitionPath": "GoldenHistoryRecords",
+                                        "useCustomLabel": true,
+                                        "displayFormTabAs": "ICON_LABEL",
+                                        "displayTransitionNodeAs": "ICON_LABEL",
+                                        "iconUrl": "images://mdi/history.svg",
+                                        "label": "Change history",
+                                        "pluralLabel": "Change history",
+                                        "transitionType": "FULLY_QUALIFIED"
+                                    }
+                                ]
+                            },
+                            {
+                                "qualifiedName": "AssetRegistry.entities.Asset.business_views.AssetMatchingReviewBusinessView.Asset.MasterRecordsTab.AssetMaster",
+                                "collection": "AssetRegistry.entities.Asset.collection_views.AssetCollectionView",
+                                "displayRecordCount": "ALWAYS",
+                                "enableUserDefinedSort": true,
+                                "entity": "AssetRegistry.entities.Asset.Asset",
+                                "form": "AssetRegistry.entities.Asset.forms.AssetForm",
+                                "gridAllowed": false,
+                                "listAllowed": true,
+                                "outlineVisible": false,
+                                "overrideDefaultSort": false,
+                                "sortExpression": "",
+                                "tableAllowed": true,
+                                "businessEntitySearchConfigs": [
+                                    {
+                                        "qualifiedName": "AssetRegistry.entities.Asset.business_views.AssetMatchingReviewBusinessView.Asset.MasterRecordsTab.AssetMaster.TextConfig",
+                                        "searchTypeConfig": {
+                                            "searchType": "TEXT"
+                                        }
+                                    }
+                                ],
+                                "displayCard": "AssetRegistry.entities.Asset.display_cards.AssetDisplayCard",
+                                "transitions": [
+                                    {
+                                        "qualifiedName": "AssetRegistry.entities.Asset.business_views.AssetMatchingReviewBusinessView.Asset.MasterRecordsTab.AssetMaster.SourceRecordsTab",
+                                        "enableHierarchyInterpreter": "LITERAL",
+                                        "expandHierarchyByDefault": false,
+                                        "filter": "1 = 1",
+                                        "targetBoViewEntity": "AssetRegistry.entities.Asset.business_views.AssetMatchingReviewBusinessView.Asset.MasterRecordsTab.AssetMaster.SourceRecordsTab.AssetSource",
+                                        "transitionPath": "SourceRecords",
+                                        "useCustomLabel": true,
+                                        "displayFormTabAs": "ICON_LABEL",
+                                        "displayTransitionNodeAs": "ICON_LABEL",
+                                        "iconUrl": "images://mdi/database-arrow-right.svg",
+                                        "label": "Source data",
+                                        "pluralLabel": "Source data",
+                                        "transitionType": "FULLY_QUALIFIED"
+                                    },
+                                    {
+                                        "qualifiedName": "AssetRegistry.entities.Asset.business_views.AssetMatchingReviewBusinessView.Asset.MasterRecordsTab.AssetMaster.MasterHistoryTab",
+                                        "enableHierarchyInterpreter": "LITERAL",
+                                        "expandHierarchyByDefault": false,
+                                        "filter": "1 = 1",
+                                        "targetBoViewEntity": "AssetRegistry.entities.Asset.business_views.AssetMatchingReviewBusinessView.Asset.MasterRecordsTab.AssetMaster.MasterHistoryTab.AssetMasterHist",
+                                        "transitionPath": "MasterHistoryRecords",
+                                        "useCustomLabel": true,
+                                        "displayFormTabAs": "ICON_LABEL",
+                                        "displayTransitionNodeAs": "ICON_LABEL",
+                                        "iconUrl": "images://mdi/history.svg",
+                                        "label": "Source history",
+                                        "pluralLabel": "Source history",
+                                        "transitionType": "FULLY_QUALIFIED"
+                                    }
+                                ]
+                            },
+                            {
+                                "qualifiedName": "AssetRegistry.entities.Asset.business_views.AssetMatchingReviewBusinessView.Asset.MasterRecordsTab.AssetMaster.SourceRecordsTab.AssetSource",
+                                "collection": "AssetRegistry.entities.Asset.collection_views.AssetCollectionView",
+                                "displayRecordCount": "ALWAYS",
+                                "enableUserDefinedSort": true,
+                                "entity": "AssetRegistry.entities.Asset.Asset",
+                                "form": "AssetRegistry.entities.Asset.forms.AssetForm",
+                                "gridAllowed": false,
+                                "listAllowed": true,
+                                "outlineVisible": false,
+                                "overrideDefaultSort": false,
+                                "sortExpression": "",
+                                "tableAllowed": true,
+                                "businessEntitySearchConfigs": [
+                                    {
+                                        "qualifiedName": "AssetRegistry.entities.Asset.business_views.AssetMatchingReviewBusinessView.Asset.MasterRecordsTab.AssetMaster.SourceRecordsTab.AssetSource.TextConfig",
+                                        "searchTypeConfig": {
+                                            "searchType": "TEXT"
+                                        }
+                                    }
+                                ],
+                                "displayCard": "AssetRegistry.entities.Asset.display_cards.AssetDisplayCard"
+                            },
+                            {
+                                "qualifiedName": "AssetRegistry.entities.Asset.business_views.AssetMatchingReviewBusinessView.Asset.MasterRecordsTab.AssetMaster.MasterHistoryTab.AssetMasterHist",
+                                "collection": "AssetRegistry.entities.Asset.collection_views.AssetCollectionView",
+                                "displayRecordCount": "ALWAYS",
+                                "enableUserDefinedSort": true,
+                                "entity": "AssetRegistry.entities.Asset.Asset",
+                                "form": "AssetRegistry.entities.Asset.forms.AssetForm",
+                                "gridAllowed": false,
+                                "listAllowed": true,
+                                "outlineVisible": false,
+                                "overrideDefaultSort": false,
+                                "sortExpression": "",
+                                "tableAllowed": true,
+                                "businessEntitySearchConfigs": [
+                                    {
+                                        "qualifiedName": "AssetRegistry.entities.Asset.business_views.AssetMatchingReviewBusinessView.Asset.MasterRecordsTab.AssetMaster.MasterHistoryTab.AssetMasterHist.TextConfig",
+                                        "searchTypeConfig": {
+                                            "searchType": "TEXT"
+                                        }
+                                    }
+                                ],
+                                "displayCard": "AssetRegistry.entities.Asset.display_cards.AssetDisplayCard"
+                            },
+                            {
+                                "qualifiedName": "AssetRegistry.entities.Asset.business_views.AssetMatchingReviewBusinessView.Asset.GoldenHistoryTab.AssetGoldenHist",
+                                "collection": "AssetRegistry.entities.Asset.collection_views.AssetCollectionView",
+                                "displayRecordCount": "ALWAYS",
+                                "enableUserDefinedSort": true,
+                                "entity": "AssetRegistry.entities.Asset.Asset",
+                                "form": "AssetRegistry.entities.Asset.forms.AssetForm",
+                                "gridAllowed": false,
+                                "listAllowed": true,
+                                "outlineVisible": false,
+                                "overrideDefaultSort": false,
+                                "sortExpression": "",
+                                "tableAllowed": true,
+                                "businessEntitySearchConfigs": [
+                                    {
+                                        "qualifiedName": "AssetRegistry.entities.Asset.business_views.AssetMatchingReviewBusinessView.Asset.GoldenHistoryTab.AssetGoldenHist.TextConfig",
+                                        "searchTypeConfig": {
+                                            "searchType": "TEXT"
+                                        }
+                                    }
+                                ],
+                                "displayCard": "AssetRegistry.entities.Asset.display_cards.AssetDisplayCard"
+                            }
+                        ]
+                    }
+                ],
+                "collections": [
+                    {
+                        "qualifiedName": "AssetRegistry.entities.Asset.collection_views.AssetCollectionView",
+                        "default": true,
+                        "gridAllowed": false,
+                        "gridColumns": 4,
+                        "gridTextPosition": "BOTTOM",
+                        "gridTileHeight": "1:1",
+                        "gridTileLines": 1,
+                        "listAllowed": true,
+                        "listItemLines": 1,
+                        "listShowDisplayCardAvatar": false,
+                        "listShowDivider": false,
+                        "tableAllowed": true,
+                        "tableDisplayCardColumnLabel": "Asset",
+                        "tableRowLines": 1,
+                        "tableShowDisplayCard": true,
+                        "displayCard": "AssetRegistry.entities.Asset.display_cards.AssetDisplayCard",
+                        "tableColumns": [
+                            {
+                                "qualifiedName": "AssetRegistry.entities.Asset.collection_views.AssetCollectionView.ModelCode",
+                                "_type": "TableColumn",
+                                "columnAlign": "LEFT",
+                                "componentName": "semTextField",
+                                "documentationInterpreter": "LITERAL",
+                                "posInParent": 0,
+                                "useCustomLabel": false,
+                                "value": "ModelCode",
+                                "visibleByDefault": true,
+                                "valueDataType": "STRING",
+                                "componentProperties": []
+                            },
+                            {
+                                "qualifiedName": "AssetRegistry.entities.Asset.collection_views.AssetCollectionView.Status",
+                                "_type": "TableColumn",
+                                "columnAlign": "LEFT",
+                                "componentName": "semTextField",
+                                "documentationInterpreter": "LITERAL",
+                                "posInParent": 1,
+                                "useCustomLabel": false,
+                                "value": "Status",
+                                "visibleByDefault": true,
+                                "valueDataType": "STRING",
+                                "componentProperties": []
+                            },
+                            {
+                                "qualifiedName": "AssetRegistry.entities.Asset.collection_views.AssetCollectionView.LastInspectionDate",
+                                "_type": "TableColumn",
+                                "columnAlign": "LEFT",
+                                "componentName": "semTextField",
+                                "documentationInterpreter": "LITERAL",
+                                "posInParent": 2,
+                                "useCustomLabel": false,
+                                "value": "LastInspectionDate",
+                                "visibleByDefault": true,
+                                "valueDataType": "DATE",
+                                "componentProperties": []
+                            },
+                            {
+                                "qualifiedName": "AssetRegistry.entities.Asset.collection_views.AssetCollectionView.Site",
+                                "_type": "TableColumn",
+                                "columnAlign": "LEFT",
+                                "componentName": "semReferenceField",
+                                "documentationInterpreter": "LITERAL",
+                                "posInParent": 3,
+                                "useCustomLabel": false,
+                                "value": "FDN_Site",
+                                "visibleByDefault": true,
+                                "referencedEntity": "AssetRegistry.entities.Site.Site",
+                                "valueDataType": "STRING",
+                                "componentProperties": []
+                            }
+                        ]
+                    },
+                    {
+                        "qualifiedName": "AssetRegistry.entities.Asset.collection_views.AssetStewardshipCollectionView",
+                        "default": false,
+                        "gridAllowed": false,
+                        "gridColumns": 4,
+                        "gridTextPosition": "BOTTOM",
+                        "gridTileHeight": "1:1",
+                        "gridTileLines": 1,
+                        "listAllowed": false,
+                        "listItemLines": 2,
+                        "listShowDisplayCardAvatar": false,
+                        "listShowDivider": false,
+                        "tableAllowed": true,
+                        "tableDisplayCardColumnLabel": "Asset",
+                        "tableRowLines": 1,
+                        "tableShowDisplayCard": true,
+                        "displayCard": "AssetRegistry.entities.Asset.display_cards.AssetDisplayCard",
+                        "tableColumns": [
+                            {
+                                "qualifiedName": "AssetRegistry.entities.Asset.collection_views.AssetStewardshipCollectionView.ConfidenceScore",
+                                "_type": "TableColumn",
+                                "columnAlign": "RIGHT",
+                                "componentName": "semTextField",
+                                "documentationInterpreter": "LITERAL",
+                                "posInParent": 0,
+                                "useCustomLabel": true,
+                                "value": "ConfidenceScore",
+                                "visibleByDefault": true,
+                                "label": "Confidence score",
+                                "valueDataType": "DECIMAL",
+                                "componentProperties": []
+                            },
+                            {
+                                "qualifiedName": "AssetRegistry.entities.Asset.collection_views.AssetStewardshipCollectionView.MastersCount",
+                                "_type": "TableColumn",
+                                "columnAlign": "RIGHT",
+                                "componentName": "semTextField",
+                                "documentationInterpreter": "LITERAL",
+                                "posInParent": 1,
+                                "useCustomLabel": true,
+                                "value": "MastersCount",
+                                "visibleByDefault": true,
+                                "label": "Contributing sources",
+                                "valueDataType": "INTEGER",
+                                "componentProperties": []
+                            },
+                            {
+                                "qualifiedName": "AssetRegistry.entities.Asset.collection_views.AssetStewardshipCollectionView.ConfirmationStatus",
+                                "_type": "TableColumn",
+                                "columnAlign": "LEFT",
+                                "componentName": "semTextField",
+                                "documentationInterpreter": "LITERAL",
+                                "posInParent": 2,
+                                "useCustomLabel": true,
+                                "value": "ConfirmationStatus",
+                                "visibleByDefault": true,
+                                "label": "Confirmation status",
+                                "valueDataType": "STRING",
+                                "componentProperties": []
+                            },
+                            {
+                                "qualifiedName": "AssetRegistry.entities.Asset.collection_views.AssetStewardshipCollectionView.SuggestedMergeID",
+                                "_type": "TableColumn",
+                                "columnAlign": "LEFT",
+                                "componentName": "semTextField",
+                                "documentationInterpreter": "LITERAL",
+                                "posInParent": 3,
+                                "useCustomLabel": true,
+                                "value": "SuggestedMergeID",
+                                "visibleByDefault": true,
+                                "label": "Suggested merge",
+                                "valueDataType": "STRING",
+                                "componentProperties": []
+                            }
+                        ]
+                    }
+                ],
+                "displayCards": [
+                    {
+                        "qualifiedName": "AssetRegistry.entities.Asset.display_cards.AssetDisplayCard",
+                        "avatarImageValueInterpreter": "LITERAL",
+                        "default": true,
+                        "primaryImageFallbackValueInterpreter": "LITERAL",
+                        "primaryImageValueInterpreter": "LITERAL",
+                        "avatarImageAlign": "MIDDLE_CENTER",
+                        "avatarImageMode": "FIT",
+                        "avatarImageSourceType": "URL",
+                        "avatarImageValue": "images://mdi/cog.svg",
+                        "primaryImageAlign": "MIDDLE_CENTER",
+                        "primaryImageFallbackSourceType": "URL",
+                        "primaryImageMode": "FIT",
+                        "primaryImageSourceType": "URL",
+                        "primaryTextExpression": "AssetName",
+                        "secondaryTextExpression": "SerialNumber"
+                    }
+                ],
+                "dupsManagers": [
+                    {
+                        "qualifiedName": "AssetRegistry.entities.Asset.dups_managers.ManageAssetDups",
+                        "checkoutCustomSortEnabled": false,
+                        "checkoutDefaultDisplayType": "TABLE",
+                        "checkoutDisplayGridAllowed": false,
+                        "checkoutDisplayListAllowed": true,
+                        "checkoutDisplayTableAllowed": true,
+                        "checkoutUserDefinedSortEnabled": true,
+                        "collectionView": "AssetRegistry.entities.Asset.collection_views.AssetCollectionView",
+                        "displayCard": "AssetRegistry.entities.Asset.display_cards.AssetDisplayCard",
+                        "enableMasterValuePicking": true,
+                        "formTab": "AssetRegistry.entities.Asset.forms.AssetForm.Asset",
+                        "description": "Duplicate management space for assets.",
+                        "label": "Manage asset duplicates",
+                        "tableViewCollection": "AssetRegistry.entities.Asset.collection_views.AssetCollectionView"
+                    }
+                ],
+                "enrichers": [
+                    {
+                        "qualifiedName": "AssetRegistry.entities.Asset.enrichers.PrepareMatching",
+                        "_type": "SemQLEnricher",
+                        "condition": "",
+                        "enricherExecutionScope": "PRE_CONSO",
+                        "description": "Normalizes the name and derives its phonetic key before matching.",
+                        "label": "Prepare matching keys",
+                        "semQlEnricherExpressions": [
+                            {
+                                "attributeName": "AssetNameNorm",
+                                "expression": "RTRIM(LTRIM(UPPER(AssetName)))"
+                            },
+                            {
+                                "attributeName": "AssetNamePhonetic",
+                                "expression": "METAPHONE(RTRIM(LTRIM(UPPER(AssetName))), 8)"
+                            }
+                        ]
+                    }
+                ],
+                "forms": [
+                    {
+                        "default": true,
+                        "qualifiedName": "AssetRegistry.entities.Asset.forms.AssetForm",
+                        "formCharts": [],
+                        "formCollections": [],
+                        "formContainers": [
+                            {
+                                "qualifiedName": "AssetRegistry.entities.Asset.forms.AssetForm.Asset",
+                                "_type": "FormTab",
+                                "documentationInterpreter": "LITERAL",
+                                "posInParent": 0,
+                                "visibleValueInterpreter": "LITERAL",
+                                "displayFormTabAs": "ICON_LABEL",
+                                "iconUrl": "images://mdi/cog.svg",
+                                "label": "Asset",
+                                "labelWidth": "150",
+                                "visibleValue": "1"
+                            },
+                            {
+                                "qualifiedName": "AssetRegistry.entities.Asset.forms.AssetForm.Asset.Identification",
+                                "_type": "FormSection2",
+                                "documentationInterpreter": "LITERAL",
+                                "layoutDirection": "COLUMN",
+                                "posInParent": 0,
+                                "visibleValueInterpreter": "LITERAL",
+                                "label": "Identification",
+                                "parentFormContainer": "AssetRegistry.entities.Asset.forms.AssetForm.Asset"
+                            }
+                        ],
+                        "formDashboards": [],
+                        "formFields": [
+                            {
+                                "qualifiedName": "AssetRegistry.entities.Asset.forms.AssetForm.Asset.Identification.AssetID",
+                                "_type": "FormField",
+                                "componentName": "semIdField",
+                                "documentationInterpreter": "LITERAL",
+                                "posInParent": 0,
+                                "useCustomLabel": false,
+                                "value": "AssetID",
+                                "parentFormContainer": "AssetRegistry.entities.Asset.forms.AssetForm.Asset.Identification",
+                                "valueDataType": "STRING",
+                                "visibleValue": "1",
+                                "visibleValueInterpreter": "LITERAL",
+                                "componentProperties": []
+                            },
+                            {
+                                "qualifiedName": "AssetRegistry.entities.Asset.forms.AssetForm.Asset.Identification.SerialNumber",
+                                "_type": "FormField",
+                                "componentName": "semTextField",
+                                "documentationInterpreter": "LITERAL",
+                                "posInParent": 1,
+                                "useCustomLabel": false,
+                                "value": "SerialNumber",
+                                "parentFormContainer": "AssetRegistry.entities.Asset.forms.AssetForm.Asset.Identification",
+                                "valueDataType": "STRING",
+                                "visibleValue": "1",
+                                "visibleValueInterpreter": "LITERAL",
+                                "componentProperties": []
+                            },
+                            {
+                                "qualifiedName": "AssetRegistry.entities.Asset.forms.AssetForm.Asset.Identification.AssetName",
+                                "_type": "FormField",
+                                "componentName": "semTextField",
+                                "documentationInterpreter": "LITERAL",
+                                "posInParent": 2,
+                                "useCustomLabel": false,
+                                "value": "AssetName",
+                                "parentFormContainer": "AssetRegistry.entities.Asset.forms.AssetForm.Asset.Identification",
+                                "valueDataType": "STRING",
+                                "visibleValue": "1",
+                                "visibleValueInterpreter": "LITERAL",
+                                "componentProperties": []
+                            },
+                            {
+                                "qualifiedName": "AssetRegistry.entities.Asset.forms.AssetForm.Asset.Identification.ModelCode",
+                                "_type": "FormField",
+                                "componentName": "semTextField",
+                                "documentationInterpreter": "LITERAL",
+                                "posInParent": 3,
+                                "useCustomLabel": false,
+                                "value": "ModelCode",
+                                "parentFormContainer": "AssetRegistry.entities.Asset.forms.AssetForm.Asset.Identification",
+                                "valueDataType": "STRING",
+                                "visibleValue": "1",
+                                "visibleValueInterpreter": "LITERAL",
+                                "componentProperties": []
+                            },
+                            {
+                                "qualifiedName": "AssetRegistry.entities.Asset.forms.AssetForm.Asset.Identification.Status",
+                                "_type": "FormField",
+                                "componentName": "semTextField",
+                                "documentationInterpreter": "LITERAL",
+                                "posInParent": 4,
+                                "useCustomLabel": false,
+                                "value": "Status",
+                                "parentFormContainer": "AssetRegistry.entities.Asset.forms.AssetForm.Asset.Identification",
+                                "valueDataType": "STRING",
+                                "visibleValue": "1",
+                                "visibleValueInterpreter": "LITERAL",
+                                "componentProperties": []
+                            },
+                            {
+                                "qualifiedName": "AssetRegistry.entities.Asset.forms.AssetForm.Asset.Identification.PurchaseValue",
+                                "_type": "FormField",
+                                "componentName": "semTextField",
+                                "documentationInterpreter": "LITERAL",
+                                "posInParent": 5,
+                                "useCustomLabel": false,
+                                "value": "PurchaseValue",
+                                "parentFormContainer": "AssetRegistry.entities.Asset.forms.AssetForm.Asset.Identification",
+                                "valueDataType": "STRING",
+                                "visibleValue": "1",
+                                "visibleValueInterpreter": "LITERAL",
+                                "componentProperties": []
+                            },
+                            {
+                                "qualifiedName": "AssetRegistry.entities.Asset.forms.AssetForm.Asset.Identification.LastInspectionDate",
+                                "_type": "FormField",
+                                "componentName": "semDatepickerField",
+                                "documentationInterpreter": "LITERAL",
+                                "posInParent": 6,
+                                "useCustomLabel": false,
+                                "value": "LastInspectionDate",
+                                "parentFormContainer": "AssetRegistry.entities.Asset.forms.AssetForm.Asset.Identification",
+                                "valueDataType": "DATE",
+                                "visibleValue": "1",
+                                "visibleValueInterpreter": "LITERAL",
+                                "componentProperties": []
+                            },
+                            {
+                                "qualifiedName": "AssetRegistry.entities.Asset.forms.AssetForm.Asset.Identification.Notes",
+                                "_type": "FormField",
+                                "componentName": "semTextField",
+                                "documentationInterpreter": "LITERAL",
+                                "posInParent": 7,
+                                "useCustomLabel": false,
+                                "value": "Notes",
+                                "parentFormContainer": "AssetRegistry.entities.Asset.forms.AssetForm.Asset.Identification",
+                                "valueDataType": "STRING",
+                                "visibleValue": "1",
+                                "visibleValueInterpreter": "LITERAL",
+                                "componentProperties": []
+                            },
+                            {
+                                "qualifiedName": "AssetRegistry.entities.Asset.forms.AssetForm.Asset.Identification.FDN_Site",
+                                "_type": "FormField",
+                                "componentName": "semReferenceField",
+                                "documentationInterpreter": "LITERAL",
+                                "posInParent": 8,
+                                "useCustomLabel": false,
+                                "value": "FDN_Site",
+                                "parentFormContainer": "AssetRegistry.entities.Asset.forms.AssetForm.Asset.Identification",
+                                "referencedEntity": "AssetRegistry.entities.Site.Site",
+                                "valueDataType": "STRING",
+                                "visibleValue": "1",
+                                "visibleValueInterpreter": "LITERAL",
+                                "componentProperties": []
+                            }
+                        ]
+                    }
+                ],
+                "searchForms": [],
+                "steppers": [
+                    {
+                        "qualifiedName": "AssetRegistry.entities.Asset.steppers.AuthorAsset",
+                        "label": "Assets",
+                        "rootCollectionStep": "AssetRegistry.entities.Asset.steppers.AuthorAsset.AssetCollection",
+                        "steps": [
+                            {
+                                "qualifiedName": "AssetRegistry.entities.Asset.steppers.AuthorAsset.AssetCollection",
+                                "_type": "CollectionStep",
+                                "canFinishSubLevel": true,
+                                "childDeleteType": "HARD_DELETE",
+                                "childImportModeOnParentEdit": "CREATE_AND_UPDATE",
+                                "collectionView": "AssetRegistry.entities.Asset.collection_views.AssetCollectionView",
+                                "createChildUsingManyToManyPicker": false,
+                                "customSortEnabled": false,
+                                "defaultDisplayType": "TABLE",
+                                "displayGridAllowed": false,
+                                "displayListAllowed": true,
+                                "displayTableAllowed": true,
+                                "enableChildCopyOnParentCreate": false,
+                                "enableChildCopyOnParentEdit": false,
+                                "enableChildCreationOnParentCreate": false,
+                                "enableChildCreationOnParentEdit": false,
+                                "enableChildDeleteOnParentEdit": false,
+                                "enableChildEditOnParentCreate": false,
+                                "enableChildEditOnParentEdit": false,
+                                "enableChildExport": false,
+                                "enableChildImportOnParentCreate": true,
+                                "enableChildImportOnParentEdit": false,
+                                "enableChildRemoveOnParentCreate": false,
+                                "enableChildRemoveOnParentEdit": false,
+                                "enabledOnParentCreate": true,
+                                "enabledOnParentEdit": true,
+                                "formFieldsMode": "AUTO",
+                                "linear": false,
+                                "manyToManyCustomSortEnabled": false,
+                                "manyToManyDefaultDisplayType": "GRID",
+                                "manyToManyDisplayGridAllowed": false,
+                                "manyToManyDisplayListAllowed": false,
+                                "manyToManyDisplayTableAllowed": false,
+                                "manyToManyUserDefinedSortEnabled": false,
+                                "skipToChildCreationOnParentCreate": false,
+                                "skipToChildEditingOnParentEdit": false,
+                                "useCustomCollectionLabel": false,
+                                "userDefinedSortEnabled": true,
+                                "label": "Assets"
+                            },
+                            {
+                                "qualifiedName": "AssetRegistry.entities.Asset.steppers.AuthorAsset.AssetCollection.Asset",
+                                "_type": "FormStep",
+                                "canFinishSubLevel": true,
+                                "enabledOnParentCreate": true,
+                                "enabledOnParentEdit": true,
+                                "enableMasterValuePicking": false,
+                                "formFieldsMode": "AUTO",
+                                "formTab": "AssetRegistry.entities.Asset.forms.AssetForm.Asset",
+                                "label": "Asset",
+                                "parentCollectionStep": "AssetRegistry.entities.Asset.steppers.AuthorAsset.AssetCollection"
+                            }
+                        ]
+                    }
+                ],
+                "survivorshipRules": [
+                    {
+                        "qualifiedName": "AssetRegistry.entities.Asset.survivorship_rules.DefaultRule",
+                        "_type": "StandardSurvivorshipRule",
+                        "consolidationSkipNulls": false,
+                        "label": "Default (ledger first)",
+                        "consolidationStrategy": "PREFERRED_PUBLISHER",
+                        "description": "Every attribute not covered by another rule follows the same publisher ranking.",
+                        "publisherRankings": [
+                            {
+                                "_type": "ConsoPublisherRanking",
+                                "publisher": "AssetRegistry.publishers.LEDGER",
+                                "rank": 0
+                            },
+                            {
+                                "_type": "ConsoPublisherRanking",
+                                "publisher": "AssetRegistry.publishers.SURVEY",
+                                "rank": 1
+                            },
+                            {
+                                "_type": "ConsoPublisherRanking",
+                                "publisher": "AssetRegistry.publishers.MANUAL",
+                                "rank": 2
+                            }
+                        ],
+                        "defaultRule": true,
+                        "overrideStrategy": "UNTIL_CONSOLIDATED_VAL_CHANGE"
+                    },
+                    {
+                        "qualifiedName": "AssetRegistry.entities.Asset.survivorship_rules.LatestInspection",
+                        "_type": "StandardSurvivorshipRule",
+                        "consolidationSkipNulls": false,
+                        "label": "Inspection data (latest first)",
+                        "consolidationOrderByExpression": "LastInspectionDate DESC NULLS LAST",
+                        "consolidationStrategy": "CUSTOM_RANKING",
+                        "description": "Inspection date and notes come from the most recent inspection. Records without a date rank last.",
+                        "defaultRule": false,
+                        "attributes": [
+                            {
+                                "attributeName": "LastInspectionDate"
+                            },
+                            {
+                                "attributeName": "Notes"
+                            }
+                        ],
+                        "overrideStrategy": "UNTIL_CONSOLIDATED_VAL_CHANGE"
+                    },
+                    {
+                        "qualifiedName": "AssetRegistry.entities.Asset.survivorship_rules.LedgerFirst",
+                        "_type": "StandardSurvivorshipRule",
+                        "consolidationSkipNulls": false,
+                        "label": "Identity (ledger first)",
+                        "consolidationStrategy": "PREFERRED_PUBLISHER",
+                        "description": "Name, model and value come from the ledger, then the survey, then manual entries. Multi-attribute rules cannot skip nulls.",
+                        "publisherRankings": [
+                            {
+                                "_type": "ConsoPublisherRanking",
+                                "publisher": "AssetRegistry.publishers.LEDGER",
+                                "rank": 0
+                            },
+                            {
+                                "_type": "ConsoPublisherRanking",
+                                "publisher": "AssetRegistry.publishers.SURVEY",
+                                "rank": 1
+                            },
+                            {
+                                "_type": "ConsoPublisherRanking",
+                                "publisher": "AssetRegistry.publishers.MANUAL",
+                                "rank": 2
+                            }
+                        ],
+                        "defaultRule": false,
+                        "attributes": [
+                            {
+                                "attributeName": "AssetName"
+                            },
+                            {
+                                "attributeName": "ModelCode"
+                            },
+                            {
+                                "attributeName": "PurchaseValue"
+                            }
+                        ],
+                        "overrideStrategy": "UNTIL_NEXT_USER_CHANGE"
+                    },
+                    {
+                        "qualifiedName": "AssetRegistry.entities.Asset.survivorship_rules.SerialNumberFirstKnown",
+                        "_type": "StandardSurvivorshipRule",
+                        "consolidationSkipNulls": true,
+                        "label": "Serial number (first known value)",
+                        "consolidationStrategy": "PREFERRED_PUBLISHER",
+                        "description": "Optional attribute, so it has its own rule that skips nulls. A missing serial in the ledger never erases the one from the survey.",
+                        "publisherRankings": [
+                            {
+                                "_type": "ConsoPublisherRanking",
+                                "publisher": "AssetRegistry.publishers.LEDGER",
+                                "rank": 0
+                            },
+                            {
+                                "_type": "ConsoPublisherRanking",
+                                "publisher": "AssetRegistry.publishers.SURVEY",
+                                "rank": 1
+                            },
+                            {
+                                "_type": "ConsoPublisherRanking",
+                                "publisher": "AssetRegistry.publishers.MANUAL",
+                                "rank": 2
+                            }
+                        ],
+                        "defaultRule": false,
+                        "attributes": [
+                            {
+                                "attributeName": "SerialNumber"
+                            }
+                        ],
+                        "overrideStrategy": "UNTIL_CONSOLIDATED_VAL_CHANGE"
+                    },
+                    {
+                        "qualifiedName": "AssetRegistry.entities.Asset.survivorship_rules.StatusMostFrequent",
+                        "_type": "StandardSurvivorshipRule",
+                        "consolidationSkipNulls": false,
+                        "label": "Status (most frequent)",
+                        "consolidationStrategy": "MOST_FREQUENT_VALUE",
+                        "description": "The status reported by most sources wins.",
+                        "defaultRule": false,
+                        "attributes": [
+                            {
+                                "attributeName": "Status"
+                            }
+                        ],
+                        "overrideStrategy": "UNTIL_CONSOLIDATED_VAL_CHANGE"
+                    },
+                    {
+                        "qualifiedName": "AssetRegistry.entities.Asset.survivorship_rules.IdRule",
+                        "_type": "IdSurvivorshipRule",
+                        "consolidationSkipNulls": false,
+                        "label": "ID survivorship",
+                        "consolidationStrategy": "PREFERRED_PUBLISHER",
+                        "description": "The golden record keeps the ledger identifier first.",
+                        "publisherRankings": [
+                            {
+                                "_type": "ConsoPublisherRanking",
+                                "publisher": "AssetRegistry.publishers.LEDGER",
+                                "rank": 0
+                            },
+                            {
+                                "_type": "ConsoPublisherRanking",
+                                "publisher": "AssetRegistry.publishers.SURVEY",
+                                "rank": 1
+                            },
+                            {
+                                "_type": "ConsoPublisherRanking",
+                                "publisher": "AssetRegistry.publishers.MANUAL",
+                                "rank": 2
+                            }
+                        ]
+                    }
+                ],
+                "uniqueKeys": [],
+                "fuzzyLookupRules": []
+            }
+        ]
+    }
+}

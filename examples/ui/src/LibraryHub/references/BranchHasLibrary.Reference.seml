@@ -1,0 +1,22 @@
+_package: LibraryHub.references
+_type: Reference
+_name: BranchHasLibrary
+label: Branch - Library
+deletePropagation: CASCADE
+validationScope: PRE_CONSO
+fromEntity: LibraryHub.entities.Branch.Branch
+fromRoleName: Branches
+fromRoleLabel: Branch
+fromRolePluralLabel: Branches
+physicalName: BRANCHHASLIBRARY
+toEntity: LibraryHub.entities.Library.Library
+toRoleName: Library
+toRolePhysicalName: LIBRARY
+toRoleLabel: Library
+foreignAttribute:
+  _type: ForeignAttribute
+  _name: Library
+  entity: LibraryHub.entities.Branch.Branch
+  label: Library
+  physicalName: LIBRARY
+  searchable: true

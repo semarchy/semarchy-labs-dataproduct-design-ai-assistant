@@ -1,0 +1,17 @@
+_package: FleetCatalog.entities.Vehicle.survivorship_rules
+_type: StandardSurvivorshipRule
+_name: DefaultRule
+entity: FleetCatalog.entities.Vehicle.Vehicle
+label: Default (same ranking as the ID)
+description: Every vehicle attribute not covered by another rule follows the publisher ranking of the ID rule.
+defaultRule: true
+consolidationStrategy: PREFERRED_PUBLISHER
+consolidationSkipNulls: false
+overrideStrategy: NO_OVERRIDE
+publisherRankings:
+- _type: ConsoPublisherRanking
+  publisher: FleetCatalog.publishers.REGISTRY
+- _type: ConsoPublisherRanking
+  publisher: FleetCatalog.publishers.TELEMATICS
+- _type: ConsoPublisherRanking
+  publisher: FleetCatalog.publishers.MANUAL

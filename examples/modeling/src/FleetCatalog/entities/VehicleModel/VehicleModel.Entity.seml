@@ -1,0 +1,63 @@
+_package: FleetCatalog.entities.VehicleModel
+_type: Entity
+_name: VehicleModel
+label: Vehicle model
+pluralLabel: Vehicle models
+entityType: BASIC
+physicalTableName: VEHMODEL
+iconUrl: images://mdi/car-info.svg
+description: Model and model year of a manufacturer. The key is computed from the manufacturer and the model's own attributes, so the same model loaded twice gets the same key.
+historizeGolden: false
+historizeMaster: false
+enableDelete: true
+attributes:
+- _type: EntityAttribute
+  _name: ModelKey
+  label: Model key
+  physicalName: MODELKEY
+  dataType: String
+  length: 60
+  mandatory: true
+  mandatoryValidationScope: PRE_CONSO
+  searchable: true
+  description: Computed key (manufacturer code, normalized model name, model year). Not typed by users.
+- _type: EntityAttribute
+  _name: ModelName
+  label: Model name
+  physicalName: MODELNAME
+  dataType: String
+  length: 80
+  mandatory: true
+  mandatoryValidationScope: PRE_CONSO
+  searchable: true
+  description: Commercial name of the model.
+- _type: EntityAttribute
+  _name: ModelYear
+  label: Model year
+  physicalName: MODELYEAR
+  dataType: Integer
+  precision: 4
+  mandatory: true
+  mandatoryValidationScope: PRE_CONSO
+  searchable: true
+  description: Model year as declared by the manufacturer.
+- _type: EntityAttribute
+  _name: BodyStyle
+  label: Body style
+  physicalName: BODYSTYLE
+  dataType: String
+  length: 20
+  searchable: true
+  description: Body style (SEDAN, VAN, TRUCK...).
+- _type: EntityAttribute
+  _name: DefaultFuelType
+  label: Default fuel type
+  physicalName: DEFFUELTYPE
+  dataType: FleetCatalog.list_of_values.FuelType
+  lovValidationScope: PRE_CONSO
+  searchable: true
+  description: Fuel type of the standard version of the model.
+primaryKey: FleetCatalog.entities.VehicleModel.VehicleModel.ModelKey
+sourceIdGeneration:
+  mode: SEMQL
+  idExpression: SUBSTR(FID_Manufacturer || '-' || UPPER(SEM_NORMALIZE(ModelName)) || '-' || ModelYear, 1, 60)

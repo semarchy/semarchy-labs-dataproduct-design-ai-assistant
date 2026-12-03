@@ -1,0 +1,12 @@
+_package: AssetRegistry.entities.Asset.enrichers
+_name: PrepareMatching
+_type: SemQLEnricher
+entity: AssetRegistry.entities.Asset.Asset
+label: Prepare matching keys
+description: Normalizes the name and derives its phonetic key before matching.
+enricherExecutionScope: PRE_CONSO
+semQlEnricherExpressions:
+- attributeName: AssetNameNorm
+  expression: RTRIM(LTRIM(UPPER(AssetName)))
+- attributeName: AssetNamePhonetic
+  expression: METAPHONE(RTRIM(LTRIM(UPPER(AssetName))), 8)

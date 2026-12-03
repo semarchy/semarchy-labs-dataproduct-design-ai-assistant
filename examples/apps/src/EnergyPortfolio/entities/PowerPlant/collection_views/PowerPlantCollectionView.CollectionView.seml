@@ -1,0 +1,58 @@
+_package: EnergyPortfolio.entities.PowerPlant.collection_views
+_type: CollectionView
+_name: PowerPlantCollectionView
+entity: EnergyPortfolio.entities.PowerPlant.PowerPlant
+default: true
+displayCard: EnergyPortfolio.entities.PowerPlant.display_cards.PowerPlantDisplayCard
+gridAllowed: false
+gridColumns: 4
+gridTextPosition: BOTTOM
+gridTileHeight: '1:1'
+gridTileLines: 1
+listAllowed: true
+listItemLines: 1
+tableAllowed: true
+tableDisplayCardColumnLabel: Power plant
+tableRowLines: 1
+tableShowDisplayCard: true
+tableColumns:
+- _type: TextColumn
+  _name: Technology
+  value: Technology
+  useCustomLabel: true
+  label: Technology
+  dataType: STRING
+  columnAlign: LEFT
+  visibleByDefault: true
+- _type: TextColumn
+  _name: CapacityMW
+  value: CapacityMW
+  useCustomLabel: true
+  label: Capacity (MW)
+  dataType: DECIMAL
+  columnAlign: RIGHT
+  visibleByDefault: true
+- _type: TextColumn
+  _name: CapacityClass
+  value: CapacityClass
+  useCustomLabel: true
+  label: Capacity class
+  dataType: STRING
+  columnAlign: LEFT
+  visibleByDefault: true
+- _type: TextColumn
+  _name: Status
+  value: Status
+  useCustomLabel: true
+  label: Status
+  dataType: STRING
+  columnAlign: LEFT
+  visibleByDefault: true
+- _type: ReferenceColumn
+  _name: GridZone
+  value: FDN_GridZone
+  useCustomLabel: false
+  dataType: STRING
+  columnAlign: LEFT
+  visibleByDefault: true
+  referencedEntity: EnergyPortfolio.entities.GridZone.GridZone

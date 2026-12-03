@@ -1,0 +1,14 @@
+label: Open data issues
+documentation: Records rejected by a validation, all entities.
+chartType: NUMBER
+pivotQuery:
+  query: PlantIssues
+  showRowTotals: false
+  showColumnTotals: false
+  rows: []
+  columns: []
+  measures:
+  - {name: Issues, attribute: Rule, aggregationType: CNT, format: {decimalPlaces: 0}}
+  measuresLocation: LAST_COLUMN
+  additionalParameters: []
+labelPlacement: TOP

@@ -1,0 +1,19 @@
+_package: AssetRegistry.entities.Asset.survivorship_rules
+_type: StandardSurvivorshipRule
+_name: SerialNumberFirstKnown
+entity: AssetRegistry.entities.Asset.Asset
+label: Serial number (first known value)
+description: Optional attribute, so it has its own rule that skips nulls. A missing serial in the ledger never erases the one from the survey.
+defaultRule: false
+consolidationStrategy: PREFERRED_PUBLISHER
+consolidationSkipNulls: true
+overrideStrategy: UNTIL_CONSOLIDATED_VAL_CHANGE
+attributes:
+- attributeName: SerialNumber
+publisherRankings:
+- _type: ConsoPublisherRanking
+  publisher: AssetRegistry.publishers.LEDGER
+- _type: ConsoPublisherRanking
+  publisher: AssetRegistry.publishers.SURVEY
+- _type: ConsoPublisherRanking
+  publisher: AssetRegistry.publishers.MANUAL

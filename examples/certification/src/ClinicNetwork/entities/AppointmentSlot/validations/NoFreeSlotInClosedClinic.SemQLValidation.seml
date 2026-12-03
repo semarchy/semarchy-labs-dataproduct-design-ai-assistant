@@ -1,0 +1,9 @@
+_package: ClinicNetwork.entities.AppointmentSlot.validations
+_type: SemQLValidation
+_name: NoFreeSlotInClosedClinic
+entity: ClinicNetwork.entities.AppointmentSlot.AppointmentSlot
+label: No free slot in a closed clinic
+description: Reads the clinic and the practitioner through the slot's references.
+validationScope: PRE_CONSO
+validationLabel: A free slot needs an open clinic and an active practitioner.
+condition: COALESCE(SlotStatus, 'FREE') <> 'FREE' OR (COALESCE(Clinic.Status, 'OPEN') <> 'CLOSED' AND COALESCE(Practitioner.Status, 'ACTIVE') = 'ACTIVE')

@@ -1,0 +1,98 @@
+_package: LibraryHub.entities.Book
+_type: Entity
+_name: Book
+label: Book
+pluralLabel: Books
+entityType: BASIC
+physicalTableName: BOOK
+iconUrl: images://mdi/book-open-variant.svg
+description: A work in the catalog. Owns its editions.
+historizeGolden: false
+historizeMaster: false
+enableDelete: true
+attributes:
+- _type: EntityAttribute
+  _name: BookCode
+  label: Book code
+  physicalName: BOOKCODE
+  dataType: String
+  length: 20
+  mandatory: true
+  mandatoryValidationScope: PRE_CONSO
+- _type: EntityAttribute
+  _name: Title
+  label: Title
+  physicalName: TITLE
+  dataType: String
+  length: 200
+  mandatory: true
+  mandatoryValidationScope: PRE_CONSO
+- _type: EntityAttribute
+  _name: Subtitle
+  label: Subtitle
+  physicalName: SUBTITLE
+  dataType: String
+  length: 200
+- _type: EntityAttribute
+  _name: Status
+  label: Status
+  physicalName: STATUS
+  dataType: LibraryHub.list_of_values.BookStatus
+  lovValidationScope: PRE_CONSO
+- _type: EntityAttribute
+  _name: Genre
+  label: Genre
+  physicalName: GENRE
+  dataType: LibraryHub.list_of_values.Genre
+  lovValidationScope: PRE_CONSO
+- _type: EntityAttribute
+  _name: Themes
+  label: Themes
+  physicalName: THEMES
+  dataType: LibraryHub.list_of_values.Theme
+  lovValidationScope: PRE_CONSO
+  multiValued: true
+  valueSeparator: ','
+  length: 200
+- _type: EntityAttribute
+  _name: OriginalLanguage
+  label: Original language
+  physicalName: ORIGINALLANGUAGE
+  dataType: String
+  length: 40
+- _type: EntityAttribute
+  _name: FirstPublished
+  label: First published
+  physicalName: FIRSTPUBLISHED
+  dataType: Date
+- _type: EntityAttribute
+  _name: CoverUrl
+  label: Cover image URL
+  physicalName: COVERURL
+  dataType: String
+  length: 500
+  searchable: false
+- _type: EntityAttribute
+  _name: InfoUrl
+  label: Catalog page
+  physicalName: INFOURL
+  dataType: String
+  length: 500
+  searchable: false
+- _type: EntityAttribute
+  _name: Synopsis
+  label: Synopsis
+  physicalName: SYNOPSIS
+  dataType: String
+  length: 2000
+  searchable: false
+- _type: EntityAttribute
+  _name: WithdrawalReason
+  label: Withdrawal reason
+  physicalName: WITHDRAWALREASON
+  dataType: String
+  length: 2000
+  searchable: false
+primaryKey: LibraryHub.entities.Book.Book.BookCode
+sourceIdGeneration:
+  mode: MANUAL

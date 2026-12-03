@@ -1,0 +1,47 @@
+_package: EnergyPortfolio.entities.GridZone
+_type: Entity
+_name: GridZone
+label: Grid zone
+pluralLabel: Grid zones
+entityType: BASIC
+physicalTableName: GRIDZONE
+iconUrl: images://mdi/transmission-tower.svg
+description: >-
+  Area of the transmission grid that a power plant feeds. Reference data entered by stewards; one record per zone, no matching.
+
+  AI agent instructions: Use Region to group or filter plants geographically.
+historizeGolden: false
+historizeMaster: false
+enableDelete: true
+attributes:
+- _type: EntityAttribute
+  _name: ZoneCode
+  label: Zone code
+  physicalName: ZONECODE
+  dataType: String
+  length: 20
+  mandatory: true
+  mandatoryValidationScope: PRE_CONSO
+  searchable: true
+  description: Unique code of the grid zone, assigned by the grid operator.
+- _type: EntityAttribute
+  _name: ZoneName
+  label: Zone name
+  physicalName: ZONENAME
+  dataType: String
+  length: 100
+  mandatory: true
+  mandatoryValidationScope: PRE_CONSO
+  searchable: true
+  description: Business name of the grid zone.
+- _type: EntityAttribute
+  _name: Region
+  label: Region
+  physicalName: REGION
+  dataType: String
+  length: 20
+  searchable: true
+  description: Region of the zone (NORTH, SOUTH, EAST, WEST). Drives the regional row filter of the RegionalAnalyst role.
+primaryKey: EnergyPortfolio.entities.GridZone.GridZone.ZoneCode
+sourceIdGeneration:
+  mode: MANUAL

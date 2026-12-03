@@ -1,0 +1,151 @@
+_package: AssetRegistry.applications
+_type: Application
+_name: AssetRegistry
+label: Asset Registry
+visibility: VISIBLE
+applicationTitle: Asset Registry
+avatarImageUrl: ''
+logoUrl: ''
+coverImageUrl: ''
+favIcon: images://default/dm-favicon.svg
+sortStrategy: POSITION
+historyBrowsingEnabled: true
+historyBrowsingRequiredRole: ''
+defaultAction: AssetRegistry.applications.AssetRegistry.Root.QuickAccess.GlobalSearch
+globalSearchConfig:
+  displaySearchForDropdown: true
+  sortBusinessViewsAlphabetically: true
+  globalSearchBusinessViews:
+  - _type: GlobalSearchBoView
+    _name: Assets
+    viewType: GD
+    businessView: AssetRegistry.entities.Asset.business_views.AssetBusinessView
+    searchTypeConfig: AssetRegistry.entities.Asset.business_views.AssetBusinessView.Asset.TextConfig
+    maxResults: 10
+    label: Assets
+navDrawer:
+- _type: FolderNavGroup
+  _name: QuickAccess
+  dividerVisible: true
+  labelVisible: false
+  linkedFolder: AssetRegistry.applications.AssetRegistry.Root.QuickAccess
+- _type: FolderNavGroup
+  _name: Registry
+  dividerVisible: true
+  labelVisible: true
+  linkedFolder: AssetRegistry.applications.AssetRegistry.Root.Registry
+- _type: FolderNavGroup
+  _name: Stewardship
+  dividerVisible: true
+  labelVisible: true
+  linkedFolder: AssetRegistry.applications.AssetRegistry.Root.Stewardship
+rootFolder:
+  _type: FolderAction
+  _name: Root
+  label: Root folder
+  image: images://mdi/folder.svg
+  imageAlign: MIDDLE_CENTER
+  imageMode: FIT
+  appActions:
+  - _type: FolderAction
+    _name: QuickAccess
+    label: Quick access
+    imageAlign: MIDDLE_CENTER
+    imageMode: FIT
+    appActions:
+    - _type: GlobalSearchAction
+      _name: GlobalSearch
+      imageAlign: MIDDLE_CENTER
+      imageMode: FIT
+    - _type: MyTasksAction
+      _name: MyTasks
+      imageAlign: MIDDLE_CENTER
+      imageMode: FIT
+      badgeVisible: true
+      image: images://mdi/inbox-multiple.svg
+  - _type: FolderAction
+    _name: Registry
+    label: Registry
+    image: images://mdi/cog.svg
+    imageAlign: MIDDLE_CENTER
+    imageMode: FIT
+    appActions:
+    - _type: BrowseBusinessViewAction
+      _name: BrowseSites
+      businessView: AssetRegistry.entities.Site.business_views.SiteBusinessView
+      label: Site hierarchy
+      imageAlign: MIDDLE_CENTER
+      imageMode: FIT
+      nbRecordsBadgeVisible: false
+      image: images://mdi/map-marker.svg
+    - _type: BrowseBusinessViewAction
+      _name: BrowseAssets
+      businessView: AssetRegistry.entities.Asset.business_views.AssetBusinessView
+      label: Assets
+      imageAlign: MIDDLE_CENTER
+      imageMode: FIT
+      nbRecordsBadgeVisible: false
+      image: images://mdi/cog.svg
+    - _type: BrowseBusinessViewAction
+      _name: BrowseInService
+      businessView: AssetRegistry.entities.Asset.business_views.AssetInServiceBusinessView
+      label: Assets in service
+      imageAlign: MIDDLE_CENTER
+      imageMode: FIT
+      nbRecordsBadgeVisible: false
+      image: images://mdi/check-circle.svg
+  - _type: FolderAction
+    _name: Stewardship
+    label: Data stewardship
+    image: images://mdi/account-wrench.svg
+    imageAlign: MIDDLE_CENTER
+    imageMode: FIT
+    appActions:
+    - _type: BrowseBusinessViewAction
+      _name: AssetsInError
+      businessView: AssetRegistry.entities.Asset.business_views.AssetBusinessView
+      label: Assets in error
+      imageAlign: MIDDLE_CENTER
+      imageMode: FIT
+      nbRecordsBadgeVisible: false
+      image: images://mdi/alert-circle.svg
+      viewType: SDWE
+    - _type: BrowseBusinessViewAction
+      _name: SitesInError
+      businessView: AssetRegistry.entities.Site.business_views.SiteFlatBusinessView
+      label: Sites in error
+      imageAlign: MIDDLE_CENTER
+      imageMode: FIT
+      nbRecordsBadgeVisible: false
+      image: images://mdi/alert-circle.svg
+      viewType: SAWE
+    - _type: BrowseBusinessViewAction
+      _name: SuggestedMerges
+      businessView: AssetRegistry.entities.Asset.business_views.AssetMatchingReviewBusinessView
+      label: Suggested merges
+      imageAlign: MIDDLE_CENTER
+      imageMode: FIT
+      nbRecordsBadgeVisible: false
+      image: images://mdi/magnify-scan.svg
+      viewType: GD
+      appliedFilter: AssetRegistry.entities.Asset.business_views.AssetMatchingReviewBusinessView.Asset.SuggestedMerges
+    - _type: BrowseBusinessViewAction
+      _name: SuspectDuplicates
+      businessView: AssetRegistry.entities.Asset.business_views.AssetMatchingReviewBusinessView
+      label: Suspect duplicates
+      imageAlign: MIDDLE_CENTER
+      imageMode: FIT
+      nbRecordsBadgeVisible: false
+      image: images://mdi/magnify-scan.svg
+      viewType: GD
+      appliedFilter: AssetRegistry.entities.Asset.business_views.AssetMatchingReviewBusinessView.Asset.SuspectDuplicates
+    - _type: BrowseBusinessViewAction
+      _name: SitesWithoutType
+      businessView: AssetRegistry.entities.Site.business_views.SiteFlatBusinessView
+      label: Sites without a type
+      imageAlign: MIDDLE_CENTER
+      imageMode: FIT
+      nbRecordsBadgeVisible: false
+      image: images://mdi/map-marker-question.svg
+      viewType: GD
+      appliedFilter: AssetRegistry.entities.Site.business_views.SiteFlatBusinessView.Site.Orphans

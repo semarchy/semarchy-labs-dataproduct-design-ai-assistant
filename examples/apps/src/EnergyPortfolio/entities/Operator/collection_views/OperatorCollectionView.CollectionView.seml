@@ -1,0 +1,26 @@
+_package: EnergyPortfolio.entities.Operator.collection_views
+_type: CollectionView
+_name: OperatorCollectionView
+entity: EnergyPortfolio.entities.Operator.Operator
+default: true
+displayCard: EnergyPortfolio.entities.Operator.display_cards.OperatorDisplayCard
+gridAllowed: false
+gridColumns: 4
+gridTextPosition: BOTTOM
+gridTileHeight: '1:1'
+gridTileLines: 1
+listAllowed: true
+listItemLines: 1
+tableAllowed: true
+tableDisplayCardColumnLabel: Operator
+tableRowLines: 1
+tableShowDisplayCard: true
+tableColumns:
+- _type: TextColumn
+  _name: OperatorCode
+  value: OperatorCode
+  useCustomLabel: true
+  label: Operator code
+  dataType: STRING
+  columnAlign: LEFT
+  visibleByDefault: true

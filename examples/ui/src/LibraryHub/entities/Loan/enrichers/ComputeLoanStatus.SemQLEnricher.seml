@@ -1,0 +1,10 @@
+_package: LibraryHub.entities.Loan.enrichers
+_name: ComputeLoanStatus
+_type: SemQLEnricher
+entity: LibraryHub.entities.Loan.Loan
+label: Compute loan status
+description: Derives the loan status from the return and due dates.
+enricherExecutionScope: PRE_CONSO
+semQlEnricherExpressions:
+- attributeName: LoanStatus
+  expression: CASE WHEN ReturnDate IS NOT NULL THEN 'RETURNED' WHEN DueDate < CURRENT_DATE() THEN 'LATE' ELSE 'OPEN' END

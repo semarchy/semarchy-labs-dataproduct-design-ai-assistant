@@ -1,0 +1,22 @@
+_package: ClinicNetwork.references
+_type: Reference
+_name: PractitionerHasSpecialty
+label: Practitioner - Specialty
+deletePropagation: RESTRICT
+validationScope: PRE_CONSO
+fromEntity: ClinicNetwork.entities.Practitioner.Practitioner
+fromRoleName: Practitioners
+fromRoleLabel: Practitioner
+fromRolePluralLabel: Practitioners
+physicalName: PRACTITIONERHASSPECIALTY
+toEntity: ClinicNetwork.entities.Specialty.Specialty
+toRoleName: Specialty
+toRolePhysicalName: SPECIALTY_CODE
+toRoleLabel: Specialty
+foreignAttribute:
+  _type: ForeignAttribute
+  _name: Specialty
+  entity: ClinicNetwork.entities.Practitioner.Practitioner
+  label: Specialty
+  physicalName: SPECIALTY_CODE
+  searchable: true

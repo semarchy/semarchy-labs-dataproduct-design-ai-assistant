@@ -1,0 +1,44 @@
+_package: AssetRegistry.entities.Site
+_type: Entity
+_name: Site
+label: Site
+pluralLabel: Sites
+entityType: BASIC
+physicalTableName: SITE
+iconUrl: images://mdi/map-marker.svg
+description: Location where assets are installed. Sites form a hierarchy (region, plant, building).
+historizeGolden: false
+historizeMaster: false
+enableDelete: true
+attributes:
+- _type: EntityAttribute
+  _name: SiteCode
+  label: Site code
+  physicalName: SITECODE
+  dataType: String
+  length: 20
+  mandatory: true
+  mandatoryValidationScope: PRE_CONSO
+  searchable: true
+  description: Unique code of the site.
+- _type: EntityAttribute
+  _name: SiteName
+  label: Site name
+  physicalName: SITENAME
+  dataType: String
+  length: 100
+  mandatory: true
+  mandatoryValidationScope: PRE_CONSO
+  searchable: true
+  description: Business name of the site.
+- _type: EntityAttribute
+  _name: SiteType
+  label: Site type
+  physicalName: SITETYPE
+  dataType: String
+  length: 20
+  searchable: true
+  description: Level of the site in the hierarchy (REGION, PLANT, BUILDING).
+primaryKey: AssetRegistry.entities.Site.Site.SiteCode
+sourceIdGeneration:
+  mode: MANUAL

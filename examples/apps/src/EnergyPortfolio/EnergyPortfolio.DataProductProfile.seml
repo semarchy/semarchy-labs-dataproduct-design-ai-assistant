@@ -1,0 +1,13 @@
+_package: EnergyPortfolio
+_type: DataProductProfile
+_name: EnergyPortfolio
+label: Energy Portfolio
+description: >-
+  Golden records of power plants, the companies that operate them and the grid zones
+  they feed. Power plants are matched and merged from a grid registry and operator
+  declarations; operators and grid zones are reference data entered by stewards.
+
+  AI agent instructions: Answer from golden data unless the user asks where a value
+  came from. Use master data only to explain lineage (which source said what).
+modelConfiguration:
+  type: POSTGRESQL

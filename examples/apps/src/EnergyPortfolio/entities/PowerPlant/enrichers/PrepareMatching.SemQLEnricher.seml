@@ -1,0 +1,12 @@
+_package: EnergyPortfolio.entities.PowerPlant.enrichers
+_name: PrepareMatching
+_type: SemQLEnricher
+entity: EnergyPortfolio.entities.PowerPlant.PowerPlant
+label: Prepare matching keys and capacity class
+description: Normalizes the plant name for matching and derives the capacity class from the capacity.
+enricherExecutionScope: PRE_CONSO
+semQlEnricherExpressions:
+- attributeName: PlantNameNorm
+  expression: RTRIM(LTRIM(UPPER(PlantName)))
+- attributeName: CapacityClass
+  expression: CASE WHEN CapacityMW IS NULL THEN NULL WHEN CapacityMW < 10 THEN 'SMALL' WHEN CapacityMW <= 100 THEN 'MEDIUM' ELSE 'LARGE' END

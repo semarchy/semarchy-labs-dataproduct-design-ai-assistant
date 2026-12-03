@@ -1,0 +1,19 @@
+{
+  "name": "sdp-data-product",
+  "version": "0.8.0",
+  "description": "Design, check and deploy Semarchy Data Platform data products with an AI agent, using the CLIs Semarchy ships and its public documentation. Semarchy Labs project: experimental, not supported, for sandboxes only.",
+  "author": {
+    "name": "Semarchy",
+    "url": "https://www.semarchy.com"
+  },
+  "homepage": "https://github.com/semarchy/semarchy-labs-dataproduct-design-ai-assistant",
+  "repository": "https://github.com/semarchy/semarchy-labs-dataproduct-design-ai-assistant",
+  "license": "Apache-2.0",
+  "keywords": [
+    "semarchy",
+    "data-product",
+    "mdm",
+    "seml",
+    "semql"
+  ]
+}

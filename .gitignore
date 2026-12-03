@@ -1,0 +1,7 @@
+node_modules/
+.DS_Store
+*.log
+# packed archives (sdp-bridge brand pack / dashboards pack)
+examples/**/*.zip
+# sdp-bridge locks (apply.lock, build.lock) and bundles
+.sdp/

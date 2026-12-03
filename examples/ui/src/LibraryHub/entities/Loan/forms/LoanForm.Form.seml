@@ -1,0 +1,75 @@
+_package: LibraryHub.entities.Loan.forms
+_type: Form
+_name: LoanForm
+entity: LibraryHub.entities.Loan.Loan
+default: true
+formTabs:
+- _type: FormTab
+  _name: Loan
+  label: Loan
+  visibleValue: '1'
+  visibleValueInterpreter: LITERAL
+  displayFormTabAs: ICON_LABEL
+  iconUrl: images://mdi/swap-horizontal.svg
+  labelWidth: '140'
+  content:
+  - _type: FormSection
+    _name: Where
+    label: Where
+    layoutDirection: COLUMN
+    content:
+    - _type: IdField
+      _name: LoanID
+      value: LoanID
+      useCustomLabel: false
+      dataType: STRING
+    - _type: ReferenceField
+      _name: FDN_Library
+      value: FDN_Library
+      useCustomLabel: false
+      dataType: STRING
+      referencedEntity: LibraryHub.entities.Library.Library
+    - _type: ReferenceField
+      _name: FDN_Branch
+      value: FDN_Branch
+      useCustomLabel: false
+      dataType: STRING
+      referencedEntity: LibraryHub.entities.Branch.Branch
+    - _type: ReferenceField
+      _name: FDN_Edition
+      value: FDN_Edition
+      useCustomLabel: false
+      dataType: STRING
+      referencedEntity: LibraryHub.entities.Edition.Edition
+  - _type: FormSection
+    _name: When
+    label: When
+    layoutDirection: COLUMN
+    content:
+    - _type: TextField
+      _name: BorrowerName
+      value: BorrowerName
+      useCustomLabel: false
+      dataType: STRING
+    - _type: DateField
+      _name: LoanDate
+      value: LoanDate
+      useCustomLabel: false
+      dataType: DATE
+    - _type: DateField
+      _name: DueDate
+      value: DueDate
+      useCustomLabel: false
+      dataType: DATE
+    - _type: DateField
+      _name: ReturnDate
+      value: ReturnDate
+      useCustomLabel: false
+      dataType: DATE
+    - _type: MenuField
+      _name: LoanStatus
+      value: LoanStatus
+      useCustomLabel: false
+      dataType: STRING
+      authoringMode: force-read-only
+      authoringModeValueInterpreter: LITERAL

@@ -1,0 +1,18 @@
+_package: LibraryHub.entities.Author.display_cards
+_type: DisplayCard
+_name: AuthorDisplayCard
+entity: LibraryHub.entities.Author.Author
+default: true
+primaryTextExpression: CASE WHEN PenName IS NOT NULL THEN PenName ELSE COALESCE(FirstName || ' ', '') || LastName END
+secondaryTextExpression: Nationality
+avatarImageValue: Portrait
+avatarImageValueInterpreter: SEMQL
+avatarImageSourceType: CONTENT
+avatarImageAlign: MIDDLE_CENTER
+avatarImageMode: FIT
+primaryImageValueInterpreter: LITERAL
+primaryImageSourceType: URL
+primaryImageAlign: MIDDLE_CENTER
+primaryImageMode: FIT
+primaryImageFallbackValueInterpreter: LITERAL
+primaryImageFallbackSourceType: URL

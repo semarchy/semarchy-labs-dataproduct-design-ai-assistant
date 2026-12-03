@@ -1,0 +1,17 @@
+_package: AssetRegistry.entities.Asset.dups_managers
+_type: DupsManager
+_name: ManageAssetDups
+label: Manage asset duplicates
+description: Duplicate management space for assets.
+entity: AssetRegistry.entities.Asset.Asset
+enableMasterValuePicking: true
+displayCard: AssetRegistry.entities.Asset.display_cards.AssetDisplayCard
+formTab: AssetRegistry.entities.Asset.forms.AssetForm.Asset
+tableViewCollection: AssetRegistry.entities.Asset.collection_views.AssetCollectionView
+collectionView: AssetRegistry.entities.Asset.collection_views.AssetCollectionView
+checkoutDefaultDisplayType: TABLE
+checkoutCustomSortEnabled: false
+checkoutUserDefinedSortEnabled: true
+checkoutDisplayGridAllowed: false
+checkoutDisplayListAllowed: true
+checkoutDisplayTableAllowed: true

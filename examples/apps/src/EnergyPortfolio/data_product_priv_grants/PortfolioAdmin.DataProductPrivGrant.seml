@@ -1,0 +1,7 @@
+_package: EnergyPortfolio.data_product_priv_grants
+_name: PortfolioAdmin
+_type: DataProductPrivGrant
+roleName: PortfolioAdmin
+label: Portfolio data administrator
+description: Full access to every entity and attribute in the applications.
+dataAdminRole: true

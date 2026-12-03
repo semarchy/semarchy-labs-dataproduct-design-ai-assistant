@@ -1,0 +1,26 @@
+_package: LibraryHub.entities.Branch.collection_views
+_type: CollectionView
+_name: BranchPickerCollectionView
+entity: LibraryHub.entities.Branch.Branch
+default: false
+displayCard: LibraryHub.entities.Branch.display_cards.BranchDisplayCard
+gridAllowed: false
+gridColumns: 4
+gridTextPosition: BOTTOM
+gridTileHeight: '1:1'
+gridTileLines: 1
+listAllowed: true
+listItemLines: 2
+listShowDisplayCardAvatar: true
+tableAllowed: true
+tableDisplayCardColumnLabel: Branch
+tableRowLines: 1
+tableShowDisplayCard: true
+tableColumns:
+- _type: TextColumn
+  _name: City
+  value: City
+  useCustomLabel: false
+  dataType: STRING
+  columnAlign: LEFT
+  visibleByDefault: true

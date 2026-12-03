@@ -1,0 +1,48 @@
+_package: LibraryHub.entities.Branch.collection_views
+_type: CollectionView
+_name: BranchCollectionView
+entity: LibraryHub.entities.Branch.Branch
+default: true
+displayCard: LibraryHub.entities.Branch.display_cards.BranchDisplayCard
+gridAllowed: false
+gridColumns: 4
+gridTextPosition: BOTTOM
+gridTileHeight: '1:1'
+gridTileLines: 1
+listAllowed: true
+listItemLines: 2
+listShowDisplayCardAvatar: true
+tableAllowed: true
+tableDisplayCardColumnLabel: Branch
+tableRowLines: 1
+tableShowDisplayCard: true
+tableColumns:
+- _type: TextColumn
+  _name: City
+  value: City
+  useCustomLabel: false
+  dataType: STRING
+  columnAlign: LEFT
+  visibleByDefault: true
+- _type: MenuColumn
+  _name: Status
+  value: Status
+  useCustomLabel: false
+  dataType: STRING
+  columnAlign: LEFT
+  visibleByDefault: true
+- _type: DateColumn
+  _name: OpenedOn
+  value: OpenedOn
+  useCustomLabel: false
+  dataType: DATE
+  columnAlign: LEFT
+  visibleByDefault: true
+- _type: ReferenceColumn
+  _name: Library
+  value: FDN_Library
+  useCustomLabel: false
+  dataType: STRING
+  columnAlign: LEFT
+  visibleByDefault: true
+  referencedEntity: LibraryHub.entities.Library.Library

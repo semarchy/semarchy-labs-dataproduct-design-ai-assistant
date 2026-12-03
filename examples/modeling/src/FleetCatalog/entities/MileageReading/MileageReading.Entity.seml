@@ -1,0 +1,54 @@
+_package: FleetCatalog.entities.MileageReading
+_type: Entity
+_name: MileageReading
+label: Mileage reading
+pluralLabel: Mileage readings
+entityType: BASIC
+physicalTableName: MILEAGE
+iconUrl: images://mdi/speedometer.svg
+description: Odometer reading of a vehicle at a date. Satellite of the golden vehicle; deleted with it.
+historizeGolden: false
+historizeMaster: false
+enableDelete: true
+attributes:
+- _type: EntityAttribute
+  _name: ReadingID
+  label: Reading ID
+  physicalName: READINGID
+  dataType: LongInteger
+  precision: 18
+  mandatory: true
+  mandatoryValidationScope: PRE_CONSO
+  searchable: true
+  description: Generated identifier of the reading.
+- _type: EntityAttribute
+  _name: ReadingDate
+  label: Reading date
+  physicalName: READINGDATE
+  dataType: Date
+  mandatory: true
+  mandatoryValidationScope: PRE_CONSO
+  searchable: true
+  description: Date of the reading.
+- _type: EntityAttribute
+  _name: OdometerKm
+  label: Odometer (km)
+  physicalName: ODOMETERKM
+  dataType: Integer
+  precision: 9
+  mandatory: true
+  mandatoryValidationScope: PRE_CONSO
+  searchable: false
+  description: Odometer value in kilometres.
+- _type: EntityAttribute
+  _name: ReadingSource
+  label: Reading source
+  physicalName: READINGSOURCE
+  dataType: String
+  length: 20
+  searchable: true
+  description: Where the reading comes from (TELEMATICS, WORKSHOP, DRIVER).
+primaryKey: FleetCatalog.entities.MileageReading.MileageReading.ReadingID
+sourceIdGeneration:
+  mode: SEQUENCE
+  startWith: 1

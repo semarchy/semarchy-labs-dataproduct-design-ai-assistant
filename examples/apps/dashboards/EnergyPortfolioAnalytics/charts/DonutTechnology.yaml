@@ -1,0 +1,16 @@
+label: Capacity by technology
+documentation: Share of installed capacity per technology.
+chartType: DONUT
+pivotQuery:
+  query: PlantProfile
+  showRowTotals: false
+  showColumnTotals: false
+  rows: []
+  columns:
+  - {name: Technology, attribute: Technology}
+  measures:
+  - {name: Capacity, attribute: Capacity MW, aggregationType: SUM, format: {decimalPlaces: 0}}
+  measuresLocation: LAST_COLUMN
+  additionalParameters: []
+labelPlacement: TOP
+enableDrilldown: true

@@ -1,0 +1,16 @@
+_package: EnergyPortfolio.data_retention_policies
+_type: DataRetentionPolicy
+_name: DefaultRetention
+description: Default retention for the fixture.
+historyType: PERIOD
+historyDuration: 5
+historyUnit: YEAR
+deletionsType: PERIOD
+deletionsDuration: 3
+deletionsUnit: YEAR
+sourceDataType: PERIOD
+sourceDataDuration: 2
+sourceDataUnit: YEAR
+sourceErrorsType: PERIOD
+sourceErrorsDuration: 6
+sourceErrorsUnit: MONTH

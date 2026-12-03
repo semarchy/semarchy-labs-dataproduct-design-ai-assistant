@@ -1,0 +1,12 @@
+_package: FleetCatalog.entities.Owner.enrichers
+_type: SemQLEnricher
+_name: PrepareOwnerMatching
+entity: FleetCatalog.entities.Owner.Owner
+label: Prepare owner matching keys
+description: Normalizes the owner name and derives its phonetic key before matching.
+enricherExecutionScope: PRE_CONSO
+semQlEnricherExpressions:
+- attributeName: OwnerNameNorm
+  expression: UPPER(RTRIM(LTRIM(SEM_NORMALIZE(OwnerName))))
+- attributeName: OwnerNamePhonetic
+  expression: METAPHONE(UPPER(RTRIM(LTRIM(SEM_NORMALIZE(OwnerName)))), 8)

@@ -1,0 +1,9 @@
+_package: ClinicNetwork.entities.PractitionerClinic.validations
+_type: SemQLValidation
+_name: OnePrimaryClinic
+entity: ClinicNetwork.entities.PractitionerClinic.PractitionerClinic
+label: One primary clinic per practitioner
+description: Flags a primary assignment when the practitioner already has another primary assignment.
+validationScope: PRE_CONSO
+validationLabel: This practitioner already has a primary clinic.
+condition: SEM_CAST_STRING(IsPrimary) <> 'true' OR (lookup count from Practitioner.ClinicAssignments where SEM_CAST_STRING(IsPrimary) = 'true' AND AssignmentID <> ParentRecord.AssignmentID end) = 0

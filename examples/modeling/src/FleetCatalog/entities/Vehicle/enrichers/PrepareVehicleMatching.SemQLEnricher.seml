@@ -1,0 +1,12 @@
+_package: FleetCatalog.entities.Vehicle.enrichers
+_type: SemQLEnricher
+_name: PrepareVehicleMatching
+entity: FleetCatalog.entities.Vehicle.Vehicle
+label: Prepare vehicle matching keys
+description: Upper-cases the VIN and strips separators from the plate before matching.
+enricherExecutionScope: PRE_CONSO
+semQlEnricherExpressions:
+- attributeName: Vin
+  expression: UPPER(RTRIM(LTRIM(Vin)))
+- attributeName: PlateNorm
+  expression: UPPER(REPLACE(REPLACE(PlateNumber, ' ', ''), '-', ''))

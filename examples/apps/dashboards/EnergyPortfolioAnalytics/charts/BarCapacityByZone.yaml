@@ -1,0 +1,18 @@
+label: Capacity by grid zone
+documentation: Installed capacity per grid zone, largest first.
+chartType: BAR
+pivotQuery:
+  query: PlantProfile
+  showRowTotals: false
+  showColumnTotals: false
+  rows:
+  - name: Zone
+    attribute: Grid zone
+    valuesSortStrategy: {sortBy: MEASURE, sortDirection: DESC, measureName: Capacity}
+  columns: []
+  measures:
+  - {name: Capacity, attribute: Capacity MW, aggregationType: SUM, format: {decimalPlaces: 0}}
+  measuresLocation: LAST_COLUMN
+  additionalParameters: [Technology]
+labelPlacement: TOP
+enableDrilldown: true

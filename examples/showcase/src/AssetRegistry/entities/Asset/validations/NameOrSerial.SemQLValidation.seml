@@ -1,0 +1,9 @@
+_package: AssetRegistry.entities.Asset.validations
+_name: NameOrSerial
+_type: SemQLValidation
+entity: AssetRegistry.entities.Asset.Asset
+label: Name or serial number required
+description: An asset needs a name or a serial number to be matched.
+validationScope: PRE_CONSO
+validationLabel: An asset needs a name or a serial number.
+condition: AssetName IS NOT NULL OR SerialNumber IS NOT NULL

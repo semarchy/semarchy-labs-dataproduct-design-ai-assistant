@@ -1,0 +1,12 @@
+_package: EnergyPortfolio.entities.PowerPlant.action_sets
+_type: ActionSet
+_name: PowerPlantActionSet
+entity: EnergyPortfolio.entities.PowerPlant.PowerPlant
+label: Actions
+defaultActionSet: true
+actions:
+- _type: ExportAction
+  _name: Export
+  label: Export
+  useCustomLabel: true
+  waitDialogEnabled: false

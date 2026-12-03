@@ -1,0 +1,76 @@
+_package: FleetCatalog.entities.Ownership
+_type: Entity
+_name: Ownership
+label: Ownership
+pluralLabel: Ownerships
+entityType: FUZZY_MATCHED
+physicalTableName: OWNERSHIP
+iconUrl: images://mdi/key-link.svg
+description: Association between a vehicle and an owner, with the period and share of ownership. Both feeds report it, so it is matched like its two parents.
+historizeGolden: true
+historizeMaster: false
+enableDelete: true
+attributes:
+- _type: EntityAttribute
+  _name: OwnershipID
+  label: Ownership ID
+  physicalName: OWNERSHIPID
+  dataType: LongInteger
+  precision: 18
+  mandatory: true
+  mandatoryValidationScope: PRE_CONSO
+  searchable: true
+  description: Identifier of the ownership in its source feed.
+- _type: EntityAttribute
+  _name: StartDate
+  label: Owned since
+  physicalName: STARTDATE
+  dataType: Date
+  mandatory: true
+  mandatoryValidationScope: PRE_CONSO
+  searchable: true
+  description: First day of ownership.
+- _type: EntityAttribute
+  _name: EndDate
+  label: Owned until
+  physicalName: ENDDATE
+  dataType: Date
+  searchable: true
+  description: Last day of ownership. Empty while the ownership is current.
+- _type: EntityAttribute
+  _name: SharePercent
+  label: Share (%)
+  physicalName: SHAREPCT
+  dataType: Decimal
+  precision: 5
+  scale: 2
+  searchable: false
+  description: Share of the vehicle held by this owner, in percent.
+primaryKey: FleetCatalog.entities.Ownership.Ownership.OwnershipID
+sourceIdGeneration:
+  mode: MANUAL
+goldenIdGeneration:
+  mode: SEQUENCE
+  startWith: 1
+matcher:
+  _type: SemQLMatcher
+  _name: OwnershipMatcher
+  matchRules:
+  - _type: SemQLMatchRule
+    _name: SameVehicleOwnerStart
+    label: Same vehicle, owner and start date
+    condition: Record1.Vehicle.VehicleID = Record2.Vehicle.VehicleID AND Record1.Owner.OwnerID = Record2.Owner.OwnerID AND Record1.StartDate = Record2.StartDate
+    matchScore: 100
+    binningExpressions:
+    - expression: StartDate
+  useTransitiveMatchScore: true
+  useMultiIterationGrouping: true
+  mergeThresholdNewGroup: 90
+  mergeThresholdMergingUnconfirmed: 90
+  mergeThresholdMergingConfirmed: 90
+  mergeThresholdMergingConfirmedWithUnconfirmed: 90
+  mergeThresholdMergingUnconfirmedWithNewMasters: 90
+  mergeThresholdMergingConfirmedWithNewMasters: 90
+  mergeThresholdRemergingPreviouslySplit: 100
+  autoConfirmGoldenThreshold: 99
+  autoConfirmSingletons: false

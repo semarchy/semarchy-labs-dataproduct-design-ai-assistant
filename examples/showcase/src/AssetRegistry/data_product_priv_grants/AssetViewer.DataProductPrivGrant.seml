@@ -1,0 +1,25 @@
+_package: AssetRegistry.data_product_priv_grants
+_name: AssetViewer
+_type: DataProductPrivGrant
+roleName: AssetViewer
+label: Asset viewer
+description: Asset viewer
+entityPrivGrants:
+- _type: EntityPrivGrant
+  entity: AssetRegistry.entities.Site.Site
+  _name: Site
+  checkoutAllowed: true
+  createAllowed: false
+  deleteAllowed: false
+  exportAllowed: true
+  removeAllowed: false
+  defaultAccessType: READ
+- _type: EntityPrivGrant
+  entity: AssetRegistry.entities.Asset.Asset
+  _name: Asset
+  checkoutAllowed: true
+  createAllowed: false
+  deleteAllowed: false
+  exportAllowed: true
+  removeAllowed: false
+  defaultAccessType: READ

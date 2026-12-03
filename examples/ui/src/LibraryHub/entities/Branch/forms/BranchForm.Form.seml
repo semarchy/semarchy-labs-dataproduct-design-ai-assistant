@@ -1,0 +1,121 @@
+_package: LibraryHub.entities.Branch.forms
+_type: Form
+_name: BranchForm
+entity: LibraryHub.entities.Branch.Branch
+default: true
+formTabs:
+- _type: FormTab
+  _name: Branch
+  label: Branch
+  visibleValue: '1'
+  visibleValueInterpreter: LITERAL
+  displayFormTabAs: ICON_LABEL
+  iconUrl: images://mdi/map-marker.svg
+  labelWidth: '140'
+  content:
+  - _type: FormContainer
+    _name: Columns
+    layoutDirection: ROW
+    content:
+    - _type: FormContainer
+      _name: DetailsColumn
+      layoutDirection: COLUMN
+      relativeWidth: 50
+      content:
+      - _type: FormSection
+        _name: Identification
+        label: Identification
+        layoutDirection: COLUMN
+        content:
+        - _type: IdField
+          _name: BranchCode
+          value: BranchCode
+          useCustomLabel: false
+          dataType: STRING
+        - _type: TextField
+          _name: BranchName
+          value: BranchName
+          useCustomLabel: false
+          dataType: STRING
+        - _type: ReferenceField
+          _name: FDN_Library
+          value: FDN_Library
+          useCustomLabel: false
+          dataType: STRING
+          referencedEntity: LibraryHub.entities.Library.Library
+        - _type: MenuField
+          _name: Status
+          value: Status
+          useCustomLabel: false
+          dataType: STRING
+        - _type: DateField
+          _name: OpenedOn
+          value: OpenedOn
+          useCustomLabel: false
+          dataType: DATE
+      - _type: FormSection
+        _name: Address
+        label: Address
+        layoutDirection: COLUMN
+        content:
+        - _type: TextField
+          _name: Street
+          value: Street
+          useCustomLabel: false
+          dataType: STRING
+        - _type: TextField
+          _name: City
+          value: City
+          useCustomLabel: false
+          dataType: STRING
+        - _type: TextField
+          _name: Latitude
+          value: Latitude
+          useCustomLabel: false
+          dataType: DECIMAL
+        - _type: TextField
+          _name: Longitude
+          value: Longitude
+          useCustomLabel: false
+          dataType: DECIMAL
+    - _type: FormContainer
+      _name: InsightColumn
+      layoutDirection: COLUMN
+      relativeWidth: 50
+      content:
+      - _type: FormSection
+        _name: Location
+        label: Location
+        layoutDirection: COLUMN
+        visibleValue: Latitude IS NOT NULL AND Longitude IS NOT NULL
+        visibleValueInterpreter: SEMQL
+        content:
+        - _type: ObjectField
+          _name: LocationMap
+          value: "'https://www.openstreetmap.org/export/embed.html?bbox=' || (Longitude - 0.01) || '%2C' || (Latitude - 0.01) || '%2C' || (Longitude + 0.01) || '%2C' || (Latitude + 0.01) || '&layer=mapnik&marker=' || Latitude || '%2C' || Longitude"
+          useCustomLabel: true
+          label: Map
+          dataType: STRING
+          authoringMode: force-browsing
+          authoringModeValueInterpreter: LITERAL
+          componentProperties:
+            sourceType: url
+            sourceTypeValueInterpreter: LITERAL
+            objectHeight: '260'
+            objectHeightValueInterpreter: LITERAL
+      - _type: FormSection
+        _name: Activity
+        label: Activity
+        layoutDirection: COLUMN
+        content:
+        - _type: MarkdownField
+          _name: OpenLoansSummary
+          value: "CASE WHEN BranchCode IS NOT NULL THEN '**Open loans:** ' || COALESCE(lookup string_agg (BorrowerName || ' (due ' || DueDate || ')') separated by ', ' from BranchLoans where LoanStatus = 'OPEN' order by DueDate end, 'none') ELSE '' END"
+          componentProperties:
+            contentHeight: '48'
+            contentHeightValueInterpreter: LITERAL
+          useCustomLabel: true
+          label: Open loans
+          dataType: STRING
+          authoringMode: force-browsing
+          authoringModeValueInterpreter: LITERAL

@@ -1,0 +1,311 @@
+_package: EnergyPortfolio.applications
+_type: Application
+_name: EnergyPortfolio
+label: Energy Portfolio
+description: Main application for everyone who reads or maintains the portfolio.
+visibility: VISIBLE
+applicationTitle: Energy Portfolio
+avatarImageUrl: images://EnergyPortfolio/avatar.svg
+logoUrl: images://EnergyPortfolio/logo.svg
+coverImageUrl: images://EnergyPortfolio/cover.svg
+favIcon: images://EnergyPortfolio/favicon.svg
+primaryColor: md:indigo
+secondaryColor: md:amber
+titleBarDefaultColor: 'css: #1A237E'
+titleBarDefaultContrastColor: 'css: #FFFFFF'
+sortStrategy: POSITION
+historyBrowsingEnabled: true
+historyBrowsingRequiredRole: ''
+defaultAction: EnergyPortfolio.applications.EnergyPortfolio.Root.QuickAccess.GlobalSearch
+globalSearchConfig:
+  displaySearchForDropdown: true
+  sortBusinessViewsAlphabetically: true
+  globalSearchBusinessViews:
+  - _type: GlobalSearchBoView
+    _name: Plants
+    viewType: GD
+    businessView: EnergyPortfolio.entities.PowerPlant.business_views.PowerPlantBusinessView
+    searchTypeConfig: EnergyPortfolio.entities.PowerPlant.business_views.PowerPlantBusinessView.PowerPlant.TextConfig
+    maxResults: 10
+    label: Power plants
+  - _type: GlobalSearchBoView
+    _name: Operators
+    viewType: GD
+    businessView: EnergyPortfolio.entities.Operator.business_views.OperatorBusinessView
+    searchTypeConfig: EnergyPortfolio.entities.Operator.business_views.OperatorBusinessView.Operator.TextConfig
+    maxResults: 10
+    label: Operators
+documentationConfig:
+  documentation: |
+    # Energy Portfolio
+
+    The golden record of every power plant, with its operator and its grid zone.
+
+    - **Plants**: [Power plant](doc://Entity:PowerPlant), its [capacity](doc://Entity:PowerPlant/Attribute:CapacityMW) and [grid zone](doc://Reference:PlantInZone).
+    - **Parties**: [Operator](doc://Entity:Operator).
+
+    The [model diagram](diagram://EnergyPortfolio) shows how they connect.
+  documentationConfigDiagrams:
+  - _type: DocumentationConfigDiagram
+    _name: Model
+    label: Model
+    modelDiagram: EnergyPortfolio.model_diagrams.EnergyPortfolio
+navDrawer:
+- _type: FolderNavGroup
+  _name: QuickAccess
+  dividerVisible: false
+  labelVisible: false
+  linkedFolder: EnergyPortfolio.applications.EnergyPortfolio.Root.QuickAccess
+- _type: FolderNavGroup
+  _name: Portfolio
+  dividerVisible: true
+  labelVisible: true
+  linkedFolder: EnergyPortfolio.applications.EnergyPortfolio.Root.Portfolio
+- _type: FolderNavGroup
+  _name: Stewardship
+  dividerVisible: true
+  labelVisible: true
+  linkedFolder: EnergyPortfolio.applications.EnergyPortfolio.Root.Stewardship
+- _type: FolderNavGroup
+  _name: Administration
+  dividerVisible: true
+  labelVisible: true
+  linkedFolder: EnergyPortfolio.applications.EnergyPortfolio.Root.Administration
+rootFolder:
+  _type: FolderAction
+  _name: Root
+  label: Home
+  image: images://mdi/home.svg
+  imageAlign: MIDDLE_CENTER
+  imageMode: FIT
+  appActions:
+  - _type: FolderAction
+    _name: QuickAccess
+    label: Quick access
+    image: images://mdi/star.svg
+    imageAlign: MIDDLE_CENTER
+    imageMode: FIT
+    iconColor: md:amber
+    appActions:
+    - _type: GlobalSearchAction
+      _name: GlobalSearch
+      imageAlign: MIDDLE_CENTER
+      imageMode: FIT
+    - _type: MyTasksAction
+      _name: MyTasks
+      image: images://mdi/inbox-multiple.svg
+      imageAlign: MIDDLE_CENTER
+      imageMode: FIT
+      badgeVisible: true
+    - _type: OpenDashboardAction
+      _name: SolarFleet
+      label: Solar fleet dashboard
+      description: Capacity and status of the solar plants
+      image: images://EnergyPortfolio/tile-solar.svg
+      icon: images://mdi/solar-power.svg
+      imageAlign: MIDDLE_CENTER
+      imageMode: FIT
+      dashboardApplication: EnergyPortfolioAnalytics
+      dashboard: GenerationMix
+      parameters:
+      - _type: ActionDashboardParameter
+        _name: Technology
+        value: SOLAR
+        valueInterpreter: LITERAL
+  - _type: FolderAction
+    _name: Portfolio
+    label: Portfolio
+    image: images://mdi/briefcase.svg
+    imageAlign: MIDDLE_CENTER
+    imageMode: FIT
+    iconColor: md:blue
+    appActions:
+    - _type: FolderAction
+      _name: Generation
+      label: Generation
+      image: images://mdi/factory.svg
+      imageAlign: MIDDLE_CENTER
+      imageMode: FIT
+      iconColor: md:blue
+      appActions:
+      - _type: BrowseBusinessViewAction
+        _name: BrowsePlants
+        businessView: EnergyPortfolio.entities.PowerPlant.business_views.PowerPlantBusinessView
+        label: Power plants
+        image: images://mdi/factory.svg
+        imageAlign: MIDDLE_CENTER
+        imageMode: FIT
+        nbRecordsBadgeVisible: false
+      - _type: BrowseBusinessViewAction
+        _name: PlantsInService
+        businessView: EnergyPortfolio.entities.PowerPlant.business_views.PowerPlantBusinessView
+        label: Plants in service
+        image: images://mdi/check-circle.svg
+        imageAlign: MIDDLE_CENTER
+        imageMode: FIT
+        nbRecordsBadgeVisible: false
+        viewType: GD
+        appliedFilter: EnergyPortfolio.entities.PowerPlant.business_views.PowerPlantBusinessView.PowerPlant.InService
+    - _type: FolderAction
+      _name: Grid
+      label: Grid
+      image: images://mdi/transmission-tower.svg
+      imageAlign: MIDDLE_CENTER
+      imageMode: FIT
+      iconColor: md:blue
+      appActions:
+      - _type: BrowseBusinessViewAction
+        _name: BrowseGridZones
+        businessView: EnergyPortfolio.entities.GridZone.business_views.GridZoneBusinessView
+        label: Grid zones
+        image: images://EnergyPortfolio/tile-grid.svg
+        imageAlign: MIDDLE_CENTER
+        imageMode: FIT
+        nbRecordsBadgeVisible: false
+    - _type: FolderAction
+      _name: Parties
+      label: Parties
+      image: images://mdi/domain.svg
+      imageAlign: MIDDLE_CENTER
+      imageMode: FIT
+      iconColor: md:blue
+      appActions:
+      - _type: BrowseBusinessViewAction
+        _name: BrowseOperators
+        businessView: EnergyPortfolio.entities.Operator.business_views.OperatorBusinessView
+        label: Operators
+        image: images://mdi/domain.svg
+        imageAlign: MIDDLE_CENTER
+        imageMode: FIT
+        nbRecordsBadgeVisible: false
+  - _type: FolderAction
+    _name: Stewardship
+    label: Data stewardship
+    image: images://mdi/account-wrench.svg
+    imageAlign: MIDDLE_CENTER
+    imageMode: FIT
+    iconColor: md:red
+    requiredRole: PortfolioSteward
+    appActions:
+    - _type: FolderAction
+      _name: Errors
+      label: Data in error
+      image: images://mdi/alert-circle.svg
+      imageAlign: MIDDLE_CENTER
+      imageMode: FIT
+      iconColor: md:red
+      requiredRole: PortfolioSteward
+      appActions:
+      - _type: BrowseBusinessViewAction
+        _name: PlantsInError
+        businessView: EnergyPortfolio.entities.PowerPlant.business_views.PowerPlantBusinessView
+        label: Plants in error
+        image: images://mdi/factory.svg
+        imageAlign: MIDDLE_CENTER
+        imageMode: FIT
+        nbRecordsBadgeVisible: false
+        viewType: SDWE
+        requiredRole: PortfolioSteward
+      - _type: BrowseBusinessViewAction
+        _name: ZonesInError
+        businessView: EnergyPortfolio.entities.GridZone.business_views.GridZoneBusinessView
+        label: Grid zones in error
+        image: images://mdi/transmission-tower.svg
+        imageAlign: MIDDLE_CENTER
+        imageMode: FIT
+        nbRecordsBadgeVisible: false
+        viewType: SAWE
+        requiredRole: PortfolioSteward
+      - _type: BrowseBusinessViewAction
+        _name: OperatorsInError
+        businessView: EnergyPortfolio.entities.Operator.business_views.OperatorBusinessView
+        label: Operators in error
+        image: images://mdi/domain.svg
+        imageAlign: MIDDLE_CENTER
+        imageMode: FIT
+        nbRecordsBadgeVisible: false
+        viewType: SAWE
+        requiredRole: PortfolioSteward
+    - _type: FolderAction
+      _name: Worklists
+      label: Worklists
+      image: images://mdi/clipboard-list.svg
+      imageAlign: MIDDLE_CENTER
+      imageMode: FIT
+      iconColor: md:orange
+      requiredRole: PortfolioSteward
+      appActions:
+      - _type: BrowseBusinessViewAction
+        _name: PlantsMissingCapacity
+        businessView: EnergyPortfolio.entities.PowerPlant.business_views.PowerPlantBusinessView
+        label: Capacity to complete
+        image: images://mdi/gauge-empty.svg
+        imageAlign: MIDDLE_CENTER
+        imageMode: FIT
+        nbRecordsBadgeVisible: true
+        viewType: GD
+        appliedFilter: EnergyPortfolio.entities.PowerPlant.business_views.PowerPlantBusinessView.PowerPlant.MissingCapacity
+        requiredRole: PortfolioSteward
+      - _type: BrowseBusinessViewAction
+        _name: ZonesWithoutRegion
+        businessView: EnergyPortfolio.entities.GridZone.business_views.GridZoneBusinessView
+        label: Zones without a region
+        image: images://mdi/map-marker-question.svg
+        imageAlign: MIDDLE_CENTER
+        imageMode: FIT
+        nbRecordsBadgeVisible: true
+        viewType: GD
+        appliedFilter: EnergyPortfolio.entities.GridZone.business_views.GridZoneBusinessView.GridZone.NoRegion
+        requiredRole: PortfolioSteward
+    - _type: FolderAction
+      _name: Matching
+      label: Matching review
+      image: images://mdi/magnify-scan.svg
+      imageAlign: MIDDLE_CENTER
+      imageMode: FIT
+      iconColor: md:purple
+      requiredRole: PortfolioSteward
+      appActions:
+      - _type: BrowseBusinessViewAction
+        _name: SuggestedMerges
+        businessView: EnergyPortfolio.entities.PowerPlant.business_views.PowerPlantReviewBusinessView
+        label: Suggested merges
+        image: images://mdi/call-merge.svg
+        imageAlign: MIDDLE_CENTER
+        imageMode: FIT
+        nbRecordsBadgeVisible: true
+        viewType: GD
+        appliedFilter: EnergyPortfolio.entities.PowerPlant.business_views.PowerPlantReviewBusinessView.PowerPlant.SuggestedMerges
+        requiredRole: PortfolioSteward
+      - _type: BrowseBusinessViewAction
+        _name: SuspectDuplicates
+        businessView: EnergyPortfolio.entities.PowerPlant.business_views.PowerPlantReviewBusinessView
+        label: Suspect duplicates
+        image: images://mdi/content-duplicate.svg
+        imageAlign: MIDDLE_CENTER
+        imageMode: FIT
+        nbRecordsBadgeVisible: true
+        viewType: GD
+        appliedFilter: EnergyPortfolio.entities.PowerPlant.business_views.PowerPlantReviewBusinessView.PowerPlant.SuspectDuplicates
+        requiredRole: PortfolioSteward
+  - _type: FolderAction
+    _name: Administration
+    label: Administration
+    image: images://mdi/cog.svg
+    imageAlign: MIDDLE_CENTER
+    imageMode: FIT
+    iconColor: md:grey
+    requiredRole: PortfolioAdmin
+    appActions:
+    - _type: OpenDocumentationAction
+      _name: Documentation
+      label: Data product documentation
+      imageAlign: MIDDLE_CENTER
+      imageMode: FIT
+      requiredRole: PortfolioAdmin
+    - _type: BrowseEntitiesFolderAction
+      _name: Entities
+      lineageEnabled: true
+      imageAlign: MIDDLE_CENTER
+      imageMode: FIT
+      requiredRole: PortfolioAdmin

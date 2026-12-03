@@ -1,0 +1,31 @@
+_package: AssetRegistry.entities.Site.action_sets
+_type: ActionSet
+_name: SiteActionSet
+entity: AssetRegistry.entities.Site.Site
+label: Site actions
+defaultActionSet: true
+actions:
+- _type: CreateAction
+  _name: Create
+  label: Create
+  useCustomLabel: true
+  stepper: AssetRegistry.entities.Site.steppers.AuthorSite
+  createMultiple: false
+  createdRecordType: GOLDEN
+  waitDialogEnabled: false
+  allowOtherPublishers: true
+- _type: EditAction
+  _name: Edit
+  label: Edit
+  useCustomLabel: true
+  stepper: AssetRegistry.entities.Site.steppers.AuthorSite
+  multipleSelectionAllowed: true
+  availableForGoldenData: true
+  availableForMasterData: false
+  availableForErrorData: false
+  waitDialogEnabled: false
+- _type: ExportAction
+  _name: Export
+  label: Export
+  useCustomLabel: true
+  waitDialogEnabled: false

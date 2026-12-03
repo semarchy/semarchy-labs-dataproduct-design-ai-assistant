@@ -1,0 +1,47 @@
+_package: LibraryHub.entities.Edition.collection_views
+_type: CollectionView
+_name: EditionCollectionView
+entity: LibraryHub.entities.Edition.Edition
+default: true
+displayCard: LibraryHub.entities.Edition.display_cards.EditionDisplayCard
+gridAllowed: false
+gridColumns: 4
+gridTextPosition: BOTTOM
+gridTileHeight: '1:1'
+gridTileLines: 1
+listAllowed: true
+listItemLines: 2
+listShowDisplayCardAvatar: true
+tableAllowed: true
+tableDisplayCardColumnLabel: Edition
+tableRowLines: 1
+tableShowDisplayCard: true
+tableColumns:
+- _type: MenuColumn
+  _name: Format
+  value: Format
+  useCustomLabel: false
+  dataType: STRING
+  columnAlign: LEFT
+  visibleByDefault: true
+- _type: TextColumn
+  _name: Isbn
+  value: Isbn
+  useCustomLabel: false
+  dataType: STRING
+  columnAlign: LEFT
+  visibleByDefault: true
+- _type: DateColumn
+  _name: PublicationDate
+  value: PublicationDate
+  useCustomLabel: false
+  dataType: DATE
+  columnAlign: LEFT
+  visibleByDefault: true
+- _type: TextColumn
+  _name: CopiesOwned
+  value: CopiesOwned
+  useCustomLabel: false
+  dataType: INTEGER
+  columnAlign: RIGHT
+  visibleByDefault: true

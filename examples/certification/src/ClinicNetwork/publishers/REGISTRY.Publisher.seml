@@ -1,0 +1,6 @@
+_package: ClinicNetwork.publishers
+_type: Publisher
+_name: REGISTRY
+label: Clinic registry feed
+active: true
+code: REGISTRY

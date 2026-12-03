@@ -1,0 +1,10 @@
+_package: LibraryHub.entities.Edition.enrichers
+_name: ComputeLock
+_type: SemQLEnricher
+entity: LibraryHub.entities.Edition.Edition
+label: Compute edition lock
+description: Locks the publication details of a retired edition.
+enricherExecutionScope: PRE_CONSO
+semQlEnricherExpressions:
+- attributeName: IsLocked
+  expression: CASE WHEN EditionStatus = 'RETIRED' THEN '1' ELSE '0' END

@@ -1,0 +1,25 @@
+_package: ClinicNetwork.certification_jobs
+_type: CertificationJob
+_name: LOAD_PRACTITIONERS
+jobType: INTEGRATION
+queueName: Network
+description: Staffing feed only. Same queue as INGEST_ALL because both jobs certify practitioners and assignments.
+modelTasks:
+- _type: ModelJobTask
+  _name: Practitioner
+  entity: ClinicNetwork.entities.Practitioner.Practitioner
+  sourceDataEnrichmentEnabled: true
+  sourceValidationEnabled: true
+  matchEnabled: true
+  consolidationEnabled: true
+  consolidatedDataEnrichmentEnabled: true
+  postConsoValidationEnabled: true
+- _type: ModelJobTask
+  _name: PractitionerClinic
+  entity: ClinicNetwork.entities.PractitionerClinic.PractitionerClinic
+  sourceDataEnrichmentEnabled: true
+  sourceValidationEnabled: true
+  matchEnabled: true
+  consolidationEnabled: true
+  consolidatedDataEnrichmentEnabled: true
+  postConsoValidationEnabled: true

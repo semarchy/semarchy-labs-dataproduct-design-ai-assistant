@@ -1,0 +1,47 @@
+_package: ClinicNetwork.entities.PractitionerClinic
+_type: Entity
+_name: PractitionerClinic
+label: Clinic assignment
+pluralLabel: Clinic assignments
+entityType: BASIC
+physicalTableName: PRACTCLINIC
+iconUrl: images://mdi/link-variant.svg
+description: Association between a practitioner and a clinic, with a validity period.
+historizeGolden: true
+historizeMaster: false
+enableDelete: true
+attributes:
+- _type: EntityAttribute
+  _name: AssignmentID
+  label: Assignment ID
+  physicalName: ASSIGNMENTID
+  dataType: String
+  length: 40
+  mandatory: true
+  mandatoryValidationScope: PRE_CONSO
+- _type: EntityAttribute
+  _name: StartDate
+  label: Start date
+  physicalName: STARTDATE
+  dataType: Date
+- _type: EntityAttribute
+  _name: EndDate
+  label: End date
+  physicalName: ENDDATE
+  dataType: Date
+- _type: EntityAttribute
+  _name: IsPrimary
+  label: Primary clinic
+  physicalName: ISPRIMARY
+  dataType: Boolean
+- _type: EntityAttribute
+  _name: PairKey
+  label: Practitioner and clinic
+  physicalName: PAIRKEY
+  dataType: String
+  length: 60
+  searchable: false
+  description: Technical key (practitioner id and clinic id) checked by the unique key.
+primaryKey: ClinicNetwork.entities.PractitionerClinic.PractitionerClinic.AssignmentID
+sourceIdGeneration:
+  mode: MANUAL

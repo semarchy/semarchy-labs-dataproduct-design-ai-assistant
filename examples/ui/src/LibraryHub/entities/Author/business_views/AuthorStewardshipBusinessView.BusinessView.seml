@@ -1,0 +1,35 @@
+_package: LibraryHub.entities.Author.business_views
+_type: BusinessView
+_name: AuthorStewardshipBusinessView
+entity: LibraryHub.entities.Author.Author
+label: Authors to review
+rootLabel: Authors to review
+rootPluralLabel: Authors to review
+displayRootNodeAs: ICON_LABEL
+enableHierarchyView: false
+useHierarchyOnOpen: false
+rootBusinessViewEntity:
+  _type: BusinessViewEntity
+  _name: Author
+  entity: LibraryHub.entities.Author.Author
+  actionSet: LibraryHub.entities.Author.action_sets.AuthorActionSet
+  collection: LibraryHub.entities.Author.collection_views.AuthorStewardshipCollectionView
+  form: LibraryHub.entities.Author.forms.AuthorForm
+  displayCard: LibraryHub.entities.Author.display_cards.AuthorDisplayCard
+  outlineVisible: false
+  displayRecordCount: ALWAYS
+  enableUserDefinedSort: true
+  overrideDefaultSort: false
+  listAllowed: true
+  tableAllowed: true
+  gridAllowed: false
+  businessEntitySearchConfigs:
+  - _name: TextConfig
+    _type: BusinessEntitySearchTypeConfig
+    searchType: TEXT
+  businessEntityBuiltInFilters:
+  - _type: BusinessEntityBuiltInFilter
+    _name: SuggestedMerges
+    label: Suggestions to validate
+    semQlCondition: SuggestedMergeID IS NOT NULL
+    visible: true

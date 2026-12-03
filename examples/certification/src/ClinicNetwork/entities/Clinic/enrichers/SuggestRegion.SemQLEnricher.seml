@@ -1,0 +1,11 @@
+_package: ClinicNetwork.entities.Clinic.enrichers
+_type: SemQLEnricher
+_name: SuggestRegion
+entity: ClinicNetwork.entities.Clinic.Clinic
+label: Suggest the region from the postal code
+description: Runs only from the clinic stepper, when the postal code changes. Never runs in certification jobs.
+enricherExecutionScope: NONE
+condition: FID_Region IS NULL AND PostalCode IS NOT NULL
+semQlEnricherExpressions:
+- attributeName: FID_Region
+  expression: CASE SUBSTR(PostalCode, 1, 1) WHEN '1' THEN 'NORTH' WHEN '2' THEN 'NORTH' WHEN '5' THEN 'SOUTH' WHEN '6' THEN 'SOUTH' ELSE NULL END

@@ -1,0 +1,35 @@
+_package: EnergyPortfolio.entities.GridZone.forms
+_type: Form
+_name: GridZoneForm
+entity: EnergyPortfolio.entities.GridZone.GridZone
+default: true
+formTabs:
+- _type: FormTab
+  _name: Zone
+  label: Grid zone
+  visibleValue: '1'
+  visibleValueInterpreter: LITERAL
+  displayFormTabAs: ICON_LABEL
+  iconUrl: images://mdi/transmission-tower.svg
+  labelWidth: '150'
+  content:
+  - _type: FormSection
+    _name: Identification
+    label: Identification
+    layoutDirection: COLUMN
+    content:
+    - _type: IdField
+      _name: ZoneCode
+      value: ZoneCode
+      useCustomLabel: false
+      dataType: STRING
+    - _type: TextField
+      _name: ZoneName
+      value: ZoneName
+      useCustomLabel: false
+      dataType: STRING
+    - _type: TextField
+      _name: Region
+      value: Region
+      useCustomLabel: false
+      dataType: STRING

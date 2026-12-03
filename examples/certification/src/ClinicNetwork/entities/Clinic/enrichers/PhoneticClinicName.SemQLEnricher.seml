@@ -1,0 +1,11 @@
+_package: ClinicNetwork.entities.Clinic.enrichers
+_type: SemQLEnricher
+_name: PhoneticClinicName
+entity: ClinicNetwork.entities.Clinic.Clinic
+label: Phonetic key of the normalized name
+description: Step 2 of the matching preparation. Reads the normalized name written by step 1.
+enricherExecutionScope: PRE_CONSO
+afterEnrichers: ClinicNetwork.entities.Clinic.enrichers.NormalizeClinicName
+semQlEnricherExpressions:
+- attributeName: ClinicNamePhonetic
+  expression: METAPHONE(ClinicNameNorm, 8)

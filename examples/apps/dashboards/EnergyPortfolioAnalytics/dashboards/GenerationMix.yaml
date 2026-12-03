@@ -1,0 +1,42 @@
+requiredRole: ''
+label: Generation mix
+icon: images://mdi/chart-donut.svg
+parameters:
+- name: Technology
+  appliesTo:
+  - {dashboardChartName: Plants, queryAttribute: Technology}
+  - {dashboardChartName: Capacity, queryAttribute: Technology}
+  - {dashboardChartName: CapacityByZone, queryAttribute: Technology}
+  - {dashboardChartName: Commissioning, queryAttribute: Technology}
+globalSlicers: []
+tabs:
+- name: Overview
+  label: Overview
+  displayAs: LABEL
+  content:
+  - {type: CHART, name: Plants, chart: KpiPlants, label: null, cells: 3, height: 180}
+  - type: CHART
+    name: Capacity
+    chart: KpiCapacity
+    label: In-service capacity (MW)
+    cells: 3
+    height: 180
+    filters:
+    - {attribute: Status, operator: EQUALS, value: IN_SERVICE}
+  - {type: TEXT, name: Reading, content: 'How much can the portfolio generate, and where? Capacity is the sum of golden records. Pick a technology on the left to focus every chart.', cells: 6, height: 180}
+  - {type: CHART, name: Mix, chart: DonutTechnology, label: null, cells: 4, height: 340}
+  - {type: CHART, name: CapacityByZone, chart: BarCapacityByZone, label: null, cells: 8, height: 340}
+  - {type: CHART, name: Commissioning, chart: ColumnCommissioning, label: null, cells: 10, height: 320}
+  - type: SLICER
+    name: TechnologySlicer
+    label: Technology
+    cells: 2
+    height: 320
+    appliesTo:
+    - {dashboardChartName: CapacityByZone, queryAttribute: Technology}
+    - {dashboardChartName: Commissioning, queryAttribute: Technology}
+    multiSelect: true
+    selectUnselectAll: true
+    showItemWithNoData: true
+    greyOutItemWithNoData: false
+    showItemWithNoDataLast: false

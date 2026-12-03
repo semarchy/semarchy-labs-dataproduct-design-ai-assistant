@@ -1,0 +1,22 @@
+_package: ClinicNetwork.entities.Clinic.enrichers
+_type: RestClientEnricher
+_name: RegistryLookup
+entity: ClinicNetwork.entities.Clinic.Clinic
+label: Look up the clinic in the health registry
+description: On demand from the clinic stepper. Calls the HealthRegistry REST client declared on the platform; results are cached.
+enricherExecutionScope: NONE
+condition: RegistryCode IS NOT NULL
+pluginId: HealthRegistry
+enricherCache: ClinicNetwork.enricher_caches.RegistryCache
+pluginInputs:
+- inputName: registryCode
+  expression: RegistryCode
+pluginOutputs:
+- outputName: officialName
+  attributeName: OfficialName
+- outputName: registryStatus
+  attributeName: RegistryStatus
+onErrorBehavior: SKIP_RECORDS
+numberOfRetry: 0
+processingBatchSize: 100
+threadPoolSize: 1

@@ -1,0 +1,38 @@
+_package: EnergyPortfolio.certification_jobs
+_type: CertificationJob
+_name: INTEGRATE_ALL
+jobType: INTEGRATION
+queueName: Default
+description: Certifies reference data first (grid zones, operators), then power plants.
+jobParams:
+- _name: V_USER_ROLES
+  _type: ModelJobParam
+  value: ''
+modelTasks:
+- entity: EnergyPortfolio.entities.GridZone.GridZone
+  _type: ModelJobTask
+  _name: GridZone
+  consolidatedDataEnrichmentEnabled: true
+  consolidationEnabled: true
+  matchEnabled: true
+  postConsoValidationEnabled: true
+  sourceDataEnrichmentEnabled: true
+  sourceValidationEnabled: true
+- entity: EnergyPortfolio.entities.Operator.Operator
+  _type: ModelJobTask
+  _name: Operator
+  consolidatedDataEnrichmentEnabled: true
+  consolidationEnabled: true
+  matchEnabled: true
+  postConsoValidationEnabled: true
+  sourceDataEnrichmentEnabled: true
+  sourceValidationEnabled: true
+- entity: EnergyPortfolio.entities.PowerPlant.PowerPlant
+  _type: ModelJobTask
+  _name: PowerPlant
+  consolidatedDataEnrichmentEnabled: true
+  consolidationEnabled: true
+  matchEnabled: true
+  postConsoValidationEnabled: true
+  sourceDataEnrichmentEnabled: true
+  sourceValidationEnabled: true

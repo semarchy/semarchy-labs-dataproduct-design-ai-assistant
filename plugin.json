@@ -1,0 +1,51 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "sdp-data-product",
+  "version": "0.8.0",
+  "description": "Design, check and deploy Semarchy Data Platform data products with an AI agent, using the CLIs Semarchy ships and its public documentation. Semarchy Labs project: experimental, not supported, for sandboxes only.",
+  "author": {
+    "name": "Semarchy",
+    "url": "https://www.semarchy.com"
+  },
+  "homepage": "https://github.com/semarchy/semarchy-labs-dataproduct-design-ai-assistant",
+  "repository": "https://github.com/semarchy/semarchy-labs-dataproduct-design-ai-assistant",
+  "license": "Apache-2.0",
+  "keywords": [
+    "semarchy",
+    "data-product",
+    "mdm",
+    "seml",
+    "semql"
+  ],
+  "extensions": {
+    "com.semarchy": {
+      "requires": {
+        "sem-design": ">=2.0.0 <2.5.0",
+        "sem": "*",
+        "node": ">=20"
+      },
+      "testedWith": {
+        "sem-design": [
+          "2.0.0",
+          "2.1.0"
+        ]
+      },
+      "status": "labs",
+      "notice": "Semarchy Labs, experimental: this plugin is not a Semarchy product and is not covered by Semarchy Support. Use it in sandbox environments only, and review everything it generates before any deployment."
+    },
+    "com.openai": {
+      "interface": {
+        "displayName": "Semarchy Data Product Accelerator",
+        "shortDescription": "Design and check Semarchy data products with an AI agent.",
+        "longDescription": "Design, check and deploy Semarchy Data Platform data products with an AI agent, using the CLIs Semarchy ships and its public documentation. Requires the Semarchy Design CLI (sem-design) and Platform CLI (sem). Semarchy Labs project: experimental, not supported, for sandboxes only.",
+        "developerName": "Semarchy",
+        "category": "Coding",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://www.semarchy.com"
+      }
+    }
+  }
+}

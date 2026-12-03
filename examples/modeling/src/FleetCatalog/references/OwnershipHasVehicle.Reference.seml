@@ -1,0 +1,26 @@
+_package: FleetCatalog.references
+_type: Reference
+_name: OwnershipHasVehicle
+label: Ownership - Vehicle
+description: Vehicle side of the ownership association.
+deletePropagation: CASCADE
+splitDuplicatePropagation: RESET_MATCHING
+validationScope: PRE_CONSO
+oneToMany: true
+mandatoryValidationLabel: An ownership needs a vehicle.
+fromEntity: FleetCatalog.entities.Ownership.Ownership
+fromRoleName: Ownerships
+fromRoleLabel: Ownership
+fromRolePluralLabel: Ownerships
+physicalName: OWNSHPHASVEH
+toEntity: FleetCatalog.entities.Vehicle.Vehicle
+toRoleName: Vehicle
+toRolePhysicalName: VEHICLE_ID
+toRoleLabel: Vehicle
+foreignAttribute:
+  _type: ForeignAttribute
+  _name: Vehicle
+  entity: FleetCatalog.entities.Ownership.Ownership
+  label: Vehicle
+  physicalName: VEHICLE_ID
+  searchable: true

@@ -1,0 +1,118 @@
+_package: FleetCatalog.model_diagrams
+_type: ModelDiagram
+_name: FleetCatalog
+label: Fleet Catalog model
+description: Every entity and every reference of the data product.
+attributeNameFormat: LABEL
+entityNameFormat: LABEL
+referenceRoleNameFormat: LABEL
+referenceNameFormat: LABEL
+showAttributeDataType: false
+showForeignAttribute: true
+showInheritLinkName: false
+showInheritedAttributes: false
+showReferenceCardinality: true
+showReferenceName: false
+showReferenceRoles: true
+entityShapes:
+- _type: EntityShape
+  _name: Manufacturer
+  entity: FleetCatalog.entities.Manufacturer.Manufacturer
+  borderColor: '#6a1b9a'
+  fontTitleColor: ''
+  height: -1
+  position:
+    x: -600
+    y: -400
+  width: -1
+- _type: EntityShape
+  _name: VehicleModel
+  entity: FleetCatalog.entities.VehicleModel.VehicleModel
+  borderColor: '#6a1b9a'
+  fontTitleColor: ''
+  height: -1
+  position:
+    x: -200
+    y: -400
+  width: -1
+- _type: EntityShape
+  _name: Depot
+  entity: FleetCatalog.entities.Depot.Depot
+  borderColor: '#2e7d32'
+  fontTitleColor: ''
+  height: -1
+  position:
+    x: 200
+    y: -400
+  width: -1
+- _type: EntityShape
+  _name: Owner
+  entity: FleetCatalog.entities.Owner.Owner
+  borderColor: '#1565c0'
+  fontTitleColor: ''
+  height: -1
+  position:
+    x: -600
+    y: 0
+  width: -1
+- _type: EntityShape
+  _name: Ownership
+  entity: FleetCatalog.entities.Ownership.Ownership
+  borderColor: '#1565c0'
+  fontTitleColor: ''
+  height: -1
+  position:
+    x: -200
+    y: 0
+  width: -1
+- _type: EntityShape
+  _name: Vehicle
+  entity: FleetCatalog.entities.Vehicle.Vehicle
+  borderColor: '#1565c0'
+  fontTitleColor: ''
+  height: -1
+  position:
+    x: 200
+    y: 0
+  width: -1
+- _type: EntityShape
+  _name: ServiceRecord
+  entity: FleetCatalog.entities.ServiceRecord.ServiceRecord
+  borderColor: '#00838f'
+  fontTitleColor: ''
+  height: -1
+  position:
+    x: 0
+    y: 400
+  width: -1
+- _type: EntityShape
+  _name: MileageReading
+  entity: FleetCatalog.entities.MileageReading.MileageReading
+  borderColor: '#00838f'
+  fontTitleColor: ''
+  height: -1
+  position:
+    x: 400
+    y: 400
+  width: -1
+referenceLinks:
+- bendPoints: []
+  reference: FleetCatalog.references.VehicleModelHasManufacturer
+- bendPoints: []
+  reference: FleetCatalog.references.VehicleHasModel
+- bendPoints: []
+  reference: FleetCatalog.references.VehicleHasHomeDepot
+- bendPoints:
+  - x: 640
+    y: -370
+  - x: 640
+    y: -250
+  reference: FleetCatalog.references.DepotHasParent
+- bendPoints: []
+  reference: FleetCatalog.references.ServiceRecordHasVehicle
+- bendPoints: []
+  reference: FleetCatalog.references.MileageReadingHasVehicle
+- bendPoints: []
+  reference: FleetCatalog.references.OwnershipHasVehicle
+- bendPoints: []
+  reference: FleetCatalog.references.OwnershipHasOwner

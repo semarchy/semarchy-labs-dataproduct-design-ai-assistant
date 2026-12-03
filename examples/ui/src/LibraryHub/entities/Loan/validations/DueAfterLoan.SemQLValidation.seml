@@ -1,0 +1,8 @@
+_package: LibraryHub.entities.Loan.validations
+_name: DueAfterLoan
+_type: SemQLValidation
+entity: LibraryHub.entities.Loan.Loan
+label: Due date after loan date
+validationScope: PRE_CONSO
+validationLabel: The due date must not be before the loan date.
+condition: DueDate IS NULL OR DueDate >= LoanDate

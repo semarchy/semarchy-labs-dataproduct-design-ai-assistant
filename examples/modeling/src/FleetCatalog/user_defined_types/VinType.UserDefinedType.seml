@@ -1,0 +1,7 @@
+_package: FleetCatalog.user_defined_types
+_type: UserDefinedType
+_name: VinType
+label: Vehicle identification number
+description: 17-character vehicle identification number (VIN).
+dataType: String
+length: 17

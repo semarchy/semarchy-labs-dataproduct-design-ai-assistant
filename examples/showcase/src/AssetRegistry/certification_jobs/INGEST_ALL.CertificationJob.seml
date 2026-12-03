@@ -1,0 +1,29 @@
+_package: AssetRegistry.certification_jobs
+_type: CertificationJob
+_name: INGEST_ALL
+jobType: INTEGRATION
+queueName: Default
+description: Certifies sites first (referenced data), then assets.
+jobParams:
+- _name: V_USER_ROLES
+  _type: ModelJobParam
+  value: ''
+modelTasks:
+- entity: AssetRegistry.entities.Site.Site
+  _type: ModelJobTask
+  _name: Site
+  consolidatedDataEnrichmentEnabled: true
+  consolidationEnabled: true
+  matchEnabled: true
+  postConsoValidationEnabled: true
+  sourceDataEnrichmentEnabled: true
+  sourceValidationEnabled: true
+- entity: AssetRegistry.entities.Asset.Asset
+  _type: ModelJobTask
+  _name: Asset
+  consolidatedDataEnrichmentEnabled: true
+  consolidationEnabled: true
+  matchEnabled: true
+  postConsoValidationEnabled: true
+  sourceDataEnrichmentEnabled: true
+  sourceValidationEnabled: true

@@ -1,0 +1,39 @@
+dataSource: Portfolio
+sql: |-
+  select p.plantid as "PlantId",
+         coalesce(p.plantname, '(no name)') as "Plant",
+         coalesce(p.technology, '(not set)') as "Technology",
+         coalesce(p.capacityclass, '(not set)') as "Capacity class",
+         coalesce(p.status, '(not set)') as "Status",
+         coalesce(z.zonename, '(no zone)') as "Grid zone",
+         z.zonecode as "ZoneCode",
+         coalesce(o.operatorname, '(no operator)') as "Operator",
+         coalesce(p.capacitymw, 0) as "Capacity MW",
+         coalesce(to_char(p.commissioningdate, 'YYYY'), '(unknown)') as "Commissioning year",
+         p.commissioningdate as "Commissioning date",
+         p.b_masterscount as "Source records"
+    from gd_powerplant p
+    left join gd_gridzone z on z.zonecode = p.f_gridzone_code
+    left join gd_operator o on o.operatorcode = p.f_operator_code
+attributes:
+  PlantId: {dataType: NUMBER, usableAsMeasure: true, usableAsDimension: true, usableAsTimeDimension: false, showInDrilldown: true, sortable: true, format: {decimalPlaces: 0, showThousandsSeparator: false}}
+  Plant: {dataType: TEXT, usableAsMeasure: false, usableAsDimension: true, usableAsTimeDimension: false, showInDrilldown: true, sortable: true}
+  Technology: {dataType: TEXT, usableAsMeasure: false, usableAsDimension: true, usableAsTimeDimension: false, showInDrilldown: true, sortable: true}
+  Capacity class: {dataType: TEXT, usableAsMeasure: false, usableAsDimension: true, usableAsTimeDimension: false, showInDrilldown: true, sortable: true}
+  Status: {dataType: TEXT, usableAsMeasure: false, usableAsDimension: true, usableAsTimeDimension: false, showInDrilldown: true, sortable: true}
+  Grid zone: {dataType: TEXT, usableAsMeasure: false, usableAsDimension: true, usableAsTimeDimension: false, showInDrilldown: true, sortable: true}
+  ZoneCode: {dataType: TEXT, usableAsMeasure: false, usableAsDimension: true, usableAsTimeDimension: false, showInDrilldown: false, sortable: true}
+  Operator: {dataType: TEXT, usableAsMeasure: false, usableAsDimension: true, usableAsTimeDimension: false, showInDrilldown: true, sortable: true}
+  Capacity MW: {dataType: NUMBER, usableAsMeasure: true, usableAsDimension: false, usableAsTimeDimension: false, showInDrilldown: true, sortable: true, format: {decimalPlaces: 1}}
+  Commissioning year: {dataType: TEXT, usableAsMeasure: false, usableAsDimension: true, usableAsTimeDimension: false, showInDrilldown: true, sortable: true}
+  Commissioning date: {dataType: DATE, usableAsMeasure: false, usableAsDimension: true, usableAsTimeDimension: true, showInDrilldown: true, sortable: true}
+  Source records: {dataType: NUMBER, usableAsMeasure: true, usableAsDimension: true, usableAsTimeDimension: false, showInDrilldown: true, sortable: true, format: {decimalPlaces: 0}}
+queryActions:
+- label: Open plant
+  name: OpenPlant
+  iconUrl: images://mdi/open-in-new.svg
+  requiredRole: ''
+  target: NEW_TAB
+  url: /dm/mdm-app/PortfolioDL/EnergyPortfolio/browsing/PowerPlantBusinessView/${PlantId}
+exportEnabled: true
+exportRequiredRole: PortfolioSteward

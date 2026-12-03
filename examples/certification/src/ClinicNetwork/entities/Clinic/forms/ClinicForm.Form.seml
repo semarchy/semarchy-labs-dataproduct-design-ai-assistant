@@ -1,0 +1,33 @@
+_package: ClinicNetwork.entities.Clinic.forms
+_type: Form
+_name: ClinicForm
+entity: ClinicNetwork.entities.Clinic.Clinic
+default: true
+formTabs:
+- _type: FormTab
+  _name: Clinic
+  label: Clinic
+  visibleValue: '1'
+  visibleValueInterpreter: LITERAL
+  displayFormTabAs: ICON_LABEL
+  iconUrl: images://mdi/hospital-building.svg
+  labelWidth: '150'
+  content:
+  - _type: FormSection
+    _name: Identification
+    label: Identification
+    layoutDirection: COLUMN
+    content:
+    - {_type: TextField, _name: ClinicName, value: ClinicName, useCustomLabel: false, dataType: STRING}
+    - {_type: TextField, _name: Status, value: Status, useCustomLabel: false, dataType: STRING}
+    - {_type: TextField, _name: PostalCode, value: PostalCode, useCustomLabel: false, dataType: STRING}
+    - {_type: TextField, _name: City, value: City, useCustomLabel: false, dataType: STRING}
+    - {_type: ReferenceField, _name: FDN_Region, value: FDN_Region, useCustomLabel: false, dataType: STRING, referencedEntity: ClinicNetwork.entities.Region.Region}
+  - _type: FormSection
+    _name: Registry
+    label: Health registry
+    layoutDirection: COLUMN
+    content:
+    - {_type: TextField, _name: RegistryCode, value: RegistryCode, useCustomLabel: false, dataType: STRING}
+    - {_type: TextField, _name: OfficialName, value: OfficialName, useCustomLabel: false, dataType: STRING}
+    - {_type: TextField, _name: RegistryStatus, value: RegistryStatus, useCustomLabel: false, dataType: STRING}

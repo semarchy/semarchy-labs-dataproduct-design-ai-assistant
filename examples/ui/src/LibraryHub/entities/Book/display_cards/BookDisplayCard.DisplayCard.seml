@@ -1,0 +1,20 @@
+_package: LibraryHub.entities.Book.display_cards
+_type: DisplayCard
+_name: BookDisplayCard
+entity: LibraryHub.entities.Book.Book
+default: true
+primaryTextExpression: Title
+secondaryTextExpression: Subtitle
+avatarImageValue: COALESCE(CoverUrl, 'images://mdi/book-open-variant.svg')
+avatarImageValueInterpreter: SEMQL
+avatarImageSourceType: URL
+avatarImageAlign: MIDDLE_CENTER
+avatarImageMode: FIT
+primaryImageValue: CoverUrl
+primaryImageValueInterpreter: SEMQL
+primaryImageSourceType: URL
+primaryImageAlign: MIDDLE_CENTER
+primaryImageMode: FIT
+primaryImageFallbackValue: images://mdi/book-open-variant.svg
+primaryImageFallbackValueInterpreter: LITERAL
+primaryImageFallbackSourceType: URL

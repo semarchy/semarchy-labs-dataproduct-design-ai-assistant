@@ -1,0 +1,168 @@
+_package: ClinicNetwork.entities.Clinic
+_type: Entity
+_name: Clinic
+label: Clinic
+pluralLabel: Clinics
+entityType: FUZZY_MATCHED
+physicalTableName: CLINIC
+iconUrl: images://mdi/hospital-building.svg
+description: Clinics consolidated from the clinic registry feed and manual entry.
+historizeGolden: true
+historizeMaster: true
+enableDelete: true
+attributes:
+- _type: EntityAttribute
+  _name: ClinicID
+  label: Clinic ID
+  physicalName: CLINICID
+  dataType: LongInteger
+  precision: 18
+  mandatory: true
+  mandatoryValidationScope: PRE_CONSO
+- _type: EntityAttribute
+  _name: ClinicName
+  label: Clinic name
+  physicalName: CLINICNAME
+  dataType: String
+  length: 150
+- _type: EntityAttribute
+  _name: ClinicNameNorm
+  label: Normalized name
+  physicalName: CLINICNAMENORM
+  dataType: String
+  length: 150
+  searchable: false
+  description: Upper-cased name without punctuation or generic words, used for matching.
+- _type: EntityAttribute
+  _name: ClinicNamePhonetic
+  label: Phonetic name
+  physicalName: CLINICNAMEPHON
+  dataType: String
+  length: 20
+  searchable: false
+  description: Phonetic key of the normalized name, used for matching.
+- _type: EntityAttribute
+  _name: PostalCode
+  label: Postal code
+  physicalName: POSTALCODE
+  dataType: String
+  length: 10
+- _type: EntityAttribute
+  _name: PostalPrefix
+  label: Postal prefix
+  physicalName: POSTALPREFIX
+  dataType: String
+  length: 3
+  searchable: false
+  description: First digits of the postal code, used as a binning key.
+- _type: EntityAttribute
+  _name: Phone
+  label: Phone
+  physicalName: PHONE
+  dataType: String
+  length: 30
+- _type: EntityAttribute
+  _name: PhoneNorm
+  label: Phone key
+  physicalName: PHONENORM
+  dataType: String
+  length: 9
+  searchable: false
+  description: Last nine digits of the phone number, so the international and national forms meet. Used for matching.
+- _type: EntityAttribute
+  _name: City
+  label: City
+  physicalName: CITY
+  dataType: String
+  length: 80
+- _type: EntityAttribute
+  _name: RegistryCode
+  label: Registry code
+  physicalName: REGISTRYCODE
+  dataType: String
+  length: 20
+  description: Identifier of the clinic in the public health registry.
+- _type: EntityAttribute
+  _name: OfficialName
+  label: Official name
+  physicalName: OFFICIALNAME
+  dataType: String
+  length: 150
+  description: Name returned by the registry lookup.
+- _type: EntityAttribute
+  _name: RegistryStatus
+  label: Registry status
+  physicalName: REGISTRYSTATUS
+  dataType: String
+  length: 20
+  description: Status returned by the registry lookup.
+- _type: EntityAttribute
+  _name: Status
+  label: Status
+  physicalName: STATUS
+  dataType: String
+  length: 20
+  description: OPEN, TEMPORARILY_CLOSED or CLOSED.
+- _type: EntityAttribute
+  _name: DisplayName
+  label: Display name
+  physicalName: DISPLAYNAME
+  dataType: String
+  length: 250
+  description: Golden display name, computed after consolidation.
+- _type: EntityAttribute
+  _name: CompletenessScore
+  label: Completeness
+  physicalName: COMPLETENESS
+  dataType: Integer
+  precision: 3
+  description: Share of key golden attributes that are filled (0-100).
+primaryKey: ClinicNetwork.entities.Clinic.Clinic.ClinicID
+sourceIdGeneration:
+  mode: MANUAL
+goldenIdGeneration:
+  mode: SEQUENCE
+  startWith: 1
+matcher:
+  _type: SemQLMatcher
+  _name: ClinicMatcher
+  matchRules:
+  - _type: SemQLMatchRule
+    _name: SameRegistryCode
+    label: Same registry code
+    condition: Record1.RegistryCode IS NOT NULL AND Record1.RegistryCode = Record2.RegistryCode
+    matchScore: 100
+    binningExpressions:
+    - expression: RegistryCode
+  - _type: SemQLMatchRule
+    _name: SameAreaSimilarName
+    label: Same postal area, similar name
+    condition: Record1.PostalPrefix = Record2.PostalPrefix AND SEM_EDIT_DISTANCE_SIMILARITY(Record1.ClinicNameNorm, Record2.ClinicNameNorm) >= 90
+    matchScore: 92
+    binningExpressions:
+    - expression: PostalPrefix
+  - _type: SemQLMatchRule
+    _name: SamePhone
+    label: Same phone number
+    condition: Record1.PhoneNorm IS NOT NULL AND Record1.PhoneNorm = Record2.PhoneNorm AND SEM_EDIT_DISTANCE_SIMILARITY(Record1.ClinicNameNorm, Record2.ClinicNameNorm) >= 70
+    matchScore: 90
+    binningExpressions:
+    - expression: PhoneNorm
+  - _type: SemQLMatchRule
+    _name: SameAreaPhoneticName
+    label: Same postal area, phonetic name (suspect only)
+    condition: Record1.PostalPrefix = Record2.PostalPrefix AND Record1.ClinicNamePhonetic = Record2.ClinicNamePhonetic
+    matchScore: 40
+    binningExpressions:
+    - expression: ClinicNamePhonetic
+  useTransitiveMatchScore: true
+  useMultiIterationGrouping: true
+  mergeThresholdNewGroup: 85
+  mergeThresholdMergingUnconfirmed: 85
+  mergeThresholdMergingConfirmed: 85
+  mergeThresholdMergingConfirmedWithUnconfirmed: 85
+  mergeThresholdMergingUnconfirmedWithNewMasters: 85
+  mergeThresholdMergingConfirmedWithNewMasters: 85
+  mergeThresholdRemergingPreviouslySplit: 100
+  autoConfirmGoldenThreshold: 95
+  autoConfirmSingletons: false

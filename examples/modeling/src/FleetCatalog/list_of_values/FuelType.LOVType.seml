@@ -1,0 +1,18 @@
+_package: FleetCatalog.list_of_values
+_type: LOVType
+_name: FuelType
+label: Fuel type
+description: Energy a vehicle runs on, or a depot can supply.
+length: 10
+validationLabel: The fuel type is not in the list of fuel types.
+lovValues:
+- code: PETROL
+  label: Petrol
+- code: DIESEL
+  label: Diesel
+- code: LPG
+  label: Liquefied petroleum gas
+- code: ELECTRIC
+  label: Electric
+- code: HYDROGEN
+  label: Hydrogen

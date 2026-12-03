@@ -1,0 +1,12 @@
+_package: AssetRegistry.entities.Asset.survivorship_rules
+_type: StandardSurvivorshipRule
+_name: StatusMostFrequent
+entity: AssetRegistry.entities.Asset.Asset
+label: Status (most frequent)
+description: The status reported by most sources wins.
+defaultRule: false
+consolidationStrategy: MOST_FREQUENT_VALUE
+consolidationSkipNulls: false
+overrideStrategy: UNTIL_CONSOLIDATED_VAL_CHANGE
+attributes:
+- attributeName: Status

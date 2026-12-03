@@ -1,0 +1,33 @@
+_package: LibraryHub.entities.Book.search_forms
+_type: SearchForm
+_name: BookSearchForm
+entity: LibraryHub.entities.Book.Book
+label: Find books
+searchTip: Every criterion is optional. Leave it empty to ignore it.
+semQlCondition: >-
+  (:TITLE IS NULL OR UPPER(Title) LIKE '%' || UPPER(:TITLE) || '%')
+  AND (:AUTHOR_ID IS NULL OR FID_Author = :AUTHOR_ID)
+  AND (:GENRE IS NULL OR Genre = :GENRE)
+  AND (:AVAILABLE_ONLY IS NULL OR :AVAILABLE_ONLY = '0'
+       OR ANY Editions HAVE (EditionStatus = 'AVAILABLE'))
+searchParameters:
+- {_type: SearchParameter, _name: TitleText, label: Title contains, bindVariableName: TITLE,
+   dataType: String, length: 200, displayType: TEXT_FIELD}
+- _type: SearchParameter
+  _name: AuthorPick
+  label: Author
+  bindVariableName: AUTHOR_ID
+  dataType: LongInteger
+  precision: 18
+  displayType: VALUE_PICKER
+  lookupEntity: LibraryHub.entities.Author.Author
+  boundSelectExpression: AuthorID
+  primaryTextExpression: COALESCE(PenName, FirstName || ' ' || LastName)
+  secondaryTextExpression: Nationality
+  sortExpression: LastName
+  useDistinct: false
+- {_type: SearchParameter, _name: GenreDrop, label: Genre, bindVariableName: GENRE,
+   dataType: LibraryHub.list_of_values.Genre, displayType: DROP_DOWN, lovDisplayMode: LABEL,
+   lovSortMode: LABEL}
+- {_type: SearchParameter, _name: AvailableOnly, label: With an available edition,
+   bindVariableName: AVAILABLE_ONLY, dataType: Boolean, displayType: CHECKBOX}

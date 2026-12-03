@@ -1,0 +1,6 @@
+_package: LibraryHub.publishers
+_name: UCAT
+_type: Publisher
+label: Union catalog
+active: true
+code: UCAT

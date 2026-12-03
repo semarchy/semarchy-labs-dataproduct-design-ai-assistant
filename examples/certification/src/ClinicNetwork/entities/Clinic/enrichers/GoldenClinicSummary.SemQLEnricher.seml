@@ -1,0 +1,12 @@
+_package: ClinicNetwork.entities.Clinic.enrichers
+_type: SemQLEnricher
+_name: GoldenClinicSummary
+entity: ClinicNetwork.entities.Clinic.Clinic
+label: Golden display name and completeness
+description: Computed on the golden record after consolidation, from the surviving values.
+enricherExecutionScope: POST_CONSO
+semQlEnricherExpressions:
+- attributeName: DisplayName
+  expression: ClinicName || COALESCE(' (' || City || ')', '')
+- attributeName: CompletenessScore
+  expression: (CASE WHEN ClinicName IS NULL THEN 0 ELSE 25 END) + (CASE WHEN PostalCode IS NULL THEN 0 ELSE 25 END) + (CASE WHEN City IS NULL THEN 0 ELSE 25 END) + (CASE WHEN RegistryCode IS NULL THEN 0 ELSE 25 END)

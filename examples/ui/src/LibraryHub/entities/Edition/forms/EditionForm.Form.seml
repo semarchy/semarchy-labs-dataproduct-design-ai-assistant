@@ -1,0 +1,113 @@
+_package: LibraryHub.entities.Edition.forms
+_type: Form
+_name: EditionForm
+entity: LibraryHub.entities.Edition.Edition
+default: true
+formTabs:
+- _type: FormTab
+  _name: Edition
+  label: Edition
+  visibleValue: '1'
+  visibleValueInterpreter: LITERAL
+  displayFormTabAs: ICON_LABEL
+  iconUrl: images://mdi/book-multiple.svg
+  labelWidth: '140'
+  content:
+  - _type: FormSection
+    _name: Identification
+    label: Identification
+    layoutDirection: COLUMN
+    content:
+    - _type: IdField
+      _name: EditionCode
+      value: EditionCode
+      useCustomLabel: false
+      dataType: STRING
+    - _type: ReferenceField
+      _name: FDN_Book
+      value: FDN_Book
+      useCustomLabel: false
+      dataType: STRING
+      referencedEntity: LibraryHub.entities.Book.Book
+    - _type: FormContainer
+      _name: FormatRow
+      layoutDirection: ROW
+      content:
+      - _type: MenuField
+        _name: Format
+        value: Format
+        useCustomLabel: false
+        dataType: STRING
+      - _type: MenuField
+        _name: EditionStatus
+        value: EditionStatus
+        useCustomLabel: false
+        dataType: STRING
+    - _type: TextField
+      _name: Isbn
+      value: Isbn
+      useCustomLabel: false
+      dataType: STRING
+      authoringMode: CASE WHEN IsLocked = '1' THEN 'force-read-only' ELSE 'auto' END
+      authoringModeValueInterpreter: SEMQL
+    - _type: TextField
+      _name: PublisherName
+      value: PublisherName
+      useCustomLabel: false
+      dataType: STRING
+      authoringMode: CASE WHEN IsLocked = '1' THEN 'force-read-only' ELSE 'auto' END
+      authoringModeValueInterpreter: SEMQL
+    - _type: DateField
+      _name: PublicationDate
+      value: PublicationDate
+      useCustomLabel: false
+      dataType: DATE
+      authoringMode: CASE WHEN IsLocked = '1' THEN 'force-read-only' ELSE 'auto' END
+      authoringModeValueInterpreter: SEMQL
+    - _type: TextField
+      _name: IsLocked
+      value: IsLocked
+      useCustomLabel: false
+      dataType: STRING
+      visibleValue: '0'
+      visibleValueInterpreter: LITERAL
+      authoringMode: force-browsing
+      authoringModeValueInterpreter: LITERAL
+  - _type: FormSection
+    _name: PrintDetails
+    label: Print details
+    layoutDirection: COLUMN
+    visibleValue: Format IN ('HARDCOVER', 'PAPERBACK')
+    visibleValueInterpreter: SEMQL
+    content:
+    - _type: TextField
+      _name: PageCount
+      value: PageCount
+      useCustomLabel: false
+      dataType: INTEGER
+    - _type: TextField
+      _name: CopiesOwned
+      value: CopiesOwned
+      useCustomLabel: false
+      dataType: INTEGER
+  - _type: FormSection
+    _name: DigitalAccess
+    label: Digital access
+    layoutDirection: COLUMN
+    visibleValue: Format IN ('EBOOK', 'AUDIO')
+    visibleValueInterpreter: SEMQL
+    content:
+    - _type: TextField
+      _name: EbookUrl
+      value: EbookUrl
+      useCustomLabel: false
+      dataType: STRING
+      visibleValue: Format = 'EBOOK'
+      visibleValueInterpreter: SEMQL
+    - _type: TextField
+      _name: DurationMinutes
+      value: DurationMinutes
+      useCustomLabel: false
+      dataType: INTEGER
+      visibleValue: Format = 'AUDIO'
+      visibleValueInterpreter: SEMQL

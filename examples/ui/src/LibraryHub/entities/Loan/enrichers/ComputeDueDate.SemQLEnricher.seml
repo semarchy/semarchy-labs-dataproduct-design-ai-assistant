@@ -1,0 +1,10 @@
+_package: LibraryHub.entities.Loan.enrichers
+_name: ComputeDueDate
+_type: SemQLEnricher
+entity: LibraryHub.entities.Loan.Loan
+label: Compute due date
+description: Defaults the due date to three weeks after the loan date.
+enricherExecutionScope: PRE_CONSO
+semQlEnricherExpressions:
+- attributeName: DueDate
+  expression: COALESCE(DueDate, LoanDate + 21)

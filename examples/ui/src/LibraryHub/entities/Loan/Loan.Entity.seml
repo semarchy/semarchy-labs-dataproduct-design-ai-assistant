@@ -1,0 +1,56 @@
+_package: LibraryHub.entities.Loan
+_type: Entity
+_name: Loan
+label: Loan
+pluralLabel: Loans
+entityType: BASIC
+physicalTableName: LOAN
+iconUrl: images://mdi/swap-horizontal.svg
+description: A loan of an edition at a branch.
+historizeGolden: false
+historizeMaster: false
+enableDelete: true
+attributes:
+- _type: EntityAttribute
+  _name: LoanID
+  label: Loan ID
+  physicalName: LOANID
+  dataType: LongInteger
+  precision: 18
+  mandatory: true
+  mandatoryValidationScope: PRE_CONSO
+- _type: EntityAttribute
+  _name: BorrowerName
+  label: Borrower
+  physicalName: BORROWERNAME
+  dataType: String
+  length: 100
+  mandatory: true
+  mandatoryValidationScope: PRE_CONSO
+- _type: EntityAttribute
+  _name: LoanDate
+  label: Loan date
+  physicalName: LOANDATE
+  dataType: Date
+  mandatory: true
+  mandatoryValidationScope: PRE_CONSO
+- _type: EntityAttribute
+  _name: DueDate
+  label: Due date
+  physicalName: DUEDATE
+  dataType: Date
+- _type: EntityAttribute
+  _name: ReturnDate
+  label: Return date
+  physicalName: RETURNDATE
+  dataType: Date
+- _type: EntityAttribute
+  _name: LoanStatus
+  label: Status
+  physicalName: LOANSTATUS
+  dataType: LibraryHub.list_of_values.LoanStatus
+  lovValidationScope: PRE_CONSO
+primaryKey: LibraryHub.entities.Loan.Loan.LoanID
+sourceIdGeneration:
+  mode: SEQUENCE
+  startWith: 1

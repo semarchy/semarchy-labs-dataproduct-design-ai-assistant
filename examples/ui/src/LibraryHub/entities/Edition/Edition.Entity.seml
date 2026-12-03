@@ -1,0 +1,86 @@
+_package: LibraryHub.entities.Edition
+_type: Entity
+_name: Edition
+label: Edition
+pluralLabel: Editions
+entityType: BASIC
+physicalTableName: EDITION
+iconUrl: images://mdi/book-multiple.svg
+description: A published edition of a book. Deleted with its book (cascade).
+historizeGolden: false
+historizeMaster: false
+enableDelete: true
+attributes:
+- _type: EntityAttribute
+  _name: EditionCode
+  label: Edition code
+  physicalName: EDITIONCODE
+  dataType: String
+  length: 30
+  mandatory: true
+  mandatoryValidationScope: PRE_CONSO
+- _type: EntityAttribute
+  _name: Format
+  label: Format
+  physicalName: FORMAT
+  dataType: LibraryHub.list_of_values.EditionFormat
+  lovValidationScope: PRE_CONSO
+- _type: EntityAttribute
+  _name: EditionStatus
+  label: Edition status
+  physicalName: EDITIONSTATUS
+  dataType: LibraryHub.list_of_values.EditionStatus
+  lovValidationScope: PRE_CONSO
+- _type: EntityAttribute
+  _name: Isbn
+  label: ISBN
+  physicalName: ISBN
+  dataType: String
+  length: 17
+- _type: EntityAttribute
+  _name: PublisherName
+  label: Publisher
+  physicalName: PUBLISHERNAME
+  dataType: String
+  length: 100
+- _type: EntityAttribute
+  _name: PublicationDate
+  label: Publication date
+  physicalName: PUBLICATIONDATE
+  dataType: Date
+- _type: EntityAttribute
+  _name: PageCount
+  label: Pages
+  physicalName: PAGECOUNT
+  dataType: Integer
+  precision: 9
+- _type: EntityAttribute
+  _name: DurationMinutes
+  label: Duration (minutes)
+  physicalName: DURATIONMINUTES
+  dataType: Integer
+  precision: 9
+- _type: EntityAttribute
+  _name: EbookUrl
+  label: E-book link
+  physicalName: EBOOKURL
+  dataType: String
+  length: 500
+  searchable: false
+- _type: EntityAttribute
+  _name: CopiesOwned
+  label: Copies owned
+  physicalName: COPIESOWNED
+  dataType: Integer
+  precision: 9
+- _type: EntityAttribute
+  _name: IsLocked
+  label: Locked
+  physicalName: ISLOCKED
+  dataType: String
+  length: 1
+  searchable: false
+  description: 'Helper flag computed by an enricher. Technical attribute, do not display.'
+primaryKey: LibraryHub.entities.Edition.Edition.EditionCode
+sourceIdGeneration:
+  mode: MANUAL

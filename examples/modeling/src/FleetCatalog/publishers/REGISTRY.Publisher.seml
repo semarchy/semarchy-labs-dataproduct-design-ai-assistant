@@ -1,0 +1,6 @@
+_package: FleetCatalog.publishers
+_type: Publisher
+_name: REGISTRY
+label: Vehicle registration feed
+active: true
+code: REGISTRY

@@ -1,0 +1,9 @@
+_package: ClinicNetwork.entities.PractitionerClinic.unique_keys
+_type: UniqueKey
+_name: OneAssignmentPerPair
+entity: ClinicNetwork.entities.PractitionerClinic.PractitionerClinic
+label: One assignment per practitioner and clinic
+validationScope: PRE_CONSO
+validationLabel: This practitioner is already assigned to this clinic.
+keyAttributes:
+- attribute: ClinicNetwork.entities.PractitionerClinic.PractitionerClinic.PairKey

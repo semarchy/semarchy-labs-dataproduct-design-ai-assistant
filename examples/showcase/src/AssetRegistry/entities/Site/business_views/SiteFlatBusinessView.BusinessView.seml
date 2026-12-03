@@ -1,0 +1,36 @@
+_package: AssetRegistry.entities.Site.business_views
+_type: BusinessView
+_name: SiteFlatBusinessView
+entity: AssetRegistry.entities.Site.Site
+label: Sites (flat list)
+description: Flat companion of the site hierarchy. Filtered navigation (errors, worklists) points here, because a filtered browse on a hierarchical view lists only the roots.
+rootLabel: Sites
+rootPluralLabel: Sites
+displayRootNodeAs: ICON_LABEL
+enableHierarchyView: false
+useHierarchyOnOpen: false
+rootBusinessViewEntity:
+  _type: BusinessViewEntity
+  _name: Site
+  entity: AssetRegistry.entities.Site.Site
+  actionSet: AssetRegistry.entities.Site.action_sets.SiteActionSet
+  collection: AssetRegistry.entities.Site.collection_views.SiteCollectionView
+  form: AssetRegistry.entities.Site.forms.SiteForm
+  displayCard: AssetRegistry.entities.Site.display_cards.SiteDisplayCard
+  outlineVisible: false
+  displayRecordCount: ALWAYS
+  enableUserDefinedSort: true
+  overrideDefaultSort: false
+  listAllowed: true
+  tableAllowed: true
+  gridAllowed: false
+  businessEntitySearchConfigs:
+  - _name: TextConfig
+    _type: BusinessEntitySearchTypeConfig
+    searchType: TEXT
+  businessEntityBuiltInFilters:
+  - _type: BusinessEntityBuiltInFilter
+    _name: Orphans
+    label: Sites without a type
+    semQlCondition: SiteType IS NULL
+    visible: true

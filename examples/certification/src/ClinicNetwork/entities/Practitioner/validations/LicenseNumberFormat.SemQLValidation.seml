@@ -1,0 +1,9 @@
+_package: ClinicNetwork.entities.Practitioner.validations
+_type: SemQLValidation
+_name: LicenseNumberFormat
+entity: ClinicNetwork.entities.Practitioner.Practitioner
+label: License number format
+description: Two upper-case letters followed by six digits. An empty license number is handled by the mandatory check, not here.
+validationScope: PRE_CONSO
+validationLabel: The license number must be two letters followed by six digits (for example AB123456).
+condition: LicenseNumber IS NULL OR REGEXP_LIKE(LicenseNumber, '^[A-Z]{2}[0-9]{6}$')

@@ -1,0 +1,7 @@
+_package: ClinicNetwork
+_type: DataProductProfile
+_name: ClinicNetwork
+label: Clinic Network
+description: 'Synthetic fixture: a network of clinics, the practitioners who work there, their specialties and appointment slots. Exercises enrichers, validations, certification jobs and integration objects.'
+modelConfiguration:
+  type: POSTGRESQL

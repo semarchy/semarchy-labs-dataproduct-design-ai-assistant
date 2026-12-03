@@ -1,0 +1,7 @@
+_package: FleetCatalog.user_defined_types
+_type: UserDefinedType
+_name: EmailType
+label: E-mail address
+description: Electronic mail address.
+dataType: String
+length: 254

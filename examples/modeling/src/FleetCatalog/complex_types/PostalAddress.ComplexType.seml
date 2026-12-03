@@ -1,0 +1,43 @@
+_package: FleetCatalog.complex_types
+_type: ComplexType
+_name: PostalAddress
+label: Postal address
+description: Structured postal address of a site.
+attributes:
+- _type: EntityAttribute
+  _name: Street
+  label: Street
+  physicalName: STREET
+  dataType: String
+  length: 120
+  searchable: true
+- _type: EntityAttribute
+  _name: PostalCode
+  label: Postal code
+  physicalName: POSTALCODE
+  dataType: String
+  length: 12
+  searchable: true
+- _type: EntityAttribute
+  _name: City
+  label: City
+  physicalName: CITY
+  dataType: String
+  length: 80
+  searchable: true
+- _type: EntityAttribute
+  _name: CountryCode
+  label: Country code
+  physicalName: COUNTRYCODE
+  dataType: String
+  length: 2
+  searchable: true
+  description: ISO 3166 alpha-2 country code.
+displayName:
+  _type: ComplexTypeDisplayName
+  _name: DisplayName
+  separator: ', '
+  displayNameAttributes:
+  - attribute: FleetCatalog.complex_types.PostalAddress.Street
+  - attribute: FleetCatalog.complex_types.PostalAddress.City
+  - attribute: FleetCatalog.complex_types.PostalAddress.CountryCode

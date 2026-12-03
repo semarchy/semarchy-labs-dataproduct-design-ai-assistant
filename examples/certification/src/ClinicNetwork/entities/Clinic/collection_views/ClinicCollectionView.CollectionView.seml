@@ -1,0 +1,20 @@
+_package: ClinicNetwork.entities.Clinic.collection_views
+_type: CollectionView
+_name: ClinicCollectionView
+entity: ClinicNetwork.entities.Clinic.Clinic
+default: true
+displayCard: ClinicNetwork.entities.Clinic.display_cards.ClinicDisplayCard
+gridAllowed: false
+gridColumns: 4
+gridTextPosition: BOTTOM
+gridTileHeight: '1:1'
+gridTileLines: 1
+listAllowed: true
+listItemLines: 1
+tableAllowed: true
+tableDisplayCardColumnLabel: Clinic
+tableRowLines: 1
+tableShowDisplayCard: true
+tableColumns:
+- {_type: TextColumn, _name: Status, value: Status, useCustomLabel: false, dataType: STRING, columnAlign: LEFT, visibleByDefault: true}
+- {_type: TextColumn, _name: City, value: City, useCustomLabel: false, dataType: STRING, columnAlign: LEFT, visibleByDefault: true}

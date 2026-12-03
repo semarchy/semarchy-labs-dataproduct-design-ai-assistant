@@ -1,0 +1,22 @@
+_package: ClinicNetwork.references
+_type: Reference
+_name: AssignmentOfPractitioner
+label: Assignment - Practitioner
+deletePropagation: RESTRICT
+validationScope: PRE_CONSO
+fromEntity: ClinicNetwork.entities.PractitionerClinic.PractitionerClinic
+fromRoleName: ClinicAssignments
+fromRoleLabel: Clinic assignment
+fromRolePluralLabel: Clinic assignments
+physicalName: ASSIGNMENTOFPRACTITIONER
+toEntity: ClinicNetwork.entities.Practitioner.Practitioner
+toRoleName: Practitioner
+toRolePhysicalName: PRACTITIONER_ID
+toRoleLabel: Practitioner
+foreignAttribute:
+  _type: ForeignAttribute
+  _name: Practitioner
+  entity: ClinicNetwork.entities.PractitionerClinic.PractitionerClinic
+  label: Practitioner
+  physicalName: PRACTITIONER_ID
+  searchable: true

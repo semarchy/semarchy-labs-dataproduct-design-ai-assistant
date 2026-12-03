@@ -1,0 +1,26 @@
+_package: FleetCatalog.references
+_type: Reference
+_name: OwnershipHasOwner
+label: Ownership - Owner
+description: Owner side of the ownership association.
+deletePropagation: CASCADE
+splitDuplicatePropagation: RESET_MATCHING
+validationScope: PRE_CONSO
+oneToMany: true
+mandatoryValidationLabel: An ownership needs an owner.
+fromEntity: FleetCatalog.entities.Ownership.Ownership
+fromRoleName: Ownerships
+fromRoleLabel: Ownership
+fromRolePluralLabel: Ownerships
+physicalName: OWNSHPHASOWNER
+toEntity: FleetCatalog.entities.Owner.Owner
+toRoleName: Owner
+toRolePhysicalName: OWNER_ID
+toRoleLabel: Owner
+foreignAttribute:
+  _type: ForeignAttribute
+  _name: Owner
+  entity: FleetCatalog.entities.Ownership.Ownership
+  label: Owner
+  physicalName: OWNER_ID
+  searchable: true

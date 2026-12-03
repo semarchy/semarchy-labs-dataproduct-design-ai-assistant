@@ -1,0 +1,51 @@
+_package: LibraryHub.entities.Loan.collection_views
+_type: CollectionView
+_name: LoanCollectionView
+entity: LibraryHub.entities.Loan.Loan
+default: true
+displayCard: LibraryHub.entities.Loan.display_cards.LoanDisplayCard
+gridAllowed: false
+gridColumns: 4
+gridTextPosition: BOTTOM
+gridTileHeight: '1:1'
+gridTileLines: 1
+listAllowed: true
+listItemLines: 2
+listShowDisplayCardAvatar: true
+tableAllowed: true
+tableDisplayCardColumnLabel: Loan
+tableRowLines: 1
+tableShowDisplayCard: true
+tableColumns:
+- _type: DateColumn
+  _name: LoanDate
+  value: LoanDate
+  useCustomLabel: false
+  dataType: DATE
+  columnAlign: LEFT
+  visibleByDefault: true
+- _type: DateColumn
+  _name: DueDate
+  value: DueDate
+  useCustomLabel: false
+  dataType: DATE
+  columnAlign: LEFT
+  visibleByDefault: true
+- _type: MenuColumn
+  _name: LoanStatus
+  value: LoanStatus
+  useCustomLabel: false
+  dataType: STRING
+  columnAlign: LEFT
+  visibleByDefault: true
+  componentProperties:
+    cellBackgroundColor: "CASE WHEN LoanStatus = 'LATE' THEN 'css: #ffebee' ELSE NULL END"
+    cellBackgroundColorValueInterpreter: SEMQL
+- _type: ReferenceColumn
+  _name: Edition
+  value: FDN_Edition
+  useCustomLabel: false
+  dataType: STRING
+  columnAlign: LEFT
+  visibleByDefault: true
+  referencedEntity: LibraryHub.entities.Edition.Edition

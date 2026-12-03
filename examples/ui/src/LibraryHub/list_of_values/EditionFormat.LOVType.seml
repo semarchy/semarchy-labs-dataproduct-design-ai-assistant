@@ -1,0 +1,14 @@
+_package: LibraryHub.list_of_values
+_type: LOVType
+_name: EditionFormat
+label: Edition format
+length: 20
+lovValues:
+- code: HARDCOVER
+  label: Hardcover
+- code: PAPERBACK
+  label: Paperback
+- code: EBOOK
+  label: E-book
+- code: AUDIO
+  label: Audiobook

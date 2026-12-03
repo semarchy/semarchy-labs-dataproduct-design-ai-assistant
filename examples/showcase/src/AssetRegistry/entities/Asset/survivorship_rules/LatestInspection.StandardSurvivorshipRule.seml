@@ -1,0 +1,14 @@
+_package: AssetRegistry.entities.Asset.survivorship_rules
+_type: StandardSurvivorshipRule
+_name: LatestInspection
+entity: AssetRegistry.entities.Asset.Asset
+label: Inspection data (latest first)
+description: Inspection date and notes come from the most recent inspection. Records without a date rank last.
+defaultRule: false
+consolidationStrategy: CUSTOM_RANKING
+consolidationSkipNulls: false
+overrideStrategy: UNTIL_CONSOLIDATED_VAL_CHANGE
+attributes:
+- attributeName: LastInspectionDate
+- attributeName: Notes
+consolidationOrderByExpression: LastInspectionDate DESC NULLS LAST

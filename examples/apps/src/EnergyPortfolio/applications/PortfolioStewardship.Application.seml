@@ -1,0 +1,90 @@
+_package: EnergyPortfolio.applications
+_type: Application
+_name: PortfolioStewardship
+label: Portfolio Stewardship
+description: Console of the data stewards. Workflow tasks open here.
+visibility: VISIBLE
+requiredRoleName: PortfolioSteward
+applicationTitle: Stewardship
+avatarImageUrl: ''
+logoUrl: ''
+coverImageUrl: ''
+favIcon: images://default/dm-favicon.svg
+primaryColor: md:teal
+secondaryColor: md:amber
+sortStrategy: POSITION
+historyBrowsingEnabled: true
+historyBrowsingRequiredRole: PortfolioSteward
+defaultAction: EnergyPortfolio.applications.PortfolioStewardship.Root.Tasks.MyTasks
+navDrawer:
+- _type: FolderNavGroup
+  _name: Tasks
+  dividerVisible: false
+  labelVisible: false
+  linkedFolder: EnergyPortfolio.applications.PortfolioStewardship.Root.Tasks
+- _type: FolderNavGroup
+  _name: Matching
+  dividerVisible: true
+  labelVisible: true
+  linkedFolder: EnergyPortfolio.applications.PortfolioStewardship.Root.Matching
+rootFolder:
+  _type: FolderAction
+  _name: Root
+  label: Home
+  image: images://mdi/home.svg
+  imageAlign: MIDDLE_CENTER
+  imageMode: FIT
+  appActions:
+  - _type: FolderAction
+    _name: Tasks
+    label: Tasks
+    image: images://mdi/inbox-multiple.svg
+    imageAlign: MIDDLE_CENTER
+    imageMode: FIT
+    appActions:
+    - _type: MyTasksAction
+      _name: MyTasks
+      image: images://mdi/inbox-multiple.svg
+      imageAlign: MIDDLE_CENTER
+      imageMode: FIT
+      badgeVisible: true
+      badgeBackgroundColor: md:red
+    - _type: StartWorkflowAction
+      _name: RegisterZone
+      label: Register a grid zone
+      description: Starts the grid zone registration workflow
+      icon: images://mdi/transmission-tower.svg
+      image: images://mdi/transmission-tower.svg
+      imageAlign: MIDDLE_CENTER
+      imageMode: FIT
+      startEvent: EnergyPortfolio.workflows.RegisterGridZone.Start
+      requiredRole: PortfolioSteward
+  - _type: FolderAction
+    _name: Matching
+    label: Matching review
+    image: images://mdi/magnify-scan.svg
+    imageAlign: MIDDLE_CENTER
+    imageMode: FIT
+    appActions:
+    - _type: BrowseBusinessViewAction
+      _name: SuggestedMerges
+      businessView: EnergyPortfolio.entities.PowerPlant.business_views.PowerPlantReviewBusinessView
+      label: Suggested merges
+      image: images://mdi/call-merge.svg
+      imageAlign: MIDDLE_CENTER
+      imageMode: FIT
+      nbRecordsBadgeVisible: true
+      nbRecordsBadgeBackgroundColor: md:purple
+      viewType: GD
+      appliedFilter: EnergyPortfolio.entities.PowerPlant.business_views.PowerPlantReviewBusinessView.PowerPlant.SuggestedMerges
+    - _type: BrowseBusinessViewAction
+      _name: SuspectDuplicates
+      businessView: EnergyPortfolio.entities.PowerPlant.business_views.PowerPlantReviewBusinessView
+      label: Suspect duplicates
+      image: images://mdi/content-duplicate.svg
+      imageAlign: MIDDLE_CENTER
+      imageMode: FIT
+      nbRecordsBadgeVisible: true
+      nbRecordsBadgeBackgroundColor: md:purple
+      viewType: GD
+      appliedFilter: EnergyPortfolio.entities.PowerPlant.business_views.PowerPlantReviewBusinessView.PowerPlant.SuspectDuplicates

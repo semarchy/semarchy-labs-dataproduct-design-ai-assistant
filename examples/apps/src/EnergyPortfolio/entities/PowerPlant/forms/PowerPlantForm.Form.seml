@@ -1,0 +1,113 @@
+_package: EnergyPortfolio.entities.PowerPlant.forms
+_type: Form
+_name: PowerPlantForm
+entity: EnergyPortfolio.entities.PowerPlant.PowerPlant
+default: true
+formTabs:
+- _type: FormTab
+  _name: Plant
+  label: Power plant
+  visibleValue: '1'
+  visibleValueInterpreter: LITERAL
+  displayFormTabAs: ICON_LABEL
+  iconUrl: images://mdi/factory.svg
+  labelWidth: '150'
+  content:
+  - _type: FormSection
+    _name: Identification
+    label: Identification
+    layoutDirection: COLUMN
+    content:
+    - _type: IdField
+      _name: PlantID
+      value: PlantID
+      useCustomLabel: false
+      dataType: STRING
+    - _type: TextField
+      _name: PlantName
+      value: PlantName
+      useCustomLabel: false
+      dataType: STRING
+    - _type: TextField
+      _name: Technology
+      value: Technology
+      useCustomLabel: false
+      dataType: STRING
+    - _type: TextField
+      _name: Status
+      value: Status
+      useCustomLabel: false
+      dataType: STRING
+  - _type: FormSection
+    _name: Capacity
+    label: Capacity
+    layoutDirection: COLUMN
+    content:
+    - _type: TextField
+      _name: CapacityMW
+      value: CapacityMW
+      useCustomLabel: false
+      dataType: STRING
+    - _type: TextField
+      _name: CapacityClass
+      value: CapacityClass
+      useCustomLabel: false
+      dataType: STRING
+    - _type: DateField
+      _name: CommissioningDate
+      value: CommissioningDate
+      useCustomLabel: false
+      dataType: DATE
+  - _type: FormSection
+    _name: Connections
+    label: Connections
+    layoutDirection: COLUMN
+    content:
+    - _type: ReferenceField
+      _name: FDN_Operator
+      value: FDN_Operator
+      useCustomLabel: false
+      dataType: STRING
+      referencedEntity: EnergyPortfolio.entities.Operator.Operator
+    - _type: ReferenceField
+      _name: FDN_GridZone
+      value: FDN_GridZone
+      useCustomLabel: false
+      dataType: STRING
+      referencedEntity: EnergyPortfolio.entities.GridZone.GridZone
+  - _type: FormChart
+    _name: ZoneCapacityChart
+    label: Capacity in this grid zone
+    dashboardApplication: EnergyPortfolioAnalytics
+    chart: ZoneCapacityByTechnology
+    embeddedMode: CARD
+    documentationInterpreter: LITERAL
+    showDivider: true
+    titlePlacement: TOP
+    useCustomLabel: true
+    height: 320
+    queryAttributes:
+    - _type: FormChartParameter
+      _name: ZoneCode
+      value: GridZone.ZoneCode
+      valueInterpreter: SEMQL
+- _type: FormTab
+  _name: Scorecard
+  label: Scorecard
+  visibleValue: '1'
+  visibleValueInterpreter: LITERAL
+  displayFormTabAs: ICON_LABEL
+  iconUrl: images://mdi/card-account-details.svg
+  labelWidth: '150'
+  content:
+  - _type: FormDashboard
+    _name: PlantScorecardDashboard
+    dashboardApplication: EnergyPortfolioAnalytics
+    dashboard: PlantScorecard
+    tab: Overview
+    height: 360
+    parameters:
+    - _type: FormDashboardParameter
+      _name: PlantId
+      value: PlantID
+      valueInterpreter: SEMQL

@@ -1,0 +1,12 @@
+_package: LibraryHub.list_of_values
+_type: LOVType
+_name: LoanStatus
+label: Loan status
+length: 20
+lovValues:
+- code: OPEN
+  label: Open
+- code: RETURNED
+  label: Returned
+- code: LATE
+  label: Late

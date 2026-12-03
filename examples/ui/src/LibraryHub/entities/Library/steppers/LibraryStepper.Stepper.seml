@@ -1,0 +1,83 @@
+_package: LibraryHub.entities.Library.steppers
+_type: Stepper
+_name: LibraryStepper
+entity: LibraryHub.entities.Library.Library
+label: Libraries
+rootStep:
+  _type: CollectionStep
+  _name: Libraries
+  label: Libraries
+  canFinishSubLevel: true
+  enabledOnParentCreate: true
+  enabledOnParentEdit: true
+  formFieldsMode: AUTO
+  linear: false
+  childDeleteType: HARD_DELETE
+  collectionView: LibraryHub.entities.Library.collection_views.LibraryCollectionView
+  defaultDisplayType: TABLE
+  displayListAllowed: true
+  displayTableAllowed: true
+  displayGridAllowed: false
+  customSortEnabled: false
+  userDefinedSortEnabled: true
+  useCustomCollectionLabel: false
+  childSteps:
+  - _type: FormStep
+    _name: LibraryDetails
+    label: Library
+    canFinishSubLevel: true
+    enabledOnParentCreate: true
+    enabledOnParentEdit: true
+    formFieldsMode: AUTO
+    enableMasterValuePicking: false
+    formTab: LibraryHub.entities.Library.forms.LibraryForm.Library
+  - _type: CollectionStep
+    _name: BranchesStep
+    label: Branches
+    oneToManyReference: LibraryHub.references.BranchHasLibrary
+    collectionView: LibraryHub.entities.Branch.collection_views.BranchCollectionView
+    displayCard: LibraryHub.entities.Branch.display_cards.BranchDisplayCard
+    canFinishSubLevel: true
+    childDeleteType: HARD_DELETE
+    childImportModeOnParentEdit: CREATE_AND_UPDATE
+    createChildUsingManyToManyPicker: false
+    customSortEnabled: false
+    userDefinedSortEnabled: true
+    defaultDisplayType: TABLE
+    displayGridAllowed: false
+    displayListAllowed: true
+    displayTableAllowed: true
+    enabledOnParentCreate: true
+    enabledOnParentEdit: true
+    enableChildCreationOnParentCreate: true
+    enableChildCreationOnParentEdit: true
+    enableChildEditOnParentCreate: true
+    enableChildEditOnParentEdit: true
+    enableChildDeleteOnParentEdit: true
+    enableChildCopyOnParentCreate: false
+    enableChildCopyOnParentEdit: false
+    enableChildImportOnParentCreate: false
+    enableChildImportOnParentEdit: false
+    enableChildRemoveOnParentCreate: false
+    enableChildRemoveOnParentEdit: false
+    skipToChildCreationOnParentCreate: false
+    skipToChildEditingOnParentEdit: false
+    manyToManyCustomSortEnabled: false
+    manyToManyUserDefinedSortEnabled: false
+    manyToManyDefaultDisplayType: TABLE
+    manyToManyDisplayGridAllowed: false
+    manyToManyDisplayListAllowed: false
+    manyToManyDisplayTableAllowed: false
+    formFieldsMode: AUTO
+    linear: false
+    useCustomCollectionLabel: false
+    childSteps:
+    - _type: FormStep
+      _name: BranchDetails
+      label: Branch
+      canFinishSubLevel: true
+      enabledOnParentCreate: true
+      enabledOnParentEdit: true
+      formFieldsMode: AUTO
+      enableMasterValuePicking: false
+      formTab: LibraryHub.entities.Branch.forms.BranchForm.Branch

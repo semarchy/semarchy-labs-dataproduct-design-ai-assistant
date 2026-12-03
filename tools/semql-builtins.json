@@ -1,0 +1,1313 @@
+{
+ "source": "docs.semarchy.com/saas/reference/design/semql/semql-built-in-attributes",
+ "generated": "2026-10-14",
+ "attributes": [
+  {
+   "name": "<IDAttribute>",
+   "section": "ID attributes",
+   "label": "Record ID",
+   "deprecated": false,
+   "availability": [
+    {
+     "views": [
+      "GD",
+      "GDWE",
+      "GE",
+      "GH",
+      "GH4B",
+      "GI",
+      "GX",
+      "UG"
+     ],
+     "entityTypes": [
+      "BASIC"
+     ]
+    },
+    {
+     "views": [
+      "MD",
+      "MH",
+      "MH4B",
+      "MI",
+      "MX",
+      "UM",
+      "AE",
+      "SA",
+      "SA4L",
+      "SA4LK",
+      "SAWE",
+      "SD",
+      "SD4L",
+      "SD4LK",
+      "SE"
+     ],
+     "entityTypes": [
+      "ID_MATCHED",
+      "FUZZY_MATCHED"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Gold_<IDAttribute>",
+   "section": "ID attributes",
+   "label": "Golden ID",
+   "deprecated": false,
+   "availability": [
+    {
+     "views": [
+      "GD",
+      "GDWE",
+      "GE",
+      "GH",
+      "GH4B",
+      "GI",
+      "GX",
+      "UG",
+      "MD",
+      "MH",
+      "MH4B",
+      "MI",
+      "MX",
+      "UM"
+     ],
+     "entityTypes": [
+      "ID_MATCHED",
+      "FUZZY_MATCHED"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ConfirmedGold_<IDAttribute>",
+   "section": "ID attributes",
+   "label": "Confirmed Golden ID",
+   "deprecated": false,
+   "availability": [
+    {
+     "views": [
+      "MD",
+      "MH",
+      "MH4B",
+      "MI",
+      "MX",
+      "UM"
+     ],
+     "entityTypes": [
+      "FUZZY_MATCHED"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "OldGold_<IDAttribute>",
+   "section": "ID attributes",
+   "label": "Old Golden ID",
+   "deprecated": false,
+   "availability": [
+    {
+     "views": [
+      "MD",
+      "MH",
+      "MH4B",
+      "MI",
+      "MX"
+     ],
+     "entityTypes": [
+      "FUZZY_MATCHED"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "OriginalConfirmedGold_<IDAttribute>",
+   "section": "ID attributes",
+   "label": "Original Confirmed Golden ID",
+   "deprecated": false,
+   "availability": [
+    {
+     "views": [
+      "MD",
+      "MH",
+      "MH4B",
+      "MI",
+      "MX"
+     ],
+     "entityTypes": [
+      "FUZZY_MATCHED"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "OriginalGold_<IDAttribute>",
+   "section": "ID attributes",
+   "label": "Original Golden ID",
+   "deprecated": false,
+   "availability": [
+    {
+     "views": [
+      "MD",
+      "MH",
+      "MH4B",
+      "MI",
+      "MX"
+     ],
+     "entityTypes": [
+      "FUZZY_MATCHED"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "PublisherID",
+   "section": "ID attributes",
+   "label": "Record Publisher",
+   "deprecated": false,
+   "availability": [
+    {
+     "views": [
+      "MD",
+      "MH",
+      "MH4B",
+      "MI",
+      "MX",
+      "AE",
+      "SA",
+      "SA4L",
+      "SA4LK",
+      "SAWE",
+      "SD",
+      "SD4L",
+      "SD4LK",
+      "SE"
+     ],
+     "entityTypes": [
+      "ID_MATCHED",
+      "FUZZY_MATCHED"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "SourceID",
+   "section": "ID attributes",
+   "label": "Record Source ID",
+   "deprecated": false,
+   "availability": [
+    {
+     "views": [
+      "MD",
+      "MH",
+      "MH4B",
+      "MI",
+      "MX",
+      "AE",
+      "SA",
+      "SA4L",
+      "SA4LK",
+      "SAWE",
+      "SD",
+      "SD4L",
+      "SD4LK",
+      "SE"
+     ],
+     "entityTypes": [
+      "ID_MATCHED",
+      "FUZZY_MATCHED"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "SourceID_<ForeignKeyAttribute>",
+   "section": "Foreign-key attributes",
+   "label": "Referenced Record Source ID",
+   "deprecated": false,
+   "availability": [
+    {
+     "views": [
+      "*"
+     ],
+     "referencedEntityTypes": [
+      "FUZZY_MATCHED"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "PublisherID_<ForeignKeyAttribute>",
+   "section": "Foreign-key attributes",
+   "label": "Referenced Record Publisher",
+   "deprecated": false,
+   "availability": [
+    {
+     "views": [
+      "*"
+     ],
+     "referencedEntityTypes": [
+      "FUZZY_MATCHED"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "FID_<ForeignKeyAttribute>",
+   "section": "Foreign-key attributes",
+   "label": "Referenced Record ID",
+   "deprecated": false,
+   "availability": [
+    {
+     "views": [
+      "*"
+     ],
+     "referencedEntityTypes": null
+    }
+   ]
+  },
+  {
+   "name": "FDN_<ForeignKeyAttribute>",
+   "section": "Foreign-key attributes",
+   "label": "Referenced Record",
+   "deprecated": false,
+   "availability": [
+    {
+     "views": [
+      "*"
+     ],
+     "referencedEntityTypes": null
+    }
+   ]
+  },
+  {
+   "name": "AuthoringType",
+   "section": "Metadata attributes",
+   "label": "Authoring Type",
+   "deprecated": false,
+   "availability": [
+    {
+     "views": [
+      "SA",
+      "SA4L",
+      "SAWE"
+     ],
+     "entityTypes": null
+    }
+   ]
+  },
+  {
+   "name": "BatchDate",
+   "section": "Metadata attributes",
+   "label": "Batch Date",
+   "deprecated": false,
+   "availability": [
+    {
+     "views": [
+      "SA",
+      "SAWE",
+      "SD",
+      "SDWE"
+     ],
+     "entityTypes": null
+    }
+   ]
+  },
+  {
+   "name": "BatchID",
+   "section": "Metadata attributes",
+   "label": "Batch ID",
+   "deprecated": false,
+   "availability": [
+    {
+     "views": [
+      "AE",
+      "GD",
+      "GDWE",
+      "GE",
+      "GH",
+      "GH4B",
+      "GI",
+      "GX",
+      "MD",
+      "MH",
+      "MH4B",
+      "MI",
+      "MX",
+      "SA",
+      "SA4L",
+      "SAWE",
+      "SD",
+      "SD4L",
+      "SDWE",
+      "SE",
+      "UM"
+     ],
+     "entityTypes": null
+    }
+   ]
+  },
+  {
+   "name": "BatchSubmitter",
+   "section": "Metadata attributes",
+   "label": "Batch Submitter",
+   "deprecated": false,
+   "availability": [
+    {
+     "views": [
+      "SA",
+      "SAWE",
+      "SD",
+      "SDWE"
+     ],
+     "entityTypes": null
+    }
+   ]
+  },
+  {
+   "name": "BranchID",
+   "section": "Metadata attributes",
+   "label": "Branch ID",
+   "deprecated": true,
+   "availability": [
+    {
+     "views": [
+      "AE",
+      "GD",
+      "GDWE",
+      "GE",
+      "GI",
+      "MD",
+      "MH4B",
+      "MI",
+      "SD",
+      "SD4L",
+      "SD4LK",
+      "SDWE",
+      "SE"
+     ],
+     "entityTypes": null
+    }
+   ]
+  },
+  {
+   "name": "ClassName",
+   "section": "Metadata attributes",
+   "label": "Class Name",
+   "deprecated": false,
+   "availability": [
+    {
+     "views": [
+      "AE",
+      "DU",
+      "GD",
+      "GDWE",
+      "GE",
+      "GH",
+      "GH4B",
+      "GI",
+      "GX",
+      "MD",
+      "MH",
+      "MH4B",
+      "MI",
+      "MX",
+      "SA",
+      "SA4L",
+      "SA4LK",
+      "SAWE",
+      "SD",
+      "SD4L",
+      "SD4LK",
+      "SDWE",
+      "SE",
+      "UG",
+      "UM"
+     ],
+     "entityTypes": null
+    }
+   ]
+  },
+  {
+   "name": "ConfidenceScore",
+   "section": "Metadata attributes",
+   "label": "Confidence Score",
+   "deprecated": false,
+   "availability": [
+    {
+     "views": [
+      "GD",
+      "GDWE",
+      "GH4B",
+      "GI",
+      "MD",
+      "MH",
+      "MH4B",
+      "MI",
+      "MX",
+      "UG",
+      "UM"
+     ],
+     "entityTypes": null
+    }
+   ]
+  },
+  {
+   "name": "ConfidenceScoreType",
+   "section": "Metadata attributes",
+   "label": "Confidence Score Type",
+   "deprecated": false,
+   "availability": [
+    {
+     "views": [
+      "GD",
+      "GDWE",
+      "GH4B",
+      "GI",
+      "MD",
+      "MH",
+      "MH4B",
+      "MI",
+      "MX",
+      "UG",
+      "UM"
+     ],
+     "entityTypes": null
+    }
+   ]
+  },
+  {
+   "name": "ConfirmationStatus",
+   "section": "Metadata attributes",
+   "label": "Confirmation Status",
+   "deprecated": false,
+   "availability": [
+    {
+     "views": [
+      "GD",
+      "GDWE",
+      "GH4B",
+      "GI",
+      "MD",
+      "MH",
+      "MH4B",
+      "MI",
+      "MX",
+      "UG",
+      "UM"
+     ],
+     "entityTypes": null
+    }
+   ]
+  },
+  {
+   "name": "ConstraintName",
+   "section": "Metadata attributes",
+   "label": "Constraint Name",
+   "deprecated": false,
+   "availability": [
+    {
+     "views": [
+      "AE",
+      "GE",
+      "SE"
+     ],
+     "entityTypes": null
+    }
+   ]
+  },
+  {
+   "name": "ConstraintType",
+   "section": "Metadata attributes",
+   "label": "Constraint Type",
+   "deprecated": false,
+   "availability": [
+    {
+     "views": [
+      "AE",
+      "GE",
+      "SE"
+     ],
+     "entityTypes": null
+    }
+   ]
+  },
+  {
+   "name": "CreationDate",
+   "section": "Metadata attributes",
+   "label": "Created On",
+   "deprecated": false,
+   "availability": [
+    {
+     "views": [
+      "GD",
+      "GDWE",
+      "GH",
+      "GH4B",
+      "GI",
+      "GX",
+      "MD",
+      "MH",
+      "MH4B",
+      "MI",
+      "MX",
+      "SA",
+      "SA4L",
+      "SA4LK",
+      "SAWE",
+      "SD",
+      "SD4L",
+      "SD4LK",
+      "SDWE",
+      "UM"
+     ],
+     "entityTypes": null
+    }
+   ]
+  },
+  {
+   "name": "Creator",
+   "section": "Metadata attributes",
+   "label": "Created By",
+   "deprecated": false,
+   "availability": [
+    {
+     "views": [
+      "GD",
+      "GDWE",
+      "GH",
+      "GH4B",
+      "GI",
+      "GX",
+      "MD",
+      "MH",
+      "MH4B",
+      "MI",
+      "MX",
+      "SA",
+      "SA4L",
+      "SA4LK",
+      "SAWE",
+      "SD",
+      "SD4L",
+      "SD4LK",
+      "SDWE",
+      "UM"
+     ],
+     "entityTypes": null
+    }
+   ]
+  },
+  {
+   "name": "DeleteAuthor",
+   "section": "Metadata attributes",
+   "label": "Deleted By",
+   "deprecated": false,
+   "availability": [
+    {
+     "views": [
+      "GX",
+      "MX",
+      "SA",
+      "SA4L",
+      "SA4LK",
+      "SAWE",
+      "SD",
+      "SD4L",
+      "SD4LK",
+      "SDWE"
+     ],
+     "entityTypes": null
+    }
+   ]
+  },
+  {
+   "name": "DeleteDate",
+   "section": "Metadata attributes",
+   "label": "Deleted On",
+   "deprecated": false,
+   "availability": [
+    {
+     "views": [
+      "GX",
+      "MX",
+      "SA",
+      "SA4L",
+      "SA4LK",
+      "SAWE",
+      "SD",
+      "SD4L",
+      "SD4LK",
+      "SDWE"
+     ],
+     "entityTypes": null
+    }
+   ]
+  },
+  {
+   "name": "DeleteOperation",
+   "section": "Metadata attributes",
+   "label": "Delete Operation",
+   "deprecated": false,
+   "availability": [
+    {
+     "views": [
+      "GX",
+      "MX",
+      "SA",
+      "SA4L",
+      "SA4LK",
+      "SAWE",
+      "SD",
+      "SD4L",
+      "SD4LK",
+      "SDWE"
+     ],
+     "entityTypes": null
+    }
+   ]
+  },
+  {
+   "name": "DeletePath",
+   "section": "Metadata attributes",
+   "label": "Delete Path",
+   "deprecated": false,
+   "availability": [
+    {
+     "views": [
+      "GX",
+      "MX",
+      "SA",
+      "SA4L",
+      "SA4LK",
+      "SAWE",
+      "SD",
+      "SD4L",
+      "SD4LK",
+      "SDWE"
+     ],
+     "entityTypes": null
+    }
+   ]
+  },
+  {
+   "name": "DeleteType",
+   "section": "Metadata attributes",
+   "label": "Delete Type",
+   "deprecated": false,
+   "availability": [
+    {
+     "views": [
+      "GX",
+      "MX"
+     ],
+     "entityTypes": null
+    }
+   ]
+  },
+  {
+   "name": "DupsCheckoutCause",
+   "section": "Metadata attributes",
+   "label": "Checkout Cause",
+   "deprecated": false,
+   "availability": [
+    {
+     "views": [
+      "UM"
+     ],
+     "entityTypes": null
+    }
+   ]
+  },
+  {
+   "name": "DupsOperationID",
+   "section": "Metadata attributes",
+   "label": "Dups Operation ID",
+   "deprecated": false,
+   "availability": [
+    {
+     "views": [
+      "UM"
+     ],
+     "entityTypes": null
+    }
+   ]
+  },
+  {
+   "name": "ErrorStatus",
+   "section": "Metadata attributes",
+   "label": "Error Status",
+   "deprecated": false,
+   "availability": [
+    {
+     "views": [
+      "GD",
+      "GDWE",
+      "GH4B",
+      "GI",
+      "SA",
+      "SAWE",
+      "SD",
+      "SDWE"
+     ],
+     "entityTypes": null
+    }
+   ]
+  },
+  {
+   "name": "ExclusionGroupID",
+   "section": "Metadata attributes",
+   "label": "Exclusion Group",
+   "deprecated": false,
+   "availability": [
+    {
+     "views": [
+      "MD",
+      "MH",
+      "MH4B",
+      "MI",
+      "MX",
+      "UM"
+     ],
+     "entityTypes": null
+    }
+   ]
+  },
+  {
+   "name": "FromBatchID",
+   "section": "Metadata attributes",
+   "label": "From Batch ID",
+   "deprecated": false,
+   "availability": [
+    {
+     "views": [
+      "GH",
+      "GH4B",
+      "MH",
+      "MH4B"
+     ],
+     "entityTypes": null
+    }
+   ]
+  },
+  {
+   "name": "FromEdition",
+   "section": "Metadata attributes",
+   "label": "From Edition",
+   "deprecated": true,
+   "availability": [
+    {
+     "views": [
+      "GD",
+      "GDWE",
+      "MD",
+      "MH4B"
+     ],
+     "entityTypes": null
+    }
+   ]
+  },
+  {
+   "name": "GoldenType",
+   "section": "Metadata attributes",
+   "label": "Golden Type",
+   "deprecated": false,
+   "availability": [
+    {
+     "views": [
+      "GD",
+      "GDWE",
+      "GH4B"
+     ],
+     "entityTypes": null
+    }
+   ]
+  },
+  {
+   "name": "HasOverride",
+   "section": "Metadata attributes",
+   "label": "Has Override",
+   "deprecated": false,
+   "availability": [
+    {
+     "views": [
+      "GD",
+      "GH4B"
+     ],
+     "entityTypes": [
+      "ID_MATCHED",
+      "FUZZY_MATCHED"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "HasSuggestedMerge",
+   "section": "Metadata attributes",
+   "label": "Has Sugg. Merge",
+   "deprecated": false,
+   "availability": [
+    {
+     "views": [
+      "GD",
+      "GDWE",
+      "GH4B",
+      "GI",
+      "MD",
+      "MH",
+      "MH4B",
+      "MI",
+      "MX",
+      "UM"
+     ],
+     "entityTypes": null
+    }
+   ]
+  },
+  {
+   "name": "IsConfirmed",
+   "section": "Metadata attributes",
+   "label": "Is Confirmed",
+   "deprecated": false,
+   "availability": [
+    {
+     "views": [
+      "GD",
+      "GDWE",
+      "GH4B",
+      "GI"
+     ],
+     "entityTypes": [
+      "FUZZY_MATCHED"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "LoadID",
+   "section": "Metadata attributes",
+   "label": "Load ID",
+   "deprecated": false,
+   "availability": [
+    {
+     "views": [
+      "AE",
+      "SA",
+      "SA4L",
+      "SAWE",
+      "SD",
+      "SD4L",
+      "SDWE",
+      "SE",
+      "UM"
+     ],
+     "entityTypes": null
+    }
+   ]
+  },
+  {
+   "name": "MastersCount",
+   "section": "Metadata attributes",
+   "label": "Masters Count",
+   "deprecated": false,
+   "availability": [
+    {
+     "views": [
+      "GD",
+      "GDWE",
+      "GH4B",
+      "GI",
+      "MD",
+      "MH",
+      "MH4B",
+      "MI",
+      "MX",
+      "UG",
+      "UM"
+     ],
+     "entityTypes": null
+    }
+   ]
+  },
+  {
+   "name": "MatchGroupID",
+   "section": "Metadata attributes",
+   "label": "Match Group ID",
+   "deprecated": false,
+   "availability": [
+    {
+     "views": [
+      "MD",
+      "MH",
+      "MH4B",
+      "MI",
+      "MX"
+     ],
+     "entityTypes": null
+    }
+   ]
+  },
+  {
+   "name": "OldMatchGroupID",
+   "section": "Metadata attributes",
+   "label": "Old Match Group ID",
+   "deprecated": true,
+   "availability": [
+    {
+     "views": [
+      "MI"
+     ],
+     "entityTypes": null
+    }
+   ]
+  },
+  {
+   "name": "OriginalMastersCount",
+   "section": "Metadata attributes",
+   "label": "Original Masters Count",
+   "deprecated": false,
+   "availability": [
+    {
+     "views": [
+      "UM"
+     ],
+     "entityTypes": null
+    }
+   ]
+  },
+  {
+   "name": "PublisherID",
+   "section": "Metadata attributes",
+   "label": "Publisher ID",
+   "deprecated": false,
+   "availability": [
+    {
+     "views": [
+      "AE",
+      "DU",
+      "GD",
+      "GE",
+      "GH",
+      "GH4B",
+      "GI",
+      "GX",
+      "MD",
+      "MH",
+      "MH4B",
+      "MI",
+      "MX",
+      "SA",
+      "SA4L",
+      "SA4LK",
+      "SAWE",
+      "SD",
+      "SD4L",
+      "SD4LK",
+      "SDWE",
+      "SE",
+      "UG",
+      "UM"
+     ],
+     "entityTypes": null
+    }
+   ]
+  },
+  {
+   "name": "PublisherID2",
+   "section": "Metadata attributes",
+   "label": "Publisher ID (2)",
+   "deprecated": false,
+   "availability": [
+    {
+     "views": [
+      "DU"
+     ],
+     "entityTypes": null
+    }
+   ]
+  },
+  {
+   "name": "SourceID",
+   "section": "Metadata attributes",
+   "label": "Source ID",
+   "deprecated": false,
+   "availability": [
+    {
+     "views": [
+      "AE",
+      "DU",
+      "GD",
+      "GE",
+      "GH",
+      "GH4B",
+      "GI",
+      "GX",
+      "MD",
+      "MH",
+      "MH4B",
+      "MI",
+      "MX",
+      "SA",
+      "SA4L",
+      "SA4LK",
+      "SAWE",
+      "SD",
+      "SD4L",
+      "SD4LK",
+      "SDWE",
+      "SE",
+      "UG",
+      "UM"
+     ],
+     "entityTypes": [
+      "FUZZY_MATCHED"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "SourceID2",
+   "section": "Metadata attributes",
+   "label": "Source ID (2)",
+   "deprecated": false,
+   "availability": [
+    {
+     "views": [
+      "DU"
+     ],
+     "entityTypes": null
+    }
+   ]
+  },
+  {
+   "name": "SuggestedMergeConfidenceScore",
+   "section": "Metadata attributes",
+   "label": "Sugg. Merge Confidence Score",
+   "deprecated": false,
+   "availability": [
+    {
+     "views": [
+      "GD",
+      "GDWE",
+      "GH4B",
+      "GI",
+      "MD",
+      "MH",
+      "MH4B",
+      "MI",
+      "MX",
+      "UM"
+     ],
+     "entityTypes": null
+    }
+   ]
+  },
+  {
+   "name": "SuggestedMergeConfidenceScoreType",
+   "section": "Metadata attributes",
+   "label": "Sugg. Merge Confidence Score Type",
+   "deprecated": false,
+   "availability": [
+    {
+     "views": [
+      "GD",
+      "GDWE",
+      "GH4B",
+      "GI",
+      "MD",
+      "MH",
+      "MH4B",
+      "MI",
+      "MX",
+      "UM"
+     ],
+     "entityTypes": null
+    }
+   ]
+  },
+  {
+   "name": "SuggestedMergeID",
+   "section": "Metadata attributes",
+   "label": "Sugg. Merge ID",
+   "deprecated": false,
+   "availability": [
+    {
+     "views": [
+      "GD",
+      "GDWE",
+      "GH4B",
+      "GI",
+      "MD",
+      "MH",
+      "MH4B",
+      "MI",
+      "MX",
+      "UG",
+      "UM"
+     ],
+     "entityTypes": null
+    }
+   ]
+  },
+  {
+   "name": "SuggestedMergeMastersCount",
+   "section": "Metadata attributes",
+   "label": "Sugg. Merge Masters Count",
+   "deprecated": false,
+   "availability": [
+    {
+     "views": [
+      "GD",
+      "GDWE",
+      "GH4B",
+      "GI",
+      "MD",
+      "MH",
+      "MH4B",
+      "MI",
+      "MX",
+      "UM"
+     ],
+     "entityTypes": null
+    }
+   ]
+  },
+  {
+   "name": "ToBatchID",
+   "section": "Metadata attributes",
+   "label": "To Batch ID",
+   "deprecated": false,
+   "availability": [
+    {
+     "views": [
+      "GH",
+      "GH4B",
+      "MH",
+      "MH4B"
+     ],
+     "entityTypes": null
+    }
+   ]
+  },
+  {
+   "name": "ToEdition",
+   "section": "Metadata attributes",
+   "label": "To Edition",
+   "deprecated": true,
+   "availability": [
+    {
+     "views": [
+      "GD",
+      "GDWE",
+      "MD",
+      "MH4B"
+     ],
+     "entityTypes": null
+    }
+   ]
+  },
+  {
+   "name": "UpdateDate",
+   "section": "Metadata attributes",
+   "label": "Updated On",
+   "deprecated": false,
+   "availability": [
+    {
+     "views": [
+      "GD",
+      "GDWE",
+      "GH",
+      "GH4B",
+      "GI",
+      "GX",
+      "MD",
+      "MH",
+      "MH4B",
+      "MI",
+      "MX",
+      "SA",
+      "SA4L",
+      "SA4LK",
+      "SAWE",
+      "SD",
+      "SD4L",
+      "SD4LK",
+      "SDWE",
+      "UM"
+     ],
+     "entityTypes": null
+    }
+   ]
+  },
+  {
+   "name": "Updator",
+   "section": "Metadata attributes",
+   "label": "Updated By",
+   "deprecated": false,
+   "availability": [
+    {
+     "views": [
+      "GD",
+      "GDWE",
+      "GH",
+      "GH4B",
+      "GI",
+      "GX",
+      "MD",
+      "MH",
+      "MH4B",
+      "MI",
+      "MX",
+      "SA",
+      "SA4L",
+      "SA4LK",
+      "SAWE",
+      "SD",
+      "SD4L",
+      "SD4LK",
+      "SDWE",
+      "UM"
+     ],
+     "entityTypes": null
+    }
+   ]
+  },
+  {
+   "name": "ViewType",
+   "section": "Metadata attributes",
+   "label": "View Type",
+   "deprecated": false,
+   "availability": [
+    {
+     "views": [
+      "AE",
+      "DU",
+      "GD",
+      "GDWE",
+      "GE",
+      "GH",
+      "GH4B",
+      "GI",
+      "GX",
+      "MD",
+      "MH",
+      "MH4B",
+      "MI",
+      "MX",
+      "SA",
+      "SA4L",
+      "SA4LK",
+      "SAWE",
+      "SD",
+      "SD4L",
+      "SD4LK",
+      "SDWE",
+      "SE",
+      "UG",
+      "UM"
+     ],
+     "entityTypes": null
+    }
+   ]
+  }
+ ]
+}

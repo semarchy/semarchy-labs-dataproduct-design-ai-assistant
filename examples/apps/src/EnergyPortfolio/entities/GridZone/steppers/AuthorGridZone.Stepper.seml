@@ -1,0 +1,33 @@
+_package: EnergyPortfolio.entities.GridZone.steppers
+_type: Stepper
+_name: AuthorGridZone
+entity: EnergyPortfolio.entities.GridZone.GridZone
+label: Grid zones
+rootStep:
+  _type: CollectionStep
+  _name: GridZoneCollection
+  label: Grid zones
+  canFinishSubLevel: true
+  enabledOnParentCreate: true
+  enabledOnParentEdit: true
+  formFieldsMode: AUTO
+  linear: false
+  childDeleteType: HARD_DELETE
+  collectionView: EnergyPortfolio.entities.GridZone.collection_views.GridZoneCollectionView
+  defaultDisplayType: TABLE
+  displayListAllowed: true
+  displayTableAllowed: true
+  displayGridAllowed: false
+  customSortEnabled: false
+  userDefinedSortEnabled: true
+  useCustomCollectionLabel: false
+  childSteps:
+  - _type: FormStep
+    _name: Zone
+    label: Grid zone
+    canFinishSubLevel: true
+    enabledOnParentCreate: true
+    enabledOnParentEdit: true
+    formFieldsMode: AUTO
+    enableMasterValuePicking: false
+    formTab: EnergyPortfolio.entities.GridZone.forms.GridZoneForm.Zone

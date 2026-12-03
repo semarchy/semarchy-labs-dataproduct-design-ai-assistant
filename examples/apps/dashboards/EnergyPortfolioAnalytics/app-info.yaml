@@ -1,0 +1,24 @@
+title: Energy Portfolio - Analytics
+avatar: images://EnergyPortfolio/avatar.svg
+documentation: Generation mix, capacity and data quality of the power plant portfolio, computed from golden records.
+palette:
+  type: MD_COLORFUL
+  shade: '500'
+navigationDrawer:
+  groups:
+  - label: Portfolio
+    showDivider: false
+    items:
+    - dashboard: GenerationMix
+      label: Generation mix
+      icon: images://mdi/chart-donut.svg
+      dashboardArguments: []
+  - label: Data quality
+    showDivider: false
+    items:
+    - dashboard: DataQuality
+      label: Plant data quality
+      icon: images://mdi/check-decagram.svg
+      dashboardArguments: []
+requiredRole: null
+visible: true

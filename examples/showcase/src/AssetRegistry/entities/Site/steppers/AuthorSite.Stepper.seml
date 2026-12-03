@@ -1,0 +1,33 @@
+_package: AssetRegistry.entities.Site.steppers
+_type: Stepper
+_name: AuthorSite
+entity: AssetRegistry.entities.Site.Site
+label: Sites
+rootStep:
+  _type: CollectionStep
+  _name: SiteCollection
+  label: Sites
+  canFinishSubLevel: true
+  enabledOnParentCreate: true
+  enabledOnParentEdit: true
+  formFieldsMode: AUTO
+  linear: false
+  childDeleteType: HARD_DELETE
+  collectionView: AssetRegistry.entities.Site.collection_views.SiteCollectionView
+  defaultDisplayType: TABLE
+  displayListAllowed: true
+  displayTableAllowed: true
+  displayGridAllowed: false
+  customSortEnabled: false
+  userDefinedSortEnabled: true
+  useCustomCollectionLabel: false
+  childSteps:
+  - _type: FormStep
+    _name: Site
+    label: Site
+    canFinishSubLevel: true
+    enabledOnParentCreate: true
+    enabledOnParentEdit: true
+    formFieldsMode: AUTO
+    enableMasterValuePicking: false
+    formTab: AssetRegistry.entities.Site.forms.SiteForm.Site

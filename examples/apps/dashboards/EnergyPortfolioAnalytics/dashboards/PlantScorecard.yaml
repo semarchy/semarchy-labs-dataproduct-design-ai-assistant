@@ -1,0 +1,14 @@
+requiredRole: ''
+label: Plant scorecard
+icon: images://mdi/card-account-details.svg
+parameters:
+- name: PlantId
+  appliesTo:
+  - {dashboardChartName: Facts, queryAttribute: PlantId}
+globalSlicers: []
+tabs:
+- name: Overview
+  label: Plant scorecard
+  displayAs: LABEL
+  content:
+  - {type: CHART, name: Facts, chart: PlantFacts, label: null, cells: 12, height: 300}

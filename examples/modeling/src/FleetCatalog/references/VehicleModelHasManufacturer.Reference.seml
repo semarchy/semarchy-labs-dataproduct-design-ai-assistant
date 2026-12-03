@@ -1,0 +1,25 @@
+_package: FleetCatalog.references
+_type: Reference
+_name: VehicleModelHasManufacturer
+label: Vehicle model - Manufacturer
+description: 'Manufacturer of the model. Lookup: a manufacturer with models cannot be deleted.'
+deletePropagation: RESTRICT
+validationScope: PRE_CONSO
+oneToMany: true
+mandatoryValidationLabel: A model needs a manufacturer.
+fromEntity: FleetCatalog.entities.VehicleModel.VehicleModel
+fromRoleName: Models
+fromRoleLabel: Model
+fromRolePluralLabel: Models
+physicalName: VMODELHASMFR
+toEntity: FleetCatalog.entities.Manufacturer.Manufacturer
+toRoleName: Manufacturer
+toRolePhysicalName: MFR_CODE
+toRoleLabel: Manufacturer
+foreignAttribute:
+  _type: ForeignAttribute
+  _name: Manufacturer
+  entity: FleetCatalog.entities.VehicleModel.VehicleModel
+  label: Manufacturer
+  physicalName: MFR_CODE
+  searchable: true

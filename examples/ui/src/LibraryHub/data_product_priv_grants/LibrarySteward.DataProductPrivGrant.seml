@@ -1,0 +1,64 @@
+_package: LibraryHub.data_product_priv_grants
+_name: LibrarySteward
+_type: DataProductPrivGrant
+roleName: LibrarySteward
+allowDataQualityDocumentation: true
+allowEnrichmentDocumentation: true
+label: Library steward
+description: Loads the demo data through the REST loads API.
+integrationWsRole: true
+entityPrivGrants:
+- _type: EntityPrivGrant
+  entity: LibraryHub.entities.Author.Author
+  _name: Author
+  checkoutAllowed: true
+  createAllowed: true
+  deleteAllowed: false
+  exportAllowed: true
+  removeAllowed: false
+  defaultAccessType: READ_WRITE
+- _type: EntityPrivGrant
+  entity: LibraryHub.entities.Book.Book
+  _name: Book
+  checkoutAllowed: true
+  createAllowed: true
+  deleteAllowed: false
+  exportAllowed: true
+  removeAllowed: false
+  defaultAccessType: READ_WRITE
+- _type: EntityPrivGrant
+  entity: LibraryHub.entities.Branch.Branch
+  _name: Branch
+  checkoutAllowed: true
+  createAllowed: true
+  deleteAllowed: false
+  exportAllowed: true
+  removeAllowed: false
+  defaultAccessType: READ_WRITE
+- _type: EntityPrivGrant
+  entity: LibraryHub.entities.Edition.Edition
+  _name: Edition
+  checkoutAllowed: true
+  createAllowed: true
+  deleteAllowed: false
+  exportAllowed: true
+  removeAllowed: false
+  defaultAccessType: READ_WRITE
+- _type: EntityPrivGrant
+  entity: LibraryHub.entities.Library.Library
+  _name: Library
+  checkoutAllowed: true
+  createAllowed: true
+  deleteAllowed: false
+  exportAllowed: true
+  removeAllowed: false
+  defaultAccessType: READ_WRITE
+- _type: EntityPrivGrant
+  entity: LibraryHub.entities.Loan.Loan
+  _name: Loan
+  checkoutAllowed: true
+  createAllowed: true
+  deleteAllowed: false
+  exportAllowed: true
+  removeAllowed: false
+  defaultAccessType: READ_WRITE

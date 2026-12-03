@@ -1,0 +1,6 @@
+_package: AssetRegistry.publishers
+_name: MANUAL
+_type: Publisher
+label: Manual entry
+active: true
+code: MANUAL

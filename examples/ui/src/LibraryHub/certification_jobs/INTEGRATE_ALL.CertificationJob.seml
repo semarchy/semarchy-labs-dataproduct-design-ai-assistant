@@ -1,0 +1,61 @@
+_package: LibraryHub.certification_jobs
+_type: CertificationJob
+_name: INTEGRATE_ALL
+jobType: INTEGRATION
+queueName: Default
+description: Certifies libraries and authors first, then branches and books, then editions, then the loans that reference them.
+modelTasks:
+- _type: ModelJobTask
+  _name: Library
+  entity: LibraryHub.entities.Library.Library
+  sourceDataEnrichmentEnabled: true
+  sourceValidationEnabled: true
+  matchEnabled: true
+  consolidationEnabled: true
+  consolidatedDataEnrichmentEnabled: true
+  postConsoValidationEnabled: true
+- _type: ModelJobTask
+  _name: Author
+  entity: LibraryHub.entities.Author.Author
+  sourceDataEnrichmentEnabled: true
+  sourceValidationEnabled: true
+  matchEnabled: true
+  consolidationEnabled: true
+  consolidatedDataEnrichmentEnabled: true
+  postConsoValidationEnabled: true
+- _type: ModelJobTask
+  _name: Branch
+  entity: LibraryHub.entities.Branch.Branch
+  sourceDataEnrichmentEnabled: true
+  sourceValidationEnabled: true
+  matchEnabled: true
+  consolidationEnabled: true
+  consolidatedDataEnrichmentEnabled: true
+  postConsoValidationEnabled: true
+- _type: ModelJobTask
+  _name: Book
+  entity: LibraryHub.entities.Book.Book
+  sourceDataEnrichmentEnabled: true
+  sourceValidationEnabled: true
+  matchEnabled: true
+  consolidationEnabled: true
+  consolidatedDataEnrichmentEnabled: true
+  postConsoValidationEnabled: true
+- _type: ModelJobTask
+  _name: Edition
+  entity: LibraryHub.entities.Edition.Edition
+  sourceDataEnrichmentEnabled: true
+  sourceValidationEnabled: true
+  matchEnabled: true
+  consolidationEnabled: true
+  consolidatedDataEnrichmentEnabled: true
+  postConsoValidationEnabled: true
+- _type: ModelJobTask
+  _name: Loan
+  entity: LibraryHub.entities.Loan.Loan
+  sourceDataEnrichmentEnabled: true
+  sourceValidationEnabled: true
+  matchEnabled: true
+  consolidationEnabled: true
+  consolidatedDataEnrichmentEnabled: true
+  postConsoValidationEnabled: true

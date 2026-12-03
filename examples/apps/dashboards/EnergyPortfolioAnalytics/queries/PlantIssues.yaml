@@ -1,0 +1,12 @@
+dataSource: Portfolio
+sql: |-
+  select 'Power plant' as "Entity", coalesce(e.b_constraintname, '(unnamed)') as "Rule"
+    from se_powerplant e
+  union all
+  select 'Operator', coalesce(a.b_constraintname, '(unnamed)')
+    from ae_operator a
+attributes:
+  Entity: {dataType: TEXT, usableAsMeasure: true, usableAsDimension: true, usableAsTimeDimension: false, showInDrilldown: true, sortable: true}
+  Rule: {dataType: TEXT, usableAsMeasure: true, usableAsDimension: true, usableAsTimeDimension: false, showInDrilldown: true, sortable: true}
+exportEnabled: true
+exportRequiredRole: PortfolioSteward

@@ -1,0 +1,78 @@
+_package: LibraryHub.entities.Loan.steppers
+_type: Stepper
+_name: LoanStepper
+entity: LibraryHub.entities.Loan.Loan
+label: Loans
+rootStep:
+  _type: CollectionStep
+  _name: Loans
+  label: Loans
+  canFinishSubLevel: true
+  enabledOnParentCreate: true
+  enabledOnParentEdit: true
+  formFieldsMode: AUTO
+  linear: false
+  childDeleteType: HARD_DELETE
+  collectionView: LibraryHub.entities.Loan.collection_views.LoanCollectionView
+  defaultDisplayType: TABLE
+  displayListAllowed: true
+  displayTableAllowed: true
+  displayGridAllowed: false
+  customSortEnabled: false
+  userDefinedSortEnabled: true
+  useCustomCollectionLabel: false
+  childSteps:
+  - _type: FormStep
+    _name: LoanDetails
+    label: Loan
+    canFinishSubLevel: true
+    enabledOnParentCreate: true
+    enabledOnParentEdit: true
+    formFieldsMode: AUTO
+    enableMasterValuePicking: false
+    formTab: LibraryHub.entities.Loan.forms.LoanForm.Loan
+    formStepEnrichers:
+    - enricher: LibraryHub.entities.Loan.enrichers.ComputeDueDate
+      executedOnDataChange: true
+    - enricher: LibraryHub.entities.Loan.enrichers.ComputeLoanStatus
+      executedOnFormOpen: true
+      executedOnDataChange: true
+    formStepValidations:
+    - validationType: CHECK
+      validator: LibraryHub.entities.Loan.validations.DueAfterLoan
+      executedOnFormOpen: true
+      executedOnDataChange: true
+    - validationType: CHECK
+      validator: LibraryHub.entities.Loan.validations.BranchOfLibrary
+      executedOnDataChange: true
+    - validationType: MANDATORY
+      attribute: LibraryHub.entities.Loan.Loan.BorrowerName
+      executedOnDataChange: true
+    referenceFormFieldConfigs:
+    - fdnFormField: LibraryHub.entities.Loan.forms.LoanForm.Loan.Where.FDN_Library
+      referencePickerType: AUTO_COMPLETE
+      referenceFilter: Referenced.Status = 'OPEN'
+      enableUserSort: true
+    - fdnFormField: LibraryHub.entities.Loan.forms.LoanForm.Loan.Where.FDN_Branch
+      referencePickerType: COLLECTION
+      referencePickerCollectionView: LibraryHub.entities.Branch.collection_views.BranchPickerCollectionView
+      referenceFilter: Referenced.FID_Library = Record.FID_Library AND Referenced.Status = 'OPEN'
+      sortExpression: BranchName
+      enableUserSort: true
+    - fdnFormField: LibraryHub.entities.Loan.forms.LoanForm.Loan.Where.FDN_Edition
+      referencePickerType: AUTO_COMPLETE
+      referenceFilter: Referenced.EditionStatus = 'AVAILABLE' AND Referenced.Format IN ('HARDCOVER', 'PAPERBACK')
+      enableUserSort: true
+    stepTriggers:
+    - _type: StepEnricherTrigger
+      _name: StatusOnExit
+      enricher: LibraryHub.entities.Loan.enrichers.ComputeLoanStatus
+      event: ON_STEP_EXIT_PRE_VALID
+    stepTransitionValidations:
+    - onStepExit: BLOCK
+      validationType: CHECK
+      validator: LibraryHub.entities.Loan.validations.DueAfterLoan
+stepperFinishValidations:
+- onStepperFinish: BLOCK
+  validationType: CHECK
+  validator: LibraryHub.entities.Loan.validations.BranchOfLibrary

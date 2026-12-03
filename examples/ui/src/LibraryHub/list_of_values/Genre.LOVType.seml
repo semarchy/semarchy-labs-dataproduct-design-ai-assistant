@@ -1,0 +1,14 @@
+_package: LibraryHub.list_of_values
+_type: LOVType
+_name: Genre
+label: Genre
+length: 20
+lovValues:
+- code: NOVEL
+  label: Novel
+- code: ESSAY
+  label: Essay
+- code: POETRY
+  label: Poetry
+- code: CHILDREN
+  label: Children

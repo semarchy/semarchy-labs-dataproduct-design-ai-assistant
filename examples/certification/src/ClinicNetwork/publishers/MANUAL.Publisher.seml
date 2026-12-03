@@ -1,0 +1,6 @@
+_package: ClinicNetwork.publishers
+_type: Publisher
+_name: MANUAL
+label: Manual entry
+active: true
+code: MANUAL

@@ -1,0 +1,43 @@
+_package: ClinicNetwork.data_retention_policies
+_type: DataRetentionPolicy
+_name: NetworkRetention
+description: Defaults for every entity, with overrides for audited and high-volume entities.
+historyType: PERIOD
+historyDuration: 2
+historyUnit: YEAR
+deletionsType: PERIOD
+deletionsDuration: 1
+deletionsUnit: YEAR
+sourceDataType: PERIOD
+sourceDataDuration: 6
+sourceDataUnit: MONTH
+sourceErrorsType: PERIOD
+sourceErrorsDuration: 3
+sourceErrorsUnit: MONTH
+entityRetentions:
+- entity: ClinicNetwork.entities.Clinic.Clinic
+  historyType: PERIOD
+  historyDuration: 10
+  historyUnit: YEAR
+  deletionsType: DEFAULT
+  deletionsDuration: 1
+  deletionsUnit: YEAR
+  sourceDataType: DEFAULT
+  sourceDataDuration: 1
+  sourceDataUnit: YEAR
+  sourceErrorsType: DEFAULT
+  sourceErrorsDuration: 1
+  sourceErrorsUnit: YEAR
+- entity: ClinicNetwork.entities.AppointmentSlot.AppointmentSlot
+  historyType: NEVER
+  historyDuration: 0
+  historyUnit: DAY
+  deletionsType: PERIOD
+  deletionsDuration: 30
+  deletionsUnit: DAY
+  sourceDataType: PERIOD
+  sourceDataDuration: 7
+  sourceDataUnit: DAY
+  sourceErrorsType: PERIOD
+  sourceErrorsDuration: 30
+  sourceErrorsUnit: DAY

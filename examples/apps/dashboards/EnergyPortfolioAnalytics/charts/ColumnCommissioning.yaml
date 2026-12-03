@@ -1,0 +1,19 @@
+label: Plants commissioned per year
+documentation: Number of golden power plants by commissioning year; plants without a commissioning date are left out.
+chartType: COLUMN
+pivotQuery:
+  query: PlantProfile
+  showRowTotals: false
+  showColumnTotals: false
+  rows:
+  - name: Year
+    attribute: Commissioning year
+    valuesSortStrategy: {sortBy: DIMENSION, sortDirection: ASC}
+  columns: []
+  measures:
+  - {name: Plants, attribute: PlantId, aggregationType: CNT, format: {decimalPlaces: 0}}
+  measuresLocation: LAST_COLUMN
+  additionalParameters: [Technology]
+labelPlacement: TOP
+filters:
+- {attribute: Commissioning year, operator: NOT_EQUALS, value: (unknown)}

@@ -1,0 +1,8 @@
+_package: LibraryHub.entities.Loan.validations
+_name: BranchOfLibrary
+_type: SemQLValidation
+entity: LibraryHub.entities.Loan.Loan
+label: Branch belongs to the library
+validationScope: PRE_CONSO
+validationLabel: The branch must belong to the selected library.
+condition: FID_Branch IS NULL OR Branch.FID_Library = FID_Library

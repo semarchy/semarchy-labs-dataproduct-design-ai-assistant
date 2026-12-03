@@ -1,0 +1,8 @@
+_package: EnergyPortfolio.dynamic_variables
+_type: DynamicVariable
+_name: USER_REGION
+description: Region of the signed-in user, read from the platform's user directory when the session starts. Drives the RegionalAnalyst row filter.
+dataType: STRING
+providerName: UserDirectory
+queryString: SELECT REGION FROM USER_REGION_MAP WHERE USER_NAME = :V_USERNAME
+onErrorValue: NO_REGION

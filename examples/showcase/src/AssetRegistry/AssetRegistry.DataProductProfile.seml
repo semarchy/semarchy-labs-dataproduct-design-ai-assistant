@@ -1,0 +1,7 @@
+_package: AssetRegistry
+_type: DataProductProfile
+_name: AssetRegistry
+label: Asset Registry
+description: 'Synthetic showcase: field equipment consolidated from a fixed-asset ledger and a field survey, organised by a site hierarchy.'
+modelConfiguration:
+  type: POSTGRESQL

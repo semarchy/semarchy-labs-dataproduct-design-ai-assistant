@@ -1,0 +1,83 @@
+_package: FleetCatalog.certification_jobs
+_type: CertificationJob
+_name: INGEST_ALL
+jobType: INTEGRATION
+queueName: Default
+description: Certifies referenced entities first (manufacturers, models, depots, owners), then vehicles, then what hangs off vehicles.
+jobParams:
+- _name: V_USER_ROLES
+  _type: ModelJobParam
+  value: ''
+modelTasks:
+- entity: FleetCatalog.entities.Manufacturer.Manufacturer
+  _type: ModelJobTask
+  _name: Manufacturer
+  consolidatedDataEnrichmentEnabled: true
+  consolidationEnabled: true
+  matchEnabled: true
+  postConsoValidationEnabled: true
+  sourceDataEnrichmentEnabled: true
+  sourceValidationEnabled: true
+- entity: FleetCatalog.entities.VehicleModel.VehicleModel
+  _type: ModelJobTask
+  _name: VehicleModel
+  consolidatedDataEnrichmentEnabled: true
+  consolidationEnabled: true
+  matchEnabled: true
+  postConsoValidationEnabled: true
+  sourceDataEnrichmentEnabled: true
+  sourceValidationEnabled: true
+- entity: FleetCatalog.entities.Depot.Depot
+  _type: ModelJobTask
+  _name: Depot
+  consolidatedDataEnrichmentEnabled: true
+  consolidationEnabled: true
+  matchEnabled: true
+  postConsoValidationEnabled: true
+  sourceDataEnrichmentEnabled: true
+  sourceValidationEnabled: true
+- entity: FleetCatalog.entities.Owner.Owner
+  _type: ModelJobTask
+  _name: Owner
+  consolidatedDataEnrichmentEnabled: true
+  consolidationEnabled: true
+  matchEnabled: true
+  postConsoValidationEnabled: true
+  sourceDataEnrichmentEnabled: true
+  sourceValidationEnabled: true
+- entity: FleetCatalog.entities.Vehicle.Vehicle
+  _type: ModelJobTask
+  _name: Vehicle
+  consolidatedDataEnrichmentEnabled: true
+  consolidationEnabled: true
+  matchEnabled: true
+  postConsoValidationEnabled: true
+  sourceDataEnrichmentEnabled: true
+  sourceValidationEnabled: true
+- entity: FleetCatalog.entities.Ownership.Ownership
+  _type: ModelJobTask
+  _name: Ownership
+  consolidatedDataEnrichmentEnabled: true
+  consolidationEnabled: true
+  matchEnabled: true
+  postConsoValidationEnabled: true
+  sourceDataEnrichmentEnabled: true
+  sourceValidationEnabled: true
+- entity: FleetCatalog.entities.ServiceRecord.ServiceRecord
+  _type: ModelJobTask
+  _name: ServiceRecord
+  consolidatedDataEnrichmentEnabled: true
+  consolidationEnabled: true
+  matchEnabled: true
+  postConsoValidationEnabled: true
+  sourceDataEnrichmentEnabled: true
+  sourceValidationEnabled: true
+- entity: FleetCatalog.entities.MileageReading.MileageReading
+  _type: ModelJobTask
+  _name: MileageReading
+  consolidatedDataEnrichmentEnabled: true
+  consolidationEnabled: true
+  matchEnabled: true
+  postConsoValidationEnabled: true
+  sourceDataEnrichmentEnabled: true
+  sourceValidationEnabled: true

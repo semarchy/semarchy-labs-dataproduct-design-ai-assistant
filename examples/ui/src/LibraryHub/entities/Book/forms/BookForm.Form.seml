@@ -1,0 +1,171 @@
+_package: LibraryHub.entities.Book.forms
+_type: Form
+_name: BookForm
+entity: LibraryHub.entities.Book.Book
+default: true
+formTabs:
+- _type: FormTab
+  _name: Book
+  label: Book
+  visibleValue: '1'
+  visibleValueInterpreter: LITERAL
+  displayFormTabAs: ICON_LABEL
+  iconUrl: images://mdi/book-open-variant.svg
+  labelWidth: '140'
+  content:
+  - _type: FormContainer
+    _name: Columns
+    layoutDirection: ROW
+    content:
+    - _type: FormContainer
+      _name: MainColumn
+      layoutDirection: COLUMN
+      relativeWidth: 66
+      content:
+      - _type: FormSection
+        _name: Identification
+        label: Identification
+        layoutDirection: COLUMN
+        content:
+        - _type: FormContainer
+          _name: TitleRow
+          layoutDirection: ROW
+          content:
+          - _type: IdField
+            _name: BookCode
+            value: BookCode
+            useCustomLabel: false
+            dataType: STRING
+          - _type: TextField
+            _name: Title
+            value: Title
+            useCustomLabel: false
+            dataType: STRING
+        - _type: TextField
+          _name: Subtitle
+          value: Subtitle
+          useCustomLabel: false
+          dataType: STRING
+        - _type: FormContainer
+          _name: ClassificationRow
+          layoutDirection: ROW
+          content:
+          - _type: MenuField
+            _name: Status
+            value: Status
+            useCustomLabel: false
+            dataType: STRING
+          - _type: MenuField
+            _name: Genre
+            value: Genre
+            useCustomLabel: false
+            dataType: STRING
+          - _type: ChipsField
+            _name: Themes
+            value: Themes
+            useCustomLabel: false
+            dataType: STRING
+      - _type: FormSection
+        _name: Authorship
+        label: Authorship
+        layoutDirection: COLUMN
+        content:
+        - _type: ReferenceField
+          _name: FDN_Author
+          value: FDN_Author
+          useCustomLabel: false
+          dataType: STRING
+          referencedEntity: LibraryHub.entities.Author.Author
+        - _type: FormContainer
+          _name: OriginRow
+          layoutDirection: ROW
+          content:
+          - _type: TextField
+            _name: OriginalLanguage
+            value: OriginalLanguage
+            useCustomLabel: false
+            dataType: STRING
+          - _type: DateField
+            _name: FirstPublished
+            value: FirstPublished
+            useCustomLabel: false
+            dataType: DATE
+    - _type: FormContainer
+      _name: SideColumn
+      layoutDirection: COLUMN
+      relativeWidth: 33
+      content:
+      - _type: FormSection
+        _name: Cover
+        label: Cover
+        layoutDirection: COLUMN
+        content:
+        - _type: ImageField
+          _name: CoverUrl
+          value: CoverUrl
+          useCustomLabel: false
+          dataType: STRING
+          componentProperties:
+            imageSourceType: url
+            imageSourceTypeValueInterpreter: LITERAL
+            imageHeight: '220'
+            imageHeightValueInterpreter: LITERAL
+        - _type: HyperlinkField
+          _name: InfoUrl
+          value: InfoUrl
+          useCustomLabel: false
+          dataType: STRING
+          componentProperties:
+            linkSourceType: url
+            linkSourceTypeValueInterpreter: LITERAL
+            linkTarget: new-window
+            linkTargetValueInterpreter: LITERAL
+- _type: FormTab
+  _name: Editorial
+  label: Editorial
+  visibleValue: '1'
+  visibleValueInterpreter: LITERAL
+  displayFormTabAs: ICON_LABEL
+  iconUrl: images://mdi/text-box-outline.svg
+  labelWidth: '140'
+  content:
+  - _type: FormSection
+    _name: Content
+    label: Content
+    layoutDirection: COLUMN
+    content:
+    - _type: TextField
+      _name: Synopsis
+      value: Synopsis
+      useCustomLabel: false
+      dataType: STRING
+    - _type: MarkdownField
+      _name: EditionsSummary
+      value: "CASE WHEN BookCode IS NOT NULL THEN '**Editions:** ' || COALESCE(lookup string_agg (Format || ' ' || EditionCode) separated by ', ' from Editions order by PublicationDate end, 'none yet') ELSE '' END"
+      componentProperties:
+        contentHeight: '48'
+        contentHeightValueInterpreter: LITERAL
+      useCustomLabel: true
+      label: Editions
+      dataType: STRING
+      authoringMode: force-browsing
+      authoringModeValueInterpreter: LITERAL
+- _type: FormTab
+  _name: Withdrawal
+  label: Withdrawal
+  visibleValue: Status = 'WITHDRAWN'
+  visibleValueInterpreter: SEMQL
+  displayFormTabAs: ICON_LABEL
+  iconUrl: images://mdi/archive-arrow-down.svg
+  labelWidth: '140'
+  content:
+  - _type: FormSection
+    _name: WithdrawalDetails
+    label: Withdrawal details
+    layoutDirection: COLUMN
+    content:
+    - _type: TextField
+      _name: WithdrawalReason
+      value: WithdrawalReason
+      useCustomLabel: false
+      dataType: STRING

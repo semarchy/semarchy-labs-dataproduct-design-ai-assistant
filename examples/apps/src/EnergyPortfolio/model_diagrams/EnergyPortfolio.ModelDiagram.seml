@@ -1,0 +1,52 @@
+_package: EnergyPortfolio.model_diagrams
+_type: ModelDiagram
+_name: EnergyPortfolio
+label: Energy Portfolio model
+description: The power plants, their operators and their grid zones.
+attributeNameFormat: LABEL
+entityNameFormat: LABEL
+referenceRoleNameFormat: LABEL
+referenceNameFormat: LABEL
+showAttributeDataType: false
+showForeignAttribute: true
+showInheritLinkName: false
+showInheritedAttributes: false
+showReferenceCardinality: true
+showReferenceName: false
+showReferenceRoles: true
+entityShapes:
+- _type: EntityShape
+  _name: PowerPlant
+  entity: EnergyPortfolio.entities.PowerPlant.PowerPlant
+  borderColor: '#1a237e'
+  fontTitleColor: ''
+  height: -1
+  position:
+    x: 0
+    y: 0
+  width: -1
+- _type: EntityShape
+  _name: Operator
+  entity: EnergyPortfolio.entities.Operator.Operator
+  borderColor: '#1a237e'
+  fontTitleColor: ''
+  height: -1
+  position:
+    x: -400
+    y: -300
+  width: -1
+- _type: EntityShape
+  _name: GridZone
+  entity: EnergyPortfolio.entities.GridZone.GridZone
+  borderColor: '#1a237e'
+  fontTitleColor: ''
+  height: -1
+  position:
+    x: 400
+    y: -300
+  width: -1
+referenceLinks:
+- bendPoints: []
+  reference: EnergyPortfolio.references.PlantHasOperator
+- bendPoints: []
+  reference: EnergyPortfolio.references.PlantInZone

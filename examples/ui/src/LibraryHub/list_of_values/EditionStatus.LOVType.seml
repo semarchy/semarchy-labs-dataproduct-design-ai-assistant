@@ -1,0 +1,10 @@
+_package: LibraryHub.list_of_values
+_type: LOVType
+_name: EditionStatus
+label: Edition status
+length: 20
+lovValues:
+- code: AVAILABLE
+  label: Available
+- code: RETIRED
+  label: Retired

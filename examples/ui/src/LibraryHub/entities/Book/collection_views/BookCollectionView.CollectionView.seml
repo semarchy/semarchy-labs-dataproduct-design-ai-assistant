@@ -1,0 +1,97 @@
+_package: LibraryHub.entities.Book.collection_views
+_type: CollectionView
+_name: BookCollectionView
+entity: LibraryHub.entities.Book.Book
+default: true
+displayCard: LibraryHub.entities.Book.display_cards.BookDisplayCard
+gridAllowed: true
+gridColumns: 4
+gridTextPosition: BOTTOM
+gridTileHeight: '1:1'
+gridTileLines: 1
+listAllowed: true
+listItemLines: 2
+listShowDisplayCardAvatar: true
+tableAllowed: true
+tableDisplayCardColumnLabel: Book
+tableRowLines: 1
+tableShowDisplayCard: true
+tableColumns:
+- _type: MenuColumn
+  _name: Status
+  value: Status
+  useCustomLabel: false
+  dataType: STRING
+  columnAlign: LEFT
+  visibleByDefault: true
+  componentProperties:
+    textColor: "CASE WHEN Status = 'WITHDRAWN' THEN 'css: #b71c1c' ELSE 'css: #1b5e20' END"
+    textColorValueInterpreter: SEMQL
+- _type: MenuColumn
+  _name: Genre
+  value: Genre
+  useCustomLabel: false
+  dataType: STRING
+  columnAlign: LEFT
+  visibleByDefault: true
+- _type: ChipsColumn
+  _name: Themes
+  value: Themes
+  useCustomLabel: false
+  dataType: STRING
+  columnAlign: LEFT
+  visibleByDefault: true
+  componentProperties:
+    chipMaxWidth: '120'
+    chipMaxWidthValueInterpreter: LITERAL
+- _type: DateColumn
+  _name: FirstPublished
+  value: FirstPublished
+  useCustomLabel: false
+  dataType: DATE
+  columnAlign: LEFT
+  visibleByDefault: true
+  componentProperties:
+    displayFormat: dd/MM/yyyy
+    displayFormatValueInterpreter: LITERAL
+- _type: ImageColumn
+  _name: CoverUrl
+  value: CoverUrl
+  useCustomLabel: false
+  dataType: STRING
+  columnAlign: CENTER
+  visibleByDefault: true
+  componentProperties:
+    imageSourceType: url
+    imageSourceTypeValueInterpreter: LITERAL
+    imageMode: fit
+    imageModeValueInterpreter: LITERAL
+    imageAlign: middle-center
+    imageAlignValueInterpreter: LITERAL
+    showFullSizeOnClick: 'true'
+    showFullSizeOnClickValueInterpreter: LITERAL
+- _type: HyperlinkColumn
+  _name: InfoUrl
+  value: InfoUrl
+  useCustomLabel: false
+  dataType: STRING
+  columnAlign: LEFT
+  visibleByDefault: true
+  componentProperties:
+    linkSourceType: url
+    linkSourceTypeValueInterpreter: LITERAL
+    linkTarget: new-window
+    linkTargetValueInterpreter: LITERAL
+    linkDisplayText: "'Open ' || BookCode"
+    linkDisplayTextValueInterpreter: SEMQL
+- _type: ReferenceColumn
+  _name: Author
+  value: FDN_Author
+  useCustomLabel: false
+  dataType: STRING
+  columnAlign: LEFT
+  visibleByDefault: true
+  referencedEntity: LibraryHub.entities.Author.Author
+  componentProperties:
+    displayType: hyperlink
+    displayTypeValueInterpreter: LITERAL

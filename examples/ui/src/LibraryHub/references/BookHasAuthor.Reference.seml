@@ -1,0 +1,22 @@
+_package: LibraryHub.references
+_type: Reference
+_name: BookHasAuthor
+label: Book - Author
+deletePropagation: RESTRICT
+validationScope: PRE_CONSO
+fromEntity: LibraryHub.entities.Book.Book
+fromRoleName: Books
+fromRoleLabel: Book
+fromRolePluralLabel: Books
+physicalName: BOOKHASAUTHOR
+toEntity: LibraryHub.entities.Author.Author
+toRoleName: Author
+toRolePhysicalName: AUTHOR
+toRoleLabel: Author
+foreignAttribute:
+  _type: ForeignAttribute
+  _name: Author
+  entity: LibraryHub.entities.Book.Book
+  label: Author
+  physicalName: AUTHOR
+  searchable: true

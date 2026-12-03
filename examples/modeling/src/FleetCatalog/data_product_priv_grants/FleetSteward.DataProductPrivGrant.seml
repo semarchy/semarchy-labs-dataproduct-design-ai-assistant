@@ -1,0 +1,82 @@
+_package: FleetCatalog.data_product_priv_grants
+_name: FleetSteward
+_type: DataProductPrivGrant
+roleName: FleetSteward
+allowDataQualityDocumentation: true
+allowEnrichmentDocumentation: true
+label: Fleet steward
+description: Loads the demo data through the REST loads API.
+integrationWsRole: true
+entityPrivGrants:
+- _type: EntityPrivGrant
+  entity: FleetCatalog.entities.Depot.Depot
+  _name: Depot
+  checkoutAllowed: true
+  createAllowed: true
+  deleteAllowed: false
+  exportAllowed: true
+  removeAllowed: false
+  defaultAccessType: READ_WRITE
+- _type: EntityPrivGrant
+  entity: FleetCatalog.entities.Manufacturer.Manufacturer
+  _name: Manufacturer
+  checkoutAllowed: true
+  createAllowed: true
+  deleteAllowed: false
+  exportAllowed: true
+  removeAllowed: false
+  defaultAccessType: READ_WRITE
+- _type: EntityPrivGrant
+  entity: FleetCatalog.entities.MileageReading.MileageReading
+  _name: MileageReading
+  checkoutAllowed: true
+  createAllowed: true
+  deleteAllowed: false
+  exportAllowed: true
+  removeAllowed: false
+  defaultAccessType: READ_WRITE
+- _type: EntityPrivGrant
+  entity: FleetCatalog.entities.Owner.Owner
+  _name: Owner
+  checkoutAllowed: true
+  createAllowed: true
+  deleteAllowed: false
+  exportAllowed: true
+  removeAllowed: false
+  defaultAccessType: READ_WRITE
+- _type: EntityPrivGrant
+  entity: FleetCatalog.entities.Ownership.Ownership
+  _name: Ownership
+  checkoutAllowed: true
+  createAllowed: true
+  deleteAllowed: false
+  exportAllowed: true
+  removeAllowed: false
+  defaultAccessType: READ_WRITE
+- _type: EntityPrivGrant
+  entity: FleetCatalog.entities.ServiceRecord.ServiceRecord
+  _name: ServiceRecord
+  checkoutAllowed: true
+  createAllowed: true
+  deleteAllowed: false
+  exportAllowed: true
+  removeAllowed: false
+  defaultAccessType: READ_WRITE
+- _type: EntityPrivGrant
+  entity: FleetCatalog.entities.Vehicle.Vehicle
+  _name: Vehicle
+  checkoutAllowed: true
+  createAllowed: true
+  deleteAllowed: false
+  exportAllowed: true
+  removeAllowed: false
+  defaultAccessType: READ_WRITE
+- _type: EntityPrivGrant
+  entity: FleetCatalog.entities.VehicleModel.VehicleModel
+  _name: VehicleModel
+  checkoutAllowed: true
+  createAllowed: true
+  deleteAllowed: false
+  exportAllowed: true
+  removeAllowed: false
+  defaultAccessType: READ_WRITE

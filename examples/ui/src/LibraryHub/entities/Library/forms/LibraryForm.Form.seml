@@ -1,0 +1,78 @@
+_package: LibraryHub.entities.Library.forms
+_type: Form
+_name: LibraryForm
+entity: LibraryHub.entities.Library.Library
+default: true
+formTabs:
+- _type: FormTab
+  _name: Library
+  label: Library
+  visibleValue: '1'
+  visibleValueInterpreter: LITERAL
+  displayFormTabAs: ICON_LABEL
+  iconUrl: images://mdi/bookshelf.svg
+  labelWidth: '140'
+  content:
+  - _type: FormSection
+    _name: Identification
+    label: Identification
+    layoutDirection: COLUMN
+    content:
+    - _type: IdField
+      _name: LibraryCode
+      value: LibraryCode
+      useCustomLabel: false
+      dataType: STRING
+    - _type: TextField
+      _name: LibraryName
+      value: LibraryName
+      useCustomLabel: false
+      dataType: STRING
+    - _type: TextField
+      _name: City
+      value: City
+      useCustomLabel: false
+      dataType: STRING
+    - _type: MenuField
+      _name: Status
+      value: Status
+      useCustomLabel: false
+      dataType: STRING
+    - _type: HyperlinkField
+      _name: Website
+      value: Website
+      useCustomLabel: false
+      dataType: STRING
+      componentProperties:
+        linkSourceType: url
+        linkSourceTypeValueInterpreter: LITERAL
+        linkTarget: new-window
+        linkTargetValueInterpreter: LITERAL
+  - _type: FormSection
+    _name: Network
+    label: Branches
+    layoutDirection: COLUMN
+    content:
+    - _type: FormCollection
+      _name: OpenBranches
+      label: Open branches
+      pluralLabel: Open branches
+      useCustomLabel: true
+      targetEntity: LibraryHub.entities.Branch.Branch
+      transitionPath: Branches
+      collection: LibraryHub.entities.Branch.collection_views.BranchEmbeddedCollectionView
+      actionSet: LibraryHub.entities.Branch.action_sets.BranchActionSet
+      filter: Status = 'OPEN'
+      sortExpression: BranchName
+      tableAllowed: true
+      listAllowed: false
+      gridAllowed: false
+      displayRecordCount: ALWAYS
+      enableUserDefinedSort: true
+      limit: 25
+      formCollectionBuiltInFilters:
+      - _type: FormCollectionBuiltInFilter
+        _name: WithoutCoordinates
+        label: Without coordinates
+        semQlCondition: Latitude IS NULL OR Longitude IS NULL
+        visible: true

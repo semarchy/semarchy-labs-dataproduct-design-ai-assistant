@@ -1,0 +1,66 @@
+{
+  "en": {
+    "names": ["en", "english", "anglais"],
+    "markers": ["the", "and", "with", "without", "for", "are", "been", "must", "this", "these", "those", "their", "which", "when", "from", "duplicate", "duplicates", "create", "edit", "delete", "manage", "review", "merge", "split", "search", "tasks", "task", "default", "rule", "other", "information", "suggests", "waiting", "together", "browse", "lower", "worth", "stewardship", "export", "import", "mass update", "explain record", "merge or split"],
+    "plural": { "prepositions": ["of", "for", "in", "on", "by", "with"], "inflect": "last", "rules": [["([^aeiou])y$", "$1ies"], ["(s|x|z|ch|sh)$", "$1es"], ["$", "s"]] },
+    "labels": {
+      "actions": {
+        "create": "Create", "edit": "Edit", "massUpdate": "Mass update", "delete": "Delete", "export": "Export", "import": "Import",
+        "browseGraph": "Browse graph", "copy": "Copy", "directConfirmDuplicates": "Confirm duplicates",
+        "reviewAndConfirmDuplicates": "Review and confirm duplicates", "mergeOrSplitDuplicates": "Merge or split duplicates",
+        "reviewDuplicateSuggestions": "Review duplicate suggestions", "explainRecord": "Explain record"
+      },
+      "sections": {
+        "identity": ["Identification", "Key, names and dates of the record."],
+        "details": ["Details", "Other information."],
+        "contact": ["Contact details", "Address, e-mail and phone."],
+        "preferences": ["Classification", "Choices from lists of values."],
+        "compliance": ["Status and compliance", "Statuses, flags and consents."],
+        "links": ["Relationships", "Related records."]
+      },
+      "stepper": "Enter {plural}",
+      "searchForm": "Find {plural}",
+      "searchTip": "Every criterion is optional.",
+      "searchText": "Search text",
+      "suggestedMerges": "Suggested merges",
+      "lineage": { "masters": "Contributing sources", "sources": "Source data" },
+      "app": {
+        "quickAccess": "Quick access", "globalSearch": "Search", "myTasks": "My tasks", "data": "Data",
+        "stewardship": "Data stewardship", "inError": "{plural} in error", "toMerge": "{plural} to merge",
+        "masterData": "Master data", "referenceData": "Reference data", "errors": "Data in error", "merges": "Suggested merges"
+      }
+    }
+  },
+  "fr": {
+    "names": ["fr", "french", "français", "francais"],
+    "markers": ["les", "des", "aux", "une", "dans", "avec", "sans", "pour", "sur", "est", "sont", "être", "été", "doit", "cette", "ces", "son", "ses", "leur", "leurs", "par", "qui", "que", "quand", "données", "donnée", "doublons", "doublon", "enregistrement", "enregistrements", "créer", "modifier", "supprimer", "gérer", "revoir", "valider", "fusionner", "séparer", "rechercher", "tâches", "tâche", "référentiel", "niveau", "masse", "règle", "défaut", "identifiant", "autres", "informations"],
+    "plural": { "prepositions": ["de", "du", "des", "d", "à", "au", "aux", "en", "pour", "sur", "avec", "sans", "par", "chez"], "inflect": "all", "rules": [["[sxz]$", "$&"], ["(eau|au|eu)$", "$1x"], ["al$", "aux"], ["$", "s"]] },
+    "labels": {
+      "actions": {
+        "create": "Créer", "edit": "Modifier", "massUpdate": "Modification en masse", "delete": "Supprimer", "export": "Exporter", "import": "Importer",
+        "browseGraph": "Parcourir le graphe", "copy": "Copier", "directConfirmDuplicates": "Confirmer les doublons",
+        "reviewAndConfirmDuplicates": "Revoir et confirmer les doublons", "mergeOrSplitDuplicates": "Fusionner ou séparer les doublons",
+        "reviewDuplicateSuggestions": "Revoir les suggestions de doublons", "explainRecord": "Expliquer l'enregistrement"
+      },
+      "sections": {
+        "identity": ["Identification", "Clé, noms et dates de l'enregistrement."],
+        "details": ["Détails", "Autres informations."],
+        "contact": ["Coordonnées", "Adresse, e-mail et téléphone."],
+        "preferences": ["Classification", "Choix dans des listes de valeurs."],
+        "compliance": ["Statut et conformité", "Statuts, indicateurs et consentements."],
+        "links": ["Relations", "Enregistrements liés."]
+      },
+      "stepper": "Saisir les {plural}",
+      "searchForm": "Rechercher des {plural}",
+      "searchTip": "Chaque critère est facultatif.",
+      "searchText": "Texte à rechercher",
+      "suggestedMerges": "Fusions suggérées",
+      "lineage": { "masters": "Sources contributrices", "sources": "Données sources" },
+      "app": {
+        "quickAccess": "Accès rapide", "globalSearch": "Rechercher", "myTasks": "Mes tâches", "data": "Données",
+        "stewardship": "Gestion des données", "inError": "{plural} en erreur", "toMerge": "{plural} à fusionner",
+        "masterData": "Données maîtres", "referenceData": "Données de référence", "errors": "Données en erreur", "merges": "Fusions suggérées"
+      }
+    }
+  }
+}

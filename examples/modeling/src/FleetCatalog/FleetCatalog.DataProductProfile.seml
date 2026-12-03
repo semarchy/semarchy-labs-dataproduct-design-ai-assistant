@@ -1,0 +1,7 @@
+_package: FleetCatalog
+_type: DataProductProfile
+_name: FleetCatalog
+label: Fleet Catalog
+description: 'Synthetic modeling fixture: vehicles consolidated from a registration feed and a telematics feed, with their models, manufacturers, owners and depots.'
+modelConfiguration:
+  type: POSTGRESQL

@@ -1,0 +1,89 @@
+_package: LibraryHub.applications
+_type: Application
+_name: LibraryHub
+label: Library Hub
+visibility: VISIBLE
+applicationTitle: Library Hub
+avatarImageUrl: ''
+logoUrl: ''
+coverImageUrl: ''
+favIcon: images://default/dm-favicon.svg
+sortStrategy: POSITION
+historyBrowsingEnabled: false
+historyBrowsingRequiredRole: ''
+defaultAction: LibraryHub.applications.LibraryHub.Root.Catalog.BrowseBooks
+navDrawer:
+- _type: FolderNavGroup
+  _name: Catalog
+  dividerVisible: true
+  labelVisible: true
+  linkedFolder: LibraryHub.applications.LibraryHub.Root.Catalog
+- _type: FolderNavGroup
+  _name: Network
+  dividerVisible: true
+  labelVisible: true
+  linkedFolder: LibraryHub.applications.LibraryHub.Root.Network
+rootFolder:
+  _type: FolderAction
+  _name: Root
+  label: Root folder
+  image: images://mdi/folder.svg
+  imageAlign: MIDDLE_CENTER
+  imageMode: FIT
+  appActions:
+  - _type: FolderAction
+    _name: Catalog
+    label: Catalog
+    image: images://mdi/book-open-variant.svg
+    imageAlign: MIDDLE_CENTER
+    imageMode: FIT
+    appActions:
+    - _type: BrowseBusinessViewAction
+      _name: BrowseBooks
+      businessView: LibraryHub.entities.Book.business_views.BookBusinessView
+      label: Books
+      image: images://mdi/book-open-variant.svg
+      imageAlign: MIDDLE_CENTER
+      imageMode: FIT
+      nbRecordsBadgeVisible: false
+    - _type: BrowseBusinessViewAction
+      _name: BrowseAuthors
+      businessView: LibraryHub.entities.Author.business_views.AuthorBusinessView
+      label: Authors
+      image: images://mdi/account-edit.svg
+      imageAlign: MIDDLE_CENTER
+      imageMode: FIT
+      nbRecordsBadgeVisible: false
+    - _type: BrowseBusinessViewAction
+      _name: ReviewAuthors
+      businessView: LibraryHub.entities.Author.business_views.AuthorStewardshipBusinessView
+      label: Authors to review
+      image: images://mdi/magnify-scan.svg
+      imageAlign: MIDDLE_CENTER
+      imageMode: FIT
+      nbRecordsBadgeVisible: false
+      viewType: GD
+      appliedFilter: LibraryHub.entities.Author.business_views.AuthorStewardshipBusinessView.Author.SuggestedMerges
+  - _type: FolderAction
+    _name: Network
+    label: Network
+    image: images://mdi/bookshelf.svg
+    imageAlign: MIDDLE_CENTER
+    imageMode: FIT
+    appActions:
+    - _type: BrowseBusinessViewAction
+      _name: BrowseLibraries
+      businessView: LibraryHub.entities.Library.business_views.LibraryBusinessView
+      label: Libraries
+      image: images://mdi/bookshelf.svg
+      imageAlign: MIDDLE_CENTER
+      imageMode: FIT
+      nbRecordsBadgeVisible: false
+    - _type: BrowseBusinessViewAction
+      _name: BrowseLoans
+      businessView: LibraryHub.entities.Loan.business_views.LoanBusinessView
+      label: Loans
+      image: images://mdi/swap-horizontal.svg
+      imageAlign: MIDDLE_CENTER
+      imageMode: FIT
+      nbRecordsBadgeVisible: false

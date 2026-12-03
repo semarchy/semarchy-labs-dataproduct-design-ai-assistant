@@ -1,0 +1,19 @@
+{
+  "description": "Semarchy data product gates: the design gate before the first SEML write, a guard on deploys, tenant writes and secrets on the command line, lint after SEML writes, and a stop while SEML is unbuilt. Every hook fails open.",
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [ { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/tools/sdp-bridge.mjs\" hook session-start", "timeout": 10 } ] }
+    ],
+    "PreToolUse": [
+      { "matcher": "Bash|Write|Edit|MultiEdit",
+        "hooks": [ { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/tools/sdp-bridge.mjs\" hook pre-tool", "timeout": 10 } ] }
+    ],
+    "PostToolUse": [
+      { "matcher": "Bash|Write|Edit|MultiEdit",
+        "hooks": [ { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/tools/sdp-bridge.mjs\" hook post-tool", "timeout": 15 } ] }
+    ],
+    "Stop": [
+      { "hooks": [ { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/tools/sdp-bridge.mjs\" hook stop", "timeout": 10 } ] }
+    ]
+  }
+}

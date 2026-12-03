@@ -1,0 +1,37 @@
+_package: EnergyPortfolio.data_product_priv_grants
+_name: PortfolioSteward
+_type: DataProductPrivGrant
+roleName: PortfolioSteward
+label: Portfolio steward
+description: 'Owns data quality: fixes errors, reviews matches, maintains reference data, loads the demo data.'
+integrationWsRole: true
+allowDataQualityDocumentation: true
+allowEnrichmentDocumentation: true
+entityPrivGrants:
+- _type: EntityPrivGrant
+  entity: EnergyPortfolio.entities.PowerPlant.PowerPlant
+  _name: PowerPlant
+  defaultAccessType: READ_WRITE
+  createAllowed: true
+  checkoutAllowed: true
+  deleteAllowed: false
+  exportAllowed: true
+  removeAllowed: true
+- _type: EntityPrivGrant
+  entity: EnergyPortfolio.entities.GridZone.GridZone
+  _name: GridZone
+  defaultAccessType: READ_WRITE
+  createAllowed: true
+  checkoutAllowed: true
+  deleteAllowed: true
+  exportAllowed: true
+  removeAllowed: true
+- _type: EntityPrivGrant
+  entity: EnergyPortfolio.entities.Operator.Operator
+  _name: Operator
+  defaultAccessType: READ_WRITE
+  createAllowed: true
+  checkoutAllowed: true
+  deleteAllowed: true
+  exportAllowed: true
+  removeAllowed: true

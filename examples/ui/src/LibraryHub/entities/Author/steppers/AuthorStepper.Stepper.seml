@@ -1,0 +1,51 @@
+_package: LibraryHub.entities.Author.steppers
+_type: Stepper
+_name: AuthorStepper
+entity: LibraryHub.entities.Author.Author
+label: Authors
+rootStep:
+  _type: CollectionStep
+  _name: Authors
+  label: Authors
+  canFinishSubLevel: true
+  enabledOnParentCreate: true
+  enabledOnParentEdit: true
+  formFieldsMode: AUTO
+  linear: false
+  childDeleteType: HARD_DELETE
+  collectionView: LibraryHub.entities.Author.collection_views.AuthorCollectionView
+  defaultDisplayType: TABLE
+  displayListAllowed: true
+  displayTableAllowed: true
+  displayGridAllowed: false
+  customSortEnabled: false
+  userDefinedSortEnabled: true
+  useCustomCollectionLabel: false
+  childSteps:
+  - _type: FormStep
+    _name: AuthorDetails
+    label: Author
+    canFinishSubLevel: true
+    enabledOnParentCreate: true
+    enabledOnParentEdit: true
+    formFieldsMode: AUTO
+    enableMasterValuePicking: false
+    formTab: LibraryHub.entities.Author.forms.AuthorForm.Author
+    formStepEnrichers:
+    - enricher: LibraryHub.entities.Author.enrichers.NormalizeAuthorName
+      executedOnFormOpen: true
+      executedOnDataChange: true
+    formStepValidations:
+    - validationType: CHECK
+      validator: LibraryHub.entities.Author.validations.NameRequired
+      executedOnDataChange: true
+    - validationType: DETECT_DUPS
+      matcher: LibraryHub.entities.Author.Author.AuthorMatcher
+      executedOnDataChange: true
+    stepTransitionValidations:
+    - onStepExit: WARN
+      validationType: DETECT_DUPS
+      matcher: LibraryHub.entities.Author.Author.AuthorMatcher
+stepperFinishValidations:
+- onStepperFinish: WARN
+  validationType: DETECT_DUPS

@@ -1,0 +1,8 @@
+_package: ClinicNetwork.dynamic_variables
+_type: DynamicVariable
+_name: HOME_REGION
+description: Region of the signed-in user, read from the staff directory when the session opens.
+dataType: STRING
+providerName: StaffDirectory
+queryString: SELECT REGION_CODE FROM STAFF_REGION WHERE LOGIN = :V_USERNAME
+onErrorValue: NONE

@@ -1,0 +1,50 @@
+_package: EnergyPortfolio.entities.PowerPlant.collection_views
+_type: CollectionView
+_name: PowerPlantStewardshipCollectionView
+entity: EnergyPortfolio.entities.PowerPlant.PowerPlant
+default: false
+displayCard: EnergyPortfolio.entities.PowerPlant.display_cards.PowerPlantDisplayCard
+gridAllowed: false
+gridColumns: 4
+gridTextPosition: BOTTOM
+gridTileHeight: '1:1'
+gridTileLines: 1
+listAllowed: true
+listItemLines: 1
+tableAllowed: true
+tableDisplayCardColumnLabel: Power plant
+tableRowLines: 1
+tableShowDisplayCard: true
+tableColumns:
+- _type: TextColumn
+  _name: ConfidenceScore
+  value: ConfidenceScore
+  useCustomLabel: true
+  label: Confidence score
+  dataType: DECIMAL
+  columnAlign: RIGHT
+  visibleByDefault: true
+- _type: TextColumn
+  _name: MastersCount
+  value: MastersCount
+  useCustomLabel: true
+  label: Contributing sources
+  dataType: INTEGER
+  columnAlign: RIGHT
+  visibleByDefault: true
+- _type: TextColumn
+  _name: ConfirmationStatus
+  value: ConfirmationStatus
+  useCustomLabel: true
+  label: Confirmation status
+  dataType: STRING
+  columnAlign: LEFT
+  visibleByDefault: true
+- _type: TextColumn
+  _name: SuggestedMergeID
+  value: SuggestedMergeID
+  useCustomLabel: true
+  label: Suggested merge
+  dataType: STRING
+  columnAlign: LEFT
+  visibleByDefault: true

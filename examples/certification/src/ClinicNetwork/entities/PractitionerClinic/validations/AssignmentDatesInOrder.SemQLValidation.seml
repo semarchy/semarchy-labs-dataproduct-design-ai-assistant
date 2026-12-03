@@ -1,0 +1,8 @@
+_package: ClinicNetwork.entities.PractitionerClinic.validations
+_type: SemQLValidation
+_name: AssignmentDatesInOrder
+entity: ClinicNetwork.entities.PractitionerClinic.PractitionerClinic
+label: Start date on or before end date
+validationScope: PRE_CONSO
+validationLabel: The assignment cannot end before it starts.
+condition: StartDate IS NULL OR EndDate IS NULL OR StartDate <= EndDate

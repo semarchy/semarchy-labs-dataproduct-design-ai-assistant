@@ -1,0 +1,29 @@
+_package: AssetRegistry.data_product_priv_grants
+_name: AssetSteward
+_type: DataProductPrivGrant
+roleName: AssetSteward
+allowDataQualityDocumentation: true
+allowEnrichmentDocumentation: true
+label: Asset steward
+description: Asset steward
+integrationWsRole: true
+allowApiPublishingAsUser: true
+entityPrivGrants:
+- _type: EntityPrivGrant
+  entity: AssetRegistry.entities.Site.Site
+  _name: Site
+  checkoutAllowed: true
+  createAllowed: true
+  deleteAllowed: false
+  exportAllowed: true
+  removeAllowed: false
+  defaultAccessType: READ_WRITE
+- _type: EntityPrivGrant
+  entity: AssetRegistry.entities.Asset.Asset
+  _name: Asset
+  checkoutAllowed: true
+  createAllowed: true
+  deleteAllowed: false
+  exportAllowed: true
+  removeAllowed: false
+  defaultAccessType: READ_WRITE

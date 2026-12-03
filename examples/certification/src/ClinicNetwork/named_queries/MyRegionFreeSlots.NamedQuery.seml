@@ -1,0 +1,17 @@
+_package: ClinicNetwork.named_queries
+_type: NamedQuery
+_name: MyRegionFreeSlots
+description: Free slots in the caller's home region, read from a dynamic variable.
+active: true
+defaultLimit: 200
+rootQueryObject: ClinicNetwork.named_queries.MyRegionFreeSlots.Slot
+filter: SlotStatus = 'FREE' AND Clinic.Region.RegionCode = :HOME_REGION
+sort: SlotStart
+queryObjects:
+- _type: QueryObject
+  _name: Slot
+  entity: ClinicNetwork.entities.AppointmentSlot.AppointmentSlot
+  objectProperties:
+  - {_type: ObjectProperty, _name: Id, type: VALUE, semQlExpression: SlotID}
+  - {_type: ObjectProperty, _name: Start, type: VALUE, semQlExpression: SlotStart}
+  - {_type: ObjectProperty, _name: Clinic, type: VALUE, semQlExpression: Clinic.ClinicName}

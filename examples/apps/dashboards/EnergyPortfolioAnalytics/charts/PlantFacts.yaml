@@ -1,0 +1,18 @@
+label: Plant facts
+documentation: One plant, as the data product consolidated it.
+chartType: PIVOT_TABLE
+pivotQuery:
+  query: PlantProfile
+  showRowTotals: false
+  showColumnTotals: false
+  rows:
+  - {name: Operator, attribute: Operator}
+  - {name: Zone, attribute: Grid zone}
+  - {name: Status, attribute: Status}
+  columns: []
+  measures:
+  - {name: Capacity, attribute: Capacity MW, aggregationType: SUM, format: {decimalPlaces: 1}}
+  - {name: Sources, label: Source records, attribute: Source records, aggregationType: SUM, format: {decimalPlaces: 0}}
+  measuresLocation: LAST_COLUMN
+  additionalParameters: [PlantId]
+labelPlacement: TOP

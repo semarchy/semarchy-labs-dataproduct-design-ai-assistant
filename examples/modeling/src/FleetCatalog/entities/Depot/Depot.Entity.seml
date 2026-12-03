@@ -1,0 +1,63 @@
+_package: FleetCatalog.entities.Depot
+_type: Entity
+_name: Depot
+label: Depot
+pluralLabel: Depots
+entityType: BASIC
+physicalTableName: DEPOT
+iconUrl: images://mdi/garage.svg
+description: Place where vehicles are kept and refuelled. Depots form a hierarchy (region, depot, yard).
+historizeGolden: false
+historizeMaster: false
+enableDelete: true
+attributes:
+- _type: EntityAttribute
+  _name: DepotCode
+  label: Depot code
+  physicalName: DEPOTCODE
+  dataType: String
+  length: 20
+  mandatory: true
+  mandatoryValidationScope: PRE_CONSO
+  searchable: true
+  description: Unique code of the depot.
+- _type: EntityAttribute
+  _name: DepotName
+  label: Depot name
+  physicalName: DEPOTNAME
+  dataType: String
+  length: 100
+  mandatory: true
+  mandatoryValidationScope: PRE_CONSO
+  searchable: true
+  description: Business name of the depot.
+- _type: EntityAttribute
+  _name: DepotLevel
+  label: Level
+  physicalName: DEPOTLEVEL
+  dataType: FleetCatalog.list_of_values.DepotLevel
+  mandatory: true
+  mandatoryValidationScope: PRE_CONSO
+  lovValidationScope: PRE_CONSO
+  searchable: true
+  description: Level of the depot in the hierarchy.
+- _type: EntityAttribute
+  _name: Address
+  label: Address
+  physicalName: ADR
+  dataType: FleetCatalog.complex_types.PostalAddress
+  description: Postal address of the depot.
+- _type: EntityAttribute
+  _name: SuppliedFuelTypes
+  label: Supplied fuel types
+  physicalName: FUELTYPES
+  dataType: FleetCatalog.list_of_values.FuelType
+  multiValued: true
+  valueSeparator: ','
+  lovValidationScope: PRE_CONSO
+  length: 60
+  searchable: true
+  description: Fuel types the depot can supply, stored as a comma-separated list of fuel type codes.
+primaryKey: FleetCatalog.entities.Depot.Depot.DepotCode
+sourceIdGeneration:
+  mode: MANUAL

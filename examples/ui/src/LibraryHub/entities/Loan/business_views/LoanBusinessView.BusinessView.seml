@@ -1,0 +1,29 @@
+_package: LibraryHub.entities.Loan.business_views
+_type: BusinessView
+_name: LoanBusinessView
+entity: LibraryHub.entities.Loan.Loan
+label: Loans
+rootLabel: Loans
+rootPluralLabel: Loans
+displayRootNodeAs: ICON_LABEL
+enableHierarchyView: false
+useHierarchyOnOpen: false
+rootBusinessViewEntity:
+  _type: BusinessViewEntity
+  _name: Loan
+  entity: LibraryHub.entities.Loan.Loan
+  actionSet: LibraryHub.entities.Loan.action_sets.LoanActionSet
+  collection: LibraryHub.entities.Loan.collection_views.LoanCollectionView
+  form: LibraryHub.entities.Loan.forms.LoanForm
+  displayCard: LibraryHub.entities.Loan.display_cards.LoanDisplayCard
+  outlineVisible: false
+  displayRecordCount: ALWAYS
+  enableUserDefinedSort: true
+  overrideDefaultSort: false
+  listAllowed: true
+  tableAllowed: true
+  gridAllowed: false
+  businessEntitySearchConfigs:
+  - _name: TextConfig
+    _type: BusinessEntitySearchTypeConfig
+    searchType: TEXT

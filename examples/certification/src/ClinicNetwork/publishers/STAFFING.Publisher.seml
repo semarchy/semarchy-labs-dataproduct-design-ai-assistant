@@ -1,0 +1,6 @@
+_package: ClinicNetwork.publishers
+_type: Publisher
+_name: STAFFING
+label: Staffing system feed
+active: true
+code: STAFFING

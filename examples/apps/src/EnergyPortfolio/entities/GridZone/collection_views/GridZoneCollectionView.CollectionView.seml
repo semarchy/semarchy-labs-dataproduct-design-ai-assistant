@@ -1,0 +1,26 @@
+_package: EnergyPortfolio.entities.GridZone.collection_views
+_type: CollectionView
+_name: GridZoneCollectionView
+entity: EnergyPortfolio.entities.GridZone.GridZone
+default: true
+displayCard: EnergyPortfolio.entities.GridZone.display_cards.GridZoneDisplayCard
+gridAllowed: false
+gridColumns: 4
+gridTextPosition: BOTTOM
+gridTileHeight: '1:1'
+gridTileLines: 1
+listAllowed: true
+listItemLines: 1
+tableAllowed: true
+tableDisplayCardColumnLabel: Grid zone
+tableRowLines: 1
+tableShowDisplayCard: true
+tableColumns:
+- _type: TextColumn
+  _name: Region
+  value: Region
+  useCustomLabel: true
+  label: Region
+  dataType: STRING
+  columnAlign: LEFT
+  visibleByDefault: true

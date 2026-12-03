@@ -1,0 +1,12 @@
+_package: EnergyPortfolio.entities.Operator.action_sets
+_type: ActionSet
+_name: OperatorActionSet
+entity: EnergyPortfolio.entities.Operator.Operator
+label: Actions
+defaultActionSet: true
+actions:
+- _type: ExportAction
+  _name: Export
+  label: Export
+  useCustomLabel: true
+  waitDialogEnabled: false

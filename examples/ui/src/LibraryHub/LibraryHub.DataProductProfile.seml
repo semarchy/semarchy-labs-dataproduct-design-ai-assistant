@@ -1,0 +1,7 @@
+_package: LibraryHub
+_type: DataProductProfile
+_name: LibraryHub
+label: Library Hub
+description: 'Synthetic UI fixture: a public library network with branches, authors, books, editions and loans.'
+modelConfiguration:
+  type: POSTGRESQL

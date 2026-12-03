@@ -1,0 +1,22 @@
+_package: EnergyPortfolio.entities.GridZone.action_sets
+_type: ActionSet
+_name: GridZoneActionSet
+entity: EnergyPortfolio.entities.GridZone.GridZone
+label: Grid zone actions
+defaultActionSet: true
+actions:
+- _type: EditAction
+  _name: Edit
+  label: Edit
+  useCustomLabel: true
+  stepper: EnergyPortfolio.entities.GridZone.steppers.AuthorGridZone
+  multipleSelectionAllowed: true
+  availableForGoldenData: true
+  availableForMasterData: false
+  availableForErrorData: true
+  waitDialogEnabled: false
+- _type: ExportAction
+  _name: Export
+  label: Export
+  useCustomLabel: true
+  waitDialogEnabled: false

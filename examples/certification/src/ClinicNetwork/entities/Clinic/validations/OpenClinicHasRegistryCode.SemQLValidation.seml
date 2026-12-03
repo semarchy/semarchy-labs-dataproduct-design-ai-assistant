@@ -1,0 +1,9 @@
+_package: ClinicNetwork.entities.Clinic.validations
+_type: SemQLValidation
+_name: OpenClinicHasRegistryCode
+entity: ClinicNetwork.entities.Clinic.Clinic
+label: An open clinic has a registry code
+description: Authoring-time check. Scope NONE, so certification jobs do not run it; the clinic stepper and the onboarding workflow call it.
+validationScope: NONE
+validationLabel: Enter the registry code before opening the clinic.
+condition: COALESCE(Status, 'OPEN') <> 'OPEN' OR RegistryCode IS NOT NULL

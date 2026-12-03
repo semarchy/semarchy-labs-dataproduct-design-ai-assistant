@@ -1,0 +1,25 @@
+_package: FleetCatalog.references
+_type: Reference
+_name: ServiceRecordHasVehicle
+label: Service record - Vehicle
+description: 'Vehicle the operation was performed on. Ownership: deleting the vehicle deletes its service records.'
+deletePropagation: CASCADE
+validationScope: PRE_CONSO
+oneToMany: true
+mandatoryValidationLabel: A service record needs a vehicle.
+fromEntity: FleetCatalog.entities.ServiceRecord.ServiceRecord
+fromRoleName: ServiceRecords
+fromRoleLabel: Service record
+fromRolePluralLabel: Service records
+physicalName: SRECHASVEH
+toEntity: FleetCatalog.entities.Vehicle.Vehicle
+toRoleName: Vehicle
+toRolePhysicalName: VEHICLE_ID
+toRoleLabel: Vehicle
+foreignAttribute:
+  _type: ForeignAttribute
+  _name: Vehicle
+  entity: FleetCatalog.entities.ServiceRecord.ServiceRecord
+  label: Vehicle
+  physicalName: VEHICLE_ID
+  searchable: true

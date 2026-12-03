@@ -1,0 +1,47 @@
+_package: LibraryHub.entities.Library.collection_views
+_type: CollectionView
+_name: LibraryCollectionView
+entity: LibraryHub.entities.Library.Library
+default: true
+displayCard: LibraryHub.entities.Library.display_cards.LibraryDisplayCard
+gridAllowed: false
+gridColumns: 4
+gridTextPosition: BOTTOM
+gridTileHeight: '1:1'
+gridTileLines: 1
+listAllowed: true
+listItemLines: 2
+listShowDisplayCardAvatar: true
+tableAllowed: true
+tableDisplayCardColumnLabel: Library
+tableRowLines: 1
+tableShowDisplayCard: true
+tableColumns:
+- _type: TextColumn
+  _name: City
+  value: City
+  useCustomLabel: false
+  dataType: STRING
+  columnAlign: LEFT
+  visibleByDefault: true
+- _type: MenuColumn
+  _name: Status
+  value: Status
+  useCustomLabel: false
+  dataType: STRING
+  columnAlign: LEFT
+  visibleByDefault: true
+- _type: HyperlinkColumn
+  _name: Website
+  value: Website
+  useCustomLabel: false
+  dataType: STRING
+  columnAlign: LEFT
+  visibleByDefault: true
+  componentProperties:
+    linkSourceType: url
+    linkSourceTypeValueInterpreter: LITERAL
+    linkTarget: new-window
+    linkTargetValueInterpreter: LITERAL
+    linkDisplayText: Visit website
+    linkDisplayTextValueInterpreter: LITERAL

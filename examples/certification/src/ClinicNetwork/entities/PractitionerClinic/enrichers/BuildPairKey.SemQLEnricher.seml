@@ -1,0 +1,10 @@
+_package: ClinicNetwork.entities.PractitionerClinic.enrichers
+_type: SemQLEnricher
+_name: BuildPairKey
+entity: ClinicNetwork.entities.PractitionerClinic.PractitionerClinic
+label: Build the practitioner-clinic key
+description: A unique key cannot list reference attributes, so the pair is copied into one technical attribute.
+enricherExecutionScope: PRE_CONSO
+semQlEnricherExpressions:
+- attributeName: PairKey
+  expression: FID_Practitioner || '|' || SEM_CAST_STRING(FID_Clinic)

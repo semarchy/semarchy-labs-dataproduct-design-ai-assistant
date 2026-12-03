@@ -1,0 +1,16 @@
+_package: ClinicNetwork.certification_jobs
+_type: CertificationJob
+_name: LOAD_SLOTS
+jobType: INTEGRATION
+queueName: Slots
+description: High-volume scheduling feed on its own queue. No other job certifies appointment slots, so it can run in parallel. Basic entity, so only enrichment and validation run.
+modelTasks:
+- _type: ModelJobTask
+  _name: AppointmentSlot
+  entity: ClinicNetwork.entities.AppointmentSlot.AppointmentSlot
+  sourceDataEnrichmentEnabled: true
+  sourceValidationEnabled: true
+  matchEnabled: false
+  consolidationEnabled: false
+  consolidatedDataEnrichmentEnabled: false
+  postConsoValidationEnabled: false

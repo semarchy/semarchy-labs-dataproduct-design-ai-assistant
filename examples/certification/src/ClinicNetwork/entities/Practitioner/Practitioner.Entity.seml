@@ -1,0 +1,65 @@
+_package: ClinicNetwork.entities.Practitioner
+_type: Entity
+_name: Practitioner
+label: Practitioner
+pluralLabel: Practitioners
+entityType: ID_MATCHED
+physicalTableName: PRACTITIONER
+iconUrl: images://mdi/doctor.svg
+description: Practitioners identified by a network-wide identifier shared by every source.
+historizeGolden: true
+historizeMaster: false
+enableDelete: true
+attributes:
+- _type: EntityAttribute
+  _name: PractitionerID
+  label: Practitioner ID
+  physicalName: PRACTITIONERID
+  dataType: String
+  length: 20
+  mandatory: true
+  mandatoryValidationScope: PRE_CONSO
+- _type: EntityAttribute
+  _name: FirstName
+  label: First name
+  physicalName: FIRSTNAME
+  dataType: String
+  length: 80
+- _type: EntityAttribute
+  _name: LastName
+  label: Last name
+  physicalName: LASTNAME
+  dataType: String
+  length: 80
+- _type: EntityAttribute
+  _name: LicenseNumber
+  label: License number
+  physicalName: LICENSENUMBER
+  dataType: String
+  length: 12
+  description: Two letters followed by six digits.
+- _type: EntityAttribute
+  _name: SpecialtyHint
+  label: Specialty (as received)
+  physicalName: SPECIALTYHINT
+  dataType: String
+  length: 80
+  description: Free-text specialty sent by the staffing feed.
+- _type: EntityAttribute
+  _name: SpecialtyMapping
+  label: Specialty mapping
+  physicalName: SPECIALTYMAPPING
+  dataType: String
+  length: 20
+  searchable: false
+  description: How the specialty was set (LOADED, DERIVED, UNMAPPED).
+- _type: EntityAttribute
+  _name: Status
+  label: Status
+  physicalName: STATUS
+  dataType: String
+  length: 20
+  description: ACTIVE, ON_LEAVE or RETIRED.
+primaryKey: ClinicNetwork.entities.Practitioner.Practitioner.PractitionerID
+sourceIdGeneration:
+  mode: MANUAL

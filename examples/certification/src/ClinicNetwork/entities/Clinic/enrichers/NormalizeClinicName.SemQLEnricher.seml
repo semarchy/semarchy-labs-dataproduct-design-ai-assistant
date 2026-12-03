@@ -1,0 +1,14 @@
+_package: ClinicNetwork.entities.Clinic.enrichers
+_type: SemQLEnricher
+_name: NormalizeClinicName
+entity: ClinicNetwork.entities.Clinic.Clinic
+label: Normalize name and postal area
+description: Step 1 of the matching preparation. Spells out the letters that do not decompose (Æ, Ø, Å, ß), removes accents, upper-cases the name, turns punctuation into spaces, keeps the postal prefix used for binning and the last nine digits of the phone.
+enricherExecutionScope: PRE_CONSO
+semQlEnricherExpressions:
+- attributeName: ClinicNameNorm
+  expression: BTRIM(REGEXP_REPLACE(UPPER(SEM_NORMALIZE(REGEXP_REPLACE(REGEXP_REPLACE(REGEXP_REPLACE(REGEXP_REPLACE(ClinicName, '[Ææ]', 'AE', 'g'), '[Øø]', 'O', 'g'), '[Åå]', 'AA', 'g'), 'ß', 'SS', 'g'))), '[[:punct:][:space:]]+', ' ', 'g'))
+- attributeName: PostalPrefix
+  expression: SUBSTR(BTRIM(PostalCode), 1, 3)
+- attributeName: PhoneNorm
+  expression: RIGHT(REGEXP_REPLACE(Phone, '[^0-9]', '', 'g'), 9)

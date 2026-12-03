@@ -1,0 +1,23 @@
+_package: FleetCatalog.references
+_type: Reference
+_name: DepotHasParent
+label: Depot - Parent depot
+description: Parent depot in the depot hierarchy. An empty parent marks a root (region).
+deletePropagation: RESTRICT
+validationScope: PRE_CONSO
+fromEntity: FleetCatalog.entities.Depot.Depot
+fromRoleName: ChildDepots
+fromRoleLabel: Child depot
+fromRolePluralLabel: Child depots
+physicalName: DEPOTHASPARENT
+toEntity: FleetCatalog.entities.Depot.Depot
+toRoleName: ParentDepot
+toRolePhysicalName: PARENT_DEPOT
+toRoleLabel: Parent depot
+foreignAttribute:
+  _type: ForeignAttribute
+  _name: ParentDepot
+  entity: FleetCatalog.entities.Depot.Depot
+  label: Parent depot
+  physicalName: PARENT_DEPOT
+  searchable: true

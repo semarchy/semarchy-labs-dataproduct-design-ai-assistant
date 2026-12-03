@@ -1,0 +1,26 @@
+_package: LibraryHub.entities.Loan.action_sets
+_type: ActionSet
+_name: LoanActionSet
+entity: LibraryHub.entities.Loan.Loan
+label: Loan actions
+defaultActionSet: true
+actions:
+- _type: CreateAction
+  _name: Create
+  label: Create
+  useCustomLabel: true
+  stepper: LibraryHub.entities.Loan.steppers.LoanStepper
+  createMultiple: false
+  createdRecordType: GOLDEN
+  waitDialogEnabled: false
+  allowOtherPublishers: true
+- _type: EditAction
+  _name: Edit
+  label: Edit
+  useCustomLabel: true
+  stepper: LibraryHub.entities.Loan.steppers.LoanStepper
+  multipleSelectionAllowed: true
+  availableForGoldenData: true
+  availableForMasterData: false
+  availableForErrorData: false
+  waitDialogEnabled: false

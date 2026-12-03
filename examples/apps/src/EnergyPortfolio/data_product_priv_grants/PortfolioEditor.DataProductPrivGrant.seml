@@ -1,0 +1,34 @@
+_package: EnergyPortfolio.data_product_priv_grants
+_name: PortfolioEditor
+_type: DataProductPrivGrant
+roleName: PortfolioEditor
+label: Portfolio editor
+description: Maintains power plants; reads operators and grid zones.
+entityPrivGrants:
+- _type: EntityPrivGrant
+  entity: EnergyPortfolio.entities.PowerPlant.PowerPlant
+  _name: PowerPlant
+  defaultAccessType: READ_WRITE
+  createAllowed: true
+  checkoutAllowed: true
+  deleteAllowed: false
+  exportAllowed: true
+  removeAllowed: true
+- _type: EntityPrivGrant
+  entity: EnergyPortfolio.entities.GridZone.GridZone
+  _name: GridZone
+  defaultAccessType: READ
+  createAllowed: false
+  checkoutAllowed: false
+  deleteAllowed: false
+  exportAllowed: true
+  removeAllowed: false
+- _type: EntityPrivGrant
+  entity: EnergyPortfolio.entities.Operator.Operator
+  _name: Operator
+  defaultAccessType: READ
+  createAllowed: false
+  checkoutAllowed: false
+  deleteAllowed: false
+  exportAllowed: true
+  removeAllowed: false

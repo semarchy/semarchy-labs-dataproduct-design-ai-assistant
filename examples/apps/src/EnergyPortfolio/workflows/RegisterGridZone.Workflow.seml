@@ -1,0 +1,110 @@
+_package: EnergyPortfolio.workflows
+_type: Workflow
+_name: RegisterGridZone
+label: Register a grid zone
+workflowAdminRole: PortfolioSteward
+notifications:
+  workflowAdminOnDueDate: false
+generalProperties:
+  attachmentMaxFileCount: 5
+  attachmentMaxFileSize: 10000
+  attachmentMimeTypes: '*'
+retentionPolicy:
+  retentionTimeUnit: DAYS
+  retentionType: FOREVER
+dataScope:
+- _type: RootEntity
+  _name: GridZone
+  entity: EnergyPortfolio.entities.GridZone.GridZone
+  cardinality: SINGLE_RECORD
+  displayCard: EnergyPortfolio.entities.GridZone.display_cards.GridZoneDisplayCard
+steps:
+- _type: StartFromEmptySelectionEvent
+  _name: Start
+  label: Register a grid zone
+  position:
+    x: -400
+    y: 0
+  initiatorRequiredRole: PortfolioSteward
+  defaultPriority: NORMAL
+  startupParameters:
+    attachmentParamRequired: false
+    attachmentParamSupported: false
+    commentParamRequired: false
+    commentParamSupported: true
+    descriptionParamSupported: false
+    dueDateParamRequired: false
+    dueDateParamSupported: false
+    nextTaskAssigneeRequired: false
+    nextTaskAssigneeSupported: false
+    priorityParamSupported: false
+    showWaitDialog: true
+  transition:
+    _type: StartEventTransition
+    _name: outgoing
+    toStep: EnergyPortfolio.workflows.RegisterGridZone.EnterZone
+    bendPoints: []
+- _type: UserTask
+  _name: EnterZone
+  label: Enter the grid zone
+  icon: images://mdi/transmission-tower.svg
+  position:
+    x: -180
+    y: 0
+  application: EnergyPortfolio.applications.PortfolioStewardship
+  assigneeRequiredRole: PortfolioSteward
+  assigneeCanRelease: true
+  taskType: DATA_AUTHORING
+  notificationsOnTaskAssignment:
+    toAssignee: true
+    toCandidates: false
+  notificationsOnTaskExpiration:
+    taskMaxDuration: 0
+    toAdmin: false
+    toCandidatesOrAssignee: false
+    toRole: ''
+  notificationsOnWorkflowDueDate:
+    toCandidatesOrAssignee: false
+  entity: EnergyPortfolio.entities.GridZone.GridZone
+  stepper: EnergyPortfolio.entities.GridZone.steppers.AuthorGridZone
+  myTasksConfiguration:
+    collection: EnergyPortfolio.entities.GridZone.collection_views.GridZoneCollectionView
+  transitions:
+  - _type: UserTaskTransition
+    _name: Submit
+    label: Submit
+    toStep: EnergyPortfolio.workflows.RegisterGridZone.Apply
+    userTaskCompletionRequired: true
+    behaviorOnTransition: KEEP_DATA
+    showWaitDialog: true
+    transitionParameters:
+      nextTaskAssigneeSupported: false
+      nextTaskAssigneeRequired: false
+      descriptionParamSupported: false
+      commentParamSupported: true
+      commentParamRequired: false
+      priorityParamSupported: false
+      dueDateParamSupported: false
+      dueDateParamRequired: false
+      attachmentParamSupported: false
+      attachmentParamRequired: false
+    bendPoints: []
+- _type: SubmitAutomation
+  _name: Apply
+  label: Certify the zone
+  position:
+    x: 40
+    y: 0
+  integrationJob: EnergyPortfolio.certification_jobs.INTEGRATE_ALL
+  submitUserExpression: WorkflowInstance.InitiatorName
+  transition:
+    _type: AutomationTransition
+    _name: outgoing
+    label: Outgoing
+    toStep: EnergyPortfolio.workflows.RegisterGridZone.End
+    bendPoints: []
+- _type: EndEvent
+  _name: End
+  position:
+    x: 260
+    y: 0

@@ -1,0 +1,102 @@
+_package: LibraryHub.entities.Book.steppers
+_type: Stepper
+_name: BookStepper
+entity: LibraryHub.entities.Book.Book
+label: Books
+rootStep:
+  _type: CollectionStep
+  _name: Books
+  label: Books
+  canFinishSubLevel: true
+  enabledOnParentCreate: true
+  enabledOnParentEdit: true
+  formFieldsMode: AUTO
+  linear: false
+  childDeleteType: HARD_DELETE
+  collectionView: LibraryHub.entities.Book.collection_views.BookCollectionView
+  defaultDisplayType: TABLE
+  displayListAllowed: true
+  displayTableAllowed: true
+  displayGridAllowed: false
+  customSortEnabled: false
+  userDefinedSortEnabled: true
+  useCustomCollectionLabel: false
+  childSteps:
+  - _type: FormStep
+    _name: BookMain
+    label: Book
+    canFinishSubLevel: true
+    enabledOnParentCreate: true
+    enabledOnParentEdit: true
+    formFieldsMode: AUTO
+    enableMasterValuePicking: false
+    formTab: LibraryHub.entities.Book.forms.BookForm.Book
+    referenceFormFieldConfigs:
+    - fdnFormField: LibraryHub.entities.Book.forms.BookForm.Book.Columns.MainColumn.Authorship.FDN_Author
+      referencePickerType: COLLECTION
+      referencePickerCollectionView: LibraryHub.entities.Author.collection_views.AuthorPickerCollectionView
+      sortExpression: LastName
+      enableUserSort: true
+  - _type: FormStep
+    _name: BookEditorial
+    label: Editorial
+    canFinishSubLevel: true
+    enabledOnParentCreate: true
+    enabledOnParentEdit: true
+    formFieldsMode: AUTO
+    enableMasterValuePicking: false
+    formTab: LibraryHub.entities.Book.forms.BookForm.Editorial
+  - _type: CollectionStep
+    _name: EditionsStep
+    label: Editions
+    oneToManyReference: LibraryHub.references.EditionHasBook
+    collectionView: LibraryHub.entities.Edition.collection_views.EditionCollectionView
+    displayCard: LibraryHub.entities.Edition.display_cards.EditionDisplayCard
+    canFinishSubLevel: true
+    childDeleteType: HARD_DELETE
+    childImportModeOnParentEdit: CREATE_AND_UPDATE
+    createChildUsingManyToManyPicker: false
+    customSortEnabled: false
+    userDefinedSortEnabled: true
+    defaultDisplayType: TABLE
+    displayGridAllowed: false
+    displayListAllowed: true
+    displayTableAllowed: true
+    enabledOnParentCreate: true
+    enabledOnParentEdit: true
+    enableChildCreationOnParentCreate: true
+    enableChildCreationOnParentEdit: true
+    enableChildEditOnParentCreate: true
+    enableChildEditOnParentEdit: true
+    enableChildDeleteOnParentEdit: true
+    enableChildCopyOnParentCreate: false
+    enableChildCopyOnParentEdit: false
+    enableChildImportOnParentCreate: false
+    enableChildImportOnParentEdit: false
+    enableChildRemoveOnParentCreate: false
+    enableChildRemoveOnParentEdit: false
+    skipToChildCreationOnParentCreate: false
+    skipToChildEditingOnParentEdit: false
+    manyToManyCustomSortEnabled: false
+    manyToManyUserDefinedSortEnabled: false
+    manyToManyDefaultDisplayType: TABLE
+    manyToManyDisplayGridAllowed: false
+    manyToManyDisplayListAllowed: false
+    manyToManyDisplayTableAllowed: false
+    formFieldsMode: AUTO
+    linear: false
+    useCustomCollectionLabel: false
+    childSteps:
+    - _type: FormStep
+      _name: EditionDetails
+      label: Edition
+      canFinishSubLevel: true
+      enabledOnParentCreate: true
+      enabledOnParentEdit: true
+      formFieldsMode: AUTO
+      enableMasterValuePicking: false
+      formTab: LibraryHub.entities.Edition.forms.EditionForm.Edition
+      formStepEnrichers:
+      - enricher: LibraryHub.entities.Edition.enrichers.ComputeLock
+        executedOnFormOpen: true
+        executedOnDataChange: true

@@ -1,0 +1,148 @@
+_package: AssetRegistry.entities.Asset
+_type: Entity
+_name: Asset
+label: Asset
+pluralLabel: Assets
+entityType: FUZZY_MATCHED
+physicalTableName: ASSET
+iconUrl: images://mdi/cog.svg
+description: |-
+  Field equipment consolidated from the fixed-asset ledger and the field survey.
+
+  AI agent instructions: Count golden records only; master and source records describe provenance.
+historizeGolden: true
+historizeMaster: true
+enableDelete: true
+attributes:
+- _type: EntityAttribute
+  _name: AssetID
+  label: Asset ID
+  physicalName: ASSETID
+  dataType: LongInteger
+  precision: 18
+  mandatory: true
+  mandatoryValidationScope: PRE_CONSO
+  searchable: true
+  description: Identifier of the asset in its source system.
+- _type: EntityAttribute
+  _name: SerialNumber
+  label: Serial number
+  physicalName: SERIALNUMBER
+  dataType: String
+  length: 50
+  searchable: true
+  description: Manufacturer serial number.
+- _type: EntityAttribute
+  _name: AssetName
+  label: Asset name
+  physicalName: ASSETNAME
+  dataType: String
+  length: 150
+  searchable: true
+  description: Name of the asset as entered in the source.
+- _type: EntityAttribute
+  _name: AssetNameNorm
+  label: Normalized name
+  physicalName: ASSETNAMENORM
+  dataType: String
+  length: 150
+  searchable: false
+  description: 'Upper-cased, trimmed name used for matching. AI agent instructions: technical attribute, do not display.'
+- _type: EntityAttribute
+  _name: AssetNamePhonetic
+  label: Phonetic name
+  physicalName: ASSETNAMEPHON
+  dataType: String
+  length: 20
+  searchable: false
+  description: 'Phonetic key of the name used for matching. AI agent instructions: technical attribute, do not display.'
+- _type: EntityAttribute
+  _name: ModelCode
+  label: Model code
+  physicalName: MODELCODE
+  dataType: String
+  length: 40
+  searchable: true
+  description: Manufacturer model code.
+- _type: EntityAttribute
+  _name: Status
+  label: Status
+  physicalName: STATUS
+  dataType: String
+  length: 20
+  searchable: true
+  description: Lifecycle status (IN_SERVICE, IDLE, RETIRED).
+- _type: EntityAttribute
+  _name: PurchaseValue
+  label: Purchase value
+  physicalName: PURCHASEVALUE
+  dataType: Decimal
+  precision: 15
+  scale: 2
+  searchable: true
+  description: Purchase value in the ledger currency.
+- _type: EntityAttribute
+  _name: LastInspectionDate
+  label: Last inspection
+  physicalName: LASTINSPECTION
+  dataType: Date
+  searchable: true
+  description: Date of the latest field inspection.
+- _type: EntityAttribute
+  _name: Notes
+  label: Notes
+  physicalName: NOTES
+  dataType: String
+  length: 1000
+  searchable: false
+  description: Free-text notes from the latest inspection.
+primaryKey: AssetRegistry.entities.Asset.Asset.AssetID
+sourceIdGeneration:
+  mode: MANUAL
+  startWith: 1
+goldenIdGeneration:
+  mode: SEQUENCE
+  startWith: 1
+matcher:
+  _type: SemQLMatcher
+  _name: AssetMatcher
+  matchRules:
+  - _type: SemQLMatchRule
+    _name: ExactSerial
+    label: Same serial number
+    condition: Record1.SerialNumber IS NOT NULL AND Record1.SerialNumber = Record2.SerialNumber
+    matchScore: 100
+    binningExpressions:
+    - expression: SerialNumber
+  - _type: SemQLMatchRule
+    _name: SameModelSameSiteSimilarName
+    label: Same model and site, similar name
+    condition: Record1.ModelCode = Record2.ModelCode AND Record1.Site.SiteCode = Record2.Site.SiteCode AND SEM_EDIT_DISTANCE_SIMILARITY(Record1.AssetNameNorm, Record2.AssetNameNorm) >= 85
+    matchScore: 95
+    binningExpressions:
+    - expression: ModelCode
+  - _type: SemQLMatchRule
+    _name: SameModelVerySimilarName
+    label: Same model, very similar name
+    condition: Record1.ModelCode = Record2.ModelCode AND SEM_EDIT_DISTANCE_SIMILARITY(Record1.AssetNameNorm, Record2.AssetNameNorm) >= 92
+    matchScore: 90
+    binningExpressions:
+    - expression: ModelCode
+  - _type: SemQLMatchRule
+    _name: PhoneticName
+    label: Phonetic name (suspect only)
+    condition: Record1.AssetNamePhonetic = Record2.AssetNamePhonetic
+    matchScore: 40
+    binningExpressions:
+    - expression: AssetNamePhonetic
+  useTransitiveMatchScore: true
+  useMultiIterationGrouping: true
+  mergeThresholdNewGroup: 85
+  mergeThresholdMergingUnconfirmed: 85
+  mergeThresholdMergingConfirmed: 85
+  mergeThresholdMergingConfirmedWithUnconfirmed: 85
+  mergeThresholdMergingUnconfirmedWithNewMasters: 85
+  mergeThresholdMergingConfirmedWithNewMasters: 85
+  mergeThresholdRemergingPreviouslySplit: 100
+  autoConfirmGoldenThreshold: 95
+  autoConfirmSingletons: false

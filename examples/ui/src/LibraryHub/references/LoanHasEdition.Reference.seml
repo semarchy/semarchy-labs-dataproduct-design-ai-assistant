@@ -1,0 +1,22 @@
+_package: LibraryHub.references
+_type: Reference
+_name: LoanHasEdition
+label: Loan - Edition
+deletePropagation: RESTRICT
+validationScope: PRE_CONSO
+fromEntity: LibraryHub.entities.Loan.Loan
+fromRoleName: EditionLoans
+fromRoleLabel: Loan
+fromRolePluralLabel: Loans
+physicalName: LOANHASEDITION
+toEntity: LibraryHub.entities.Edition.Edition
+toRoleName: Edition
+toRolePhysicalName: EDITION
+toRoleLabel: Edition
+foreignAttribute:
+  _type: ForeignAttribute
+  _name: Edition
+  entity: LibraryHub.entities.Loan.Loan
+  label: Edition
+  physicalName: EDITION
+  searchable: true

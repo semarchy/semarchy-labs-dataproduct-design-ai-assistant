@@ -1,0 +1,89 @@
+_package: ClinicNetwork.workflows
+_type: Workflow
+_name: ClinicOnboarding
+label: Clinic onboarding
+workflowAdminRole: ClinicSteward
+notifications:
+  workflowAdminOnDueDate: false
+generalProperties:
+  attachmentMaxFileCount: 1
+  attachmentMaxFileSize: 1000
+  attachmentMimeTypes: '*'
+retentionPolicy:
+  retentionTimeUnit: DAYS
+  retentionType: FOREVER
+dataScope:
+- _type: RootEntity
+  _name: Clinic
+  entity: ClinicNetwork.entities.Clinic.Clinic
+  cardinality: SINGLE_RECORD
+  displayCard: ClinicNetwork.entities.Clinic.display_cards.ClinicDisplayCard
+steps:
+- _type: StartFromEmptySelectionEvent
+  _name: Start
+  position: {x: -400, y: 0}
+  label: Onboard a clinic
+  initiatorRequiredRole: ClinicSteward
+  defaultPriority: NORMAL
+  startupParameters:
+    attachmentParamRequired: false
+    attachmentParamSupported: false
+    commentParamRequired: false
+    commentParamSupported: false
+    descriptionParamSupported: false
+    dueDateParamRequired: false
+    dueDateParamSupported: false
+    nextTaskAssigneeRequired: false
+    nextTaskAssigneeSupported: false
+    priorityParamSupported: false
+    showWaitDialog: true
+  transition: {_type: StartEventTransition, _name: outgoing, toStep: ClinicNetwork.workflows.ClinicOnboarding.Enter, bendPoints: []}
+- _type: UserTask
+  _name: Enter
+  label: Enter the clinic
+  position: {x: -200, y: 0}
+  application: ClinicNetwork.applications.ClinicNetwork
+  assigneeRequiredRole: ClinicSteward
+  assigneeCanRelease: true
+  taskType: DATA_AUTHORING
+  notificationsOnTaskAssignment: {toAssignee: true, toCandidates: true}
+  notificationsOnTaskExpiration: {taskMaxDuration: 0, toAdmin: false, toCandidatesOrAssignee: false, toRole: ''}
+  notificationsOnWorkflowDueDate: {toCandidatesOrAssignee: false}
+  entity: ClinicNetwork.entities.Clinic.Clinic
+  stepper: ClinicNetwork.entities.Clinic.steppers.AuthorClinic
+  myTasksConfiguration:
+    collection: ClinicNetwork.entities.Clinic.collection_views.ClinicCollectionView
+  transitions:
+  - _type: UserTaskTransition
+    _name: Submit
+    label: Submit
+    toStep: ClinicNetwork.workflows.ClinicOnboarding.Apply
+    userTaskCompletionRequired: true
+    behaviorOnTransition: KEEP_DATA
+    showWaitDialog: true
+    transitionValidations:
+    - validationType: CHECK
+      validator: ClinicNetwork.entities.Clinic.validations.OpenClinicHasRegistryCode
+      onTransitionFinish: BLOCK
+    transitionParameters:
+      nextTaskAssigneeSupported: false
+      nextTaskAssigneeRequired: false
+      descriptionParamSupported: false
+      commentParamSupported: false
+      commentParamRequired: false
+      priorityParamSupported: false
+      dueDateParamSupported: false
+      dueDateParamRequired: false
+      attachmentParamSupported: false
+      attachmentParamRequired: false
+    bendPoints: []
+- _type: SubmitAutomation
+  _name: Apply
+  label: Certify
+  position: {x: 0, y: 0}
+  integrationJob: ClinicNetwork.certification_jobs.INGEST_ALL
+  submitUserExpression: WorkflowInstance.InitiatorName
+  transition: {_type: AutomationTransition, _name: outgoing, label: Outgoing, toStep: ClinicNetwork.workflows.ClinicOnboarding.End, bendPoints: []}
+- _type: EndEvent
+  _name: End
+  position: {x: 200, y: 0}

@@ -1,0 +1,8 @@
+_package: LibraryHub.entities.Author.validations
+_name: NameRequired
+_type: SemQLValidation
+entity: LibraryHub.entities.Author.Author
+label: Last name or pen name required
+validationScope: PRE_CONSO
+validationLabel: An author needs a last name or a pen name.
+condition: LastName IS NOT NULL OR PenName IS NOT NULL

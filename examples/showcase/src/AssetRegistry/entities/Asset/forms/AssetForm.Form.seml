@@ -1,0 +1,66 @@
+_package: AssetRegistry.entities.Asset.forms
+_type: Form
+_name: AssetForm
+entity: AssetRegistry.entities.Asset.Asset
+default: true
+formTabs:
+- _type: FormTab
+  _name: Asset
+  label: Asset
+  visibleValue: '1'
+  visibleValueInterpreter: LITERAL
+  displayFormTabAs: ICON_LABEL
+  iconUrl: images://mdi/cog.svg
+  labelWidth: '150'
+  content:
+  - _type: FormSection
+    _name: Identification
+    label: Identification
+    layoutDirection: COLUMN
+    content:
+    - _type: IdField
+      _name: AssetID
+      value: AssetID
+      useCustomLabel: false
+      dataType: STRING
+    - _type: TextField
+      _name: SerialNumber
+      value: SerialNumber
+      useCustomLabel: false
+      dataType: STRING
+    - _type: TextField
+      _name: AssetName
+      value: AssetName
+      useCustomLabel: false
+      dataType: STRING
+    - _type: TextField
+      _name: ModelCode
+      value: ModelCode
+      useCustomLabel: false
+      dataType: STRING
+    - _type: TextField
+      _name: Status
+      value: Status
+      useCustomLabel: false
+      dataType: STRING
+    - _type: TextField
+      _name: PurchaseValue
+      value: PurchaseValue
+      useCustomLabel: false
+      dataType: STRING
+    - _type: DateField
+      _name: LastInspectionDate
+      value: LastInspectionDate
+      useCustomLabel: false
+      dataType: DATE
+    - _type: TextField
+      _name: Notes
+      value: Notes
+      useCustomLabel: false
+      dataType: STRING
+    - _type: ReferenceField
+      _name: FDN_Site
+      value: FDN_Site
+      useCustomLabel: false
+      dataType: STRING
+      referencedEntity: AssetRegistry.entities.Site.Site

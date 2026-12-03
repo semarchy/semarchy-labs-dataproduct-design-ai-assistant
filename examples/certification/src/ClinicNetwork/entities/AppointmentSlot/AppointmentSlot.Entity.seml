@@ -1,0 +1,43 @@
+_package: ClinicNetwork.entities.AppointmentSlot
+_type: Entity
+_name: AppointmentSlot
+label: Appointment slot
+pluralLabel: Appointment slots
+entityType: BASIC
+physicalTableName: APPTSLOT
+iconUrl: images://mdi/calendar-clock.svg
+description: Bookable time slots published by the scheduling feed. High volume, loaded on its own queue.
+historizeGolden: false
+historizeMaster: false
+enableDelete: true
+attributes:
+- _type: EntityAttribute
+  _name: SlotID
+  label: Slot ID
+  physicalName: SLOTID
+  dataType: String
+  length: 40
+  mandatory: true
+  mandatoryValidationScope: PRE_CONSO
+- _type: EntityAttribute
+  _name: SlotStart
+  label: Start
+  physicalName: SLOTSTART
+  dataType: Timestamp
+  precision: 6
+- _type: EntityAttribute
+  _name: SlotEnd
+  label: End
+  physicalName: SLOTEND
+  dataType: Timestamp
+  precision: 6
+- _type: EntityAttribute
+  _name: SlotStatus
+  label: Slot status
+  physicalName: SLOTSTATUS
+  dataType: String
+  length: 20
+  description: FREE, BOOKED or BLOCKED.
+primaryKey: ClinicNetwork.entities.AppointmentSlot.AppointmentSlot.SlotID
+sourceIdGeneration:
+  mode: MANUAL

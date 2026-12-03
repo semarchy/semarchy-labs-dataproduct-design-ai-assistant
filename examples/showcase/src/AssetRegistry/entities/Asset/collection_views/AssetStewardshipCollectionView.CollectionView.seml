@@ -1,0 +1,49 @@
+_package: AssetRegistry.entities.Asset.collection_views
+_type: CollectionView
+_name: AssetStewardshipCollectionView
+entity: AssetRegistry.entities.Asset.Asset
+default: false
+displayCard: AssetRegistry.entities.Asset.display_cards.AssetDisplayCard
+gridAllowed: false
+gridColumns: 4
+gridTextPosition: BOTTOM
+gridTileHeight: '1:1'
+gridTileLines: 1
+listAllowed: false
+tableAllowed: true
+tableDisplayCardColumnLabel: Asset
+tableRowLines: 1
+tableShowDisplayCard: true
+tableColumns:
+- _type: TextColumn
+  _name: ConfidenceScore
+  value: ConfidenceScore
+  useCustomLabel: true
+  label: Confidence score
+  dataType: DECIMAL
+  columnAlign: RIGHT
+  visibleByDefault: true
+- _type: TextColumn
+  _name: MastersCount
+  value: MastersCount
+  useCustomLabel: true
+  label: Contributing sources
+  dataType: INTEGER
+  columnAlign: RIGHT
+  visibleByDefault: true
+- _type: TextColumn
+  _name: ConfirmationStatus
+  value: ConfirmationStatus
+  useCustomLabel: true
+  label: Confirmation status
+  dataType: STRING
+  columnAlign: LEFT
+  visibleByDefault: true
+- _type: TextColumn
+  _name: SuggestedMergeID
+  value: SuggestedMergeID
+  useCustomLabel: true
+  label: Suggested merge
+  dataType: STRING
+  columnAlign: LEFT
+  visibleByDefault: true

@@ -1,0 +1,44 @@
+_package: FleetCatalog.entities.Manufacturer
+_type: Entity
+_name: Manufacturer
+label: Manufacturer
+pluralLabel: Manufacturers
+entityType: ID_MATCHED
+physicalTableName: MANUFACTURER
+iconUrl: images://mdi/factory.svg
+description: Vehicle manufacturer. Every feed identifies it by the same world manufacturer identifier (WMI), so records are matched on that code.
+historizeGolden: false
+historizeMaster: false
+enableDelete: false
+attributes:
+- _type: EntityAttribute
+  _name: ManufacturerCode
+  label: Manufacturer code (WMI)
+  physicalName: MFRCODE
+  dataType: String
+  length: 3
+  mandatory: true
+  mandatoryValidationScope: PRE_CONSO
+  searchable: true
+  description: World manufacturer identifier, the first three characters of a VIN. Shared by every feed.
+- _type: EntityAttribute
+  _name: ManufacturerName
+  label: Manufacturer name
+  physicalName: MFRNAME
+  dataType: String
+  length: 100
+  mandatory: true
+  mandatoryValidationScope: PRE_CONSO
+  searchable: true
+  description: Trading name of the manufacturer.
+- _type: EntityAttribute
+  _name: CountryCode
+  label: Country
+  physicalName: COUNTRYCODE
+  dataType: String
+  length: 2
+  searchable: true
+  description: ISO 3166 alpha-2 code of the country of origin.
+primaryKey: FleetCatalog.entities.Manufacturer.Manufacturer.ManufacturerCode
+sourceIdGeneration:
+  mode: MANUAL

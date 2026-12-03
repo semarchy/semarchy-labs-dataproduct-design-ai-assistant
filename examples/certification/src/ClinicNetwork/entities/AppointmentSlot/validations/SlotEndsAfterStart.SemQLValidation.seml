@@ -1,0 +1,8 @@
+_package: ClinicNetwork.entities.AppointmentSlot.validations
+_type: SemQLValidation
+_name: SlotEndsAfterStart
+entity: ClinicNetwork.entities.AppointmentSlot.AppointmentSlot
+label: Slot ends after it starts
+validationScope: PRE_CONSO
+validationLabel: The slot end must be after its start.
+condition: SlotStart IS NULL OR SlotEnd IS NULL OR SlotEnd > SlotStart

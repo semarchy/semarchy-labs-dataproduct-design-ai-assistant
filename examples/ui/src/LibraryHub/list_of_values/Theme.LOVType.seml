@@ -1,0 +1,14 @@
+_package: LibraryHub.list_of_values
+_type: LOVType
+_name: Theme
+label: Theme
+length: 20
+lovValues:
+- code: SEA
+  label: Sea
+- code: CITY
+  label: City
+- code: FAMILY
+  label: Family
+- code: SCIENCE
+  label: Science

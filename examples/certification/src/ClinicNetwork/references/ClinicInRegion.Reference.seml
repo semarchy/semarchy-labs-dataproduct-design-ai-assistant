@@ -1,0 +1,22 @@
+_package: ClinicNetwork.references
+_type: Reference
+_name: ClinicInRegion
+label: Clinic - Region
+deletePropagation: RESTRICT
+validationScope: PRE_CONSO
+fromEntity: ClinicNetwork.entities.Clinic.Clinic
+fromRoleName: Clinics
+fromRoleLabel: Clinic
+fromRolePluralLabel: Clinics
+physicalName: CLINICINREGION
+toEntity: ClinicNetwork.entities.Region.Region
+toRoleName: Region
+toRolePhysicalName: REGION_CODE
+toRoleLabel: Region
+foreignAttribute:
+  _type: ForeignAttribute
+  _name: Region
+  entity: ClinicNetwork.entities.Clinic.Clinic
+  label: Region
+  physicalName: REGION_CODE
+  searchable: true

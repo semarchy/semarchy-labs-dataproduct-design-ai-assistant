@@ -1,0 +1,17 @@
+Semarchy Labs: Data Product Design AI Assistant
+Copyright 2026 Semarchy
+
+Semarchy Labs project: experimental. Not a Semarchy product and not covered by Semarchy
+Support, SLAs or maintenance agreements. Use it in sandbox environments only, and review
+everything it generates before any deployment. See "Semarchy Labs status" in README.md.
+
+This repository contains agent skills, plugin manifests, an interim command-line helper and
+synthetic examples, licensed under the Apache License, Version 2.0.
+
+The Semarchy Design CLI (sem-design), the Semarchy Platform CLI (sem) and the Semarchy VS Code
+extension are NOT part of this repository. They are distributed by Semarchy under their own
+end-user license agreements. This repository never redistributes them; users install them from
+Semarchy's public download pages.
+
+tools/vendor/js-yaml.mjs is js-yaml 4.1.0, Copyright (C) 2011-2015 by Vitaly Puzrin,
+MIT License (see tools/vendor/LICENSE-js-yaml).

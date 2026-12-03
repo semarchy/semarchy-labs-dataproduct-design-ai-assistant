@@ -1,0 +1,125 @@
+_package: EnergyPortfolio.entities.PowerPlant
+_type: Entity
+_name: PowerPlant
+label: Power plant
+pluralLabel: Power plants
+entityType: FUZZY_MATCHED
+physicalTableName: POWERPLANT
+iconUrl: images://mdi/factory.svg
+description: >-
+  Generation site connected to the grid, consolidated from the grid registry and the
+  operators' declarations. One golden record per physical plant.
+
+  AI agent instructions: To count plants, count golden records only; one plant can have
+  several master records, one per source that declared it. To explain where a value
+  comes from, read the plant's master records: each carries its publisher (GRIDREG,
+  OPERDECL or MANUAL).
+historizeGolden: true
+historizeMaster: true
+enableDelete: true
+attributes:
+- _type: EntityAttribute
+  _name: PlantID
+  label: Plant ID
+  physicalName: PLANTID
+  dataType: LongInteger
+  precision: 18
+  mandatory: true
+  mandatoryValidationScope: PRE_CONSO
+  searchable: true
+  description: Identifier of the plant in its source system. Not unique across sources; the golden ID identifies the plant.
+- _type: EntityAttribute
+  _name: PlantName
+  label: Plant name
+  physicalName: PLANTNAME
+  dataType: String
+  length: 150
+  searchable: true
+  description: Name of the plant as declared by the source.
+- _type: EntityAttribute
+  _name: PlantNameNorm
+  label: Normalized name
+  physicalName: PLANTNAMENORM
+  dataType: String
+  length: 150
+  searchable: false
+  description: 'Computed by the PrepareMatching enricher: plant name in upper case,
+    trimmed. Matching key. AI agent instructions: technical attribute, do not display.'
+- _type: EntityAttribute
+  _name: Technology
+  label: Technology
+  physicalName: TECHNOLOGY
+  dataType: String
+  length: 20
+  searchable: true
+  description: Generation technology (SOLAR, WIND, HYDRO, GAS, NUCLEAR).
+- _type: EntityAttribute
+  _name: CapacityMW
+  label: Capacity (MW)
+  physicalName: CAPACITYMW
+  dataType: Decimal
+  precision: 10
+  scale: 2
+  searchable: true
+  description: Installed electrical capacity in megawatts.
+- _type: EntityAttribute
+  _name: CapacityClass
+  label: Capacity class
+  physicalName: CAPACITYCLASS
+  dataType: String
+  length: 10
+  searchable: true
+  description: 'Computed by the PrepareMatching enricher from CapacityMW: SMALL below
+    10 MW, MEDIUM from 10 to 100 MW, LARGE above 100 MW, empty when the capacity is
+    unknown.'
+- _type: EntityAttribute
+  _name: CommissioningDate
+  label: Commissioning date
+  physicalName: COMMISSIONINGDATE
+  dataType: Date
+  searchable: true
+  description: Date the plant first delivered power to the grid.
+- _type: EntityAttribute
+  _name: Status
+  label: Status
+  physicalName: STATUS
+  dataType: String
+  length: 20
+  searchable: true
+  description: Operating status (PLANNED, IN_SERVICE, DECOMMISSIONED).
+primaryKey: EnergyPortfolio.entities.PowerPlant.PowerPlant.PlantID
+sourceIdGeneration:
+  mode: MANUAL
+  startWith: 1
+goldenIdGeneration:
+  mode: SEQUENCE
+  startWith: 1
+matcher:
+  _type: SemQLMatcher
+  _name: PlantMatcher
+  matchRules:
+  - _type: SemQLMatchRule
+    _name: SameNameSameZone
+    label: Same name in the same grid zone
+    condition: Record1.PlantNameNorm = Record2.PlantNameNorm AND Record1.GridZone.ZoneCode = Record2.GridZone.ZoneCode
+    matchScore: 95
+    binningExpressions:
+    - expression: PlantNameNorm
+  - _type: SemQLMatchRule
+    _name: SimilarNameSameTechnology
+    label: Similar name, same technology (suspect only)
+    condition: Record1.Technology = Record2.Technology AND SEM_EDIT_DISTANCE_SIMILARITY(Record1.PlantNameNorm, Record2.PlantNameNorm) >= 80
+    matchScore: 70
+    binningExpressions:
+    - expression: Technology
+  useTransitiveMatchScore: true
+  useMultiIterationGrouping: true
+  mergeThresholdNewGroup: 90
+  mergeThresholdMergingUnconfirmed: 90
+  mergeThresholdMergingConfirmed: 90
+  mergeThresholdMergingConfirmedWithUnconfirmed: 90
+  mergeThresholdMergingUnconfirmedWithNewMasters: 90
+  mergeThresholdMergingConfirmedWithNewMasters: 90
+  mergeThresholdRemergingPreviouslySplit: 100
+  autoConfirmGoldenThreshold: 95
+  autoConfirmSingletons: false

@@ -1,0 +1,14 @@
+_package: FleetCatalog.list_of_values
+_type: LOVType
+_name: OwnerType
+label: Owner type
+description: Kind of party that owns a vehicle.
+length: 10
+validationLabel: The owner type is not in the list of owner types.
+lovValues:
+- code: PERSON
+  label: Person
+- code: COMPANY
+  label: Company
+- code: LESSOR
+  label: Leasing company

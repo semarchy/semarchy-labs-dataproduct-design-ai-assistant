@@ -1,0 +1,210 @@
+_package: AssetRegistry.workflows
+_type: Workflow
+_name: AssetJointReview
+label: Asset joint review (parallel)
+workflowAdminRole: AssetSteward
+notifications:
+  workflowAdminOnDueDate: false
+generalProperties:
+  attachmentMaxFileCount: 5
+  attachmentMaxFileSize: 10000
+  attachmentMimeTypes: '*'
+retentionPolicy:
+  retentionTimeUnit: DAYS
+  retentionType: FOREVER
+dataScope:
+- _type: RootEntity
+  _name: Asset
+  entity: AssetRegistry.entities.Asset.Asset
+  cardinality: SINGLE_RECORD
+  displayCard: AssetRegistry.entities.Asset.display_cards.AssetDisplayCard
+steps:
+- _type: StartFromSelectionEvent
+  _name: Start
+  position:
+    x: -640
+    y: 0
+  label: Start a joint review
+  initiatorRequiredRole: AssetRequester
+  defaultPriority: NORMAL
+  authoredEntity: AssetRegistry.entities.Asset.Asset
+  selectionSourceType: GOLDEN_DATA
+  conditionOnSelection: '1=1'
+  startupParameters:
+    attachmentParamRequired: false
+    attachmentParamSupported: false
+    commentParamRequired: false
+    commentParamSupported: true
+    descriptionParamSupported: false
+    dueDateParamRequired: false
+    dueDateParamSupported: false
+    nextTaskAssigneeRequired: false
+    nextTaskAssigneeSupported: false
+    priorityParamSupported: true
+    showWaitDialog: true
+  transition:
+    _type: StartEventTransition
+    _name: outgoing
+    toStep: AssetRegistry.workflows.AssetJointReview.Reviews
+    bendPoints: []
+- _type: ParallelBlock
+  _name: Reviews
+  label: Finance and field reviews
+  position:
+    x: -300
+    y: 0
+  transition:
+    _type: ParallelBlockTransition
+    _name: outgoing
+    toStep: AssetRegistry.workflows.AssetJointReview.Apply
+    bendPoints: []
+  branches:
+  - _type: Branch
+    _name: FinanceBranch
+    label: Finance review
+    index: 0
+    steps:
+    - _type: BranchStartEvent
+      _name: FinanceStart
+      position:
+        x: -60
+        y: -120
+      transition:
+        _type: StartEventTransition
+        _name: outgoing
+        toStep: AssetRegistry.workflows.AssetJointReview.Reviews.FinanceBranch.FinanceReview
+        bendPoints: []
+    - _type: UserTask
+      _name: FinanceReview
+      label: Finance review
+      icon: images://mdi/clipboard-check-outline.svg
+      position:
+        x: 240
+        y: -120
+      application: AssetRegistry.applications.AssetRegistry
+      assigneeRequiredRole: AssetApprover
+      assigneeCanRelease: true
+      taskType: DATA_AUTHORING
+      notificationsOnTaskAssignment:
+        toAssignee: true
+        toCandidates: true
+      notificationsOnTaskExpiration:
+        taskMaxDuration: 0
+        toAdmin: false
+        toCandidatesOrAssignee: false
+        toRole: ''
+      notificationsOnWorkflowDueDate:
+        toCandidatesOrAssignee: false
+      entity: AssetRegistry.entities.Asset.Asset
+      stepper: AssetRegistry.entities.Asset.steppers.AuthorAsset
+      myTasksConfiguration:
+        collection: AssetRegistry.entities.Asset.collection_views.AssetCollectionView
+      transitions:
+      - _type: UserTaskTransition
+        _name: Done
+        label: Review done
+        toStep: AssetRegistry.workflows.AssetJointReview.Reviews.FinanceBranch.FinanceEnd
+        userTaskCompletionRequired: true
+        behaviorOnTransition: KEEP_DATA
+        showWaitDialog: true
+        transitionParameters:
+          nextTaskAssigneeSupported: false
+          nextTaskAssigneeRequired: false
+          descriptionParamSupported: false
+          commentParamSupported: true
+          commentParamRequired: false
+          priorityParamSupported: false
+          dueDateParamSupported: false
+          dueDateParamRequired: false
+          attachmentParamSupported: false
+          attachmentParamRequired: false
+        bendPoints: []
+    - _type: BranchEndEvent
+      _name: FinanceEnd
+      position:
+        x: 420
+        y: -120
+  - _type: Branch
+    _name: FieldBranch
+    label: Field review
+    index: 1
+    steps:
+    - _type: BranchStartEvent
+      _name: FieldStart
+      position:
+        x: -60
+        y: 120
+      transition:
+        _type: StartEventTransition
+        _name: outgoing
+        toStep: AssetRegistry.workflows.AssetJointReview.Reviews.FieldBranch.FieldReview
+        bendPoints: []
+    - _type: UserTask
+      _name: FieldReview
+      label: Field review
+      icon: images://mdi/clipboard-check-outline.svg
+      position:
+        x: 240
+        y: 120
+      application: AssetRegistry.applications.AssetRegistry
+      assigneeRequiredRole: AssetSteward
+      assigneeCanRelease: true
+      taskType: DATA_AUTHORING
+      notificationsOnTaskAssignment:
+        toAssignee: true
+        toCandidates: true
+      notificationsOnTaskExpiration:
+        taskMaxDuration: 0
+        toAdmin: false
+        toCandidatesOrAssignee: false
+        toRole: ''
+      notificationsOnWorkflowDueDate:
+        toCandidatesOrAssignee: false
+      entity: AssetRegistry.entities.Asset.Asset
+      stepper: AssetRegistry.entities.Asset.steppers.AuthorAsset
+      myTasksConfiguration:
+        collection: AssetRegistry.entities.Asset.collection_views.AssetCollectionView
+      transitions:
+      - _type: UserTaskTransition
+        _name: Done
+        label: Review done
+        toStep: AssetRegistry.workflows.AssetJointReview.Reviews.FieldBranch.FieldEnd
+        userTaskCompletionRequired: true
+        behaviorOnTransition: KEEP_DATA
+        showWaitDialog: true
+        transitionParameters:
+          nextTaskAssigneeSupported: false
+          nextTaskAssigneeRequired: false
+          descriptionParamSupported: false
+          commentParamSupported: true
+          commentParamRequired: false
+          priorityParamSupported: false
+          dueDateParamSupported: false
+          dueDateParamRequired: false
+          attachmentParamSupported: false
+          attachmentParamRequired: false
+        bendPoints: []
+    - _type: BranchEndEvent
+      _name: FieldEnd
+      position:
+        x: 420
+        y: 120
+- _type: SubmitAutomation
+  _name: Apply
+  label: Apply the change
+  position:
+    x: 600
+    y: 0
+  integrationJob: AssetRegistry.certification_jobs.INGEST_ALL
+  submitUserExpression: WorkflowInstance.InitiatorName
+  transition:
+    _type: AutomationTransition
+    _name: outgoing
+    label: Outgoing
+    toStep: AssetRegistry.workflows.AssetJointReview.End
+    bendPoints: []
+- _type: EndEvent
+  _name: End
+  position:
+    x: 840
+    y: 0

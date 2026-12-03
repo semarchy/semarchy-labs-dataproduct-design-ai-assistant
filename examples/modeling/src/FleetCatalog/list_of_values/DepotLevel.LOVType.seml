@@ -1,0 +1,14 @@
+_package: FleetCatalog.list_of_values
+_type: LOVType
+_name: DepotLevel
+label: Depot level
+description: Level of a depot in the depot hierarchy.
+length: 10
+validationLabel: The depot level is not in the list of depot levels.
+lovValues:
+- code: REGION
+  label: Region
+- code: DEPOT
+  label: Depot
+- code: YARD
+  label: Yard

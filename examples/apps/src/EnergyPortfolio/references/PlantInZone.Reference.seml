@@ -1,0 +1,24 @@
+_package: EnergyPortfolio.references
+_type: Reference
+_name: PlantInZone
+label: Power plant - Grid zone
+description: Grid zone the plant feeds. Used by the regional row filter and by the matcher (same name in the same zone).
+deletePropagation: RESTRICT
+validationScope: PRE_CONSO
+fromEntity: EnergyPortfolio.entities.PowerPlant.PowerPlant
+fromRoleName: ConnectedPlants
+fromRoleLabel: Connected plant
+fromRolePluralLabel: Connected plants
+physicalName: PLANTINZONE
+toEntity: EnergyPortfolio.entities.GridZone.GridZone
+toRoleName: GridZone
+toRolePhysicalName: GRIDZONE_CODE
+toRoleLabel: Grid zone
+foreignAttribute:
+  _type: ForeignAttribute
+  _name: GridZone
+  entity: EnergyPortfolio.entities.PowerPlant.PowerPlant
+  label: Grid zone
+  physicalName: GRIDZONE_CODE
+  searchable: true
+  description: Code of the grid zone (foreign key to GridZone).

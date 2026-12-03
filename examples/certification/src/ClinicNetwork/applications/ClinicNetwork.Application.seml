@@ -1,0 +1,28 @@
+_package: ClinicNetwork.applications
+_type: Application
+_name: ClinicNetwork
+label: Clinic Network
+visibility: VISIBLE
+applicationTitle: Clinic Network
+avatarImageUrl: ''
+logoUrl: ''
+coverImageUrl: ''
+favIcon: images://default/dm-favicon.svg
+sortStrategy: POSITION
+historyBrowsingEnabled: true
+historyBrowsingRequiredRole: ClinicSteward
+defaultAction: ClinicNetwork.applications.ClinicNetwork.Root.MyTasks
+rootFolder:
+  _type: FolderAction
+  _name: Root
+  label: Root folder
+  image: images://mdi/folder.svg
+  imageAlign: MIDDLE_CENTER
+  imageMode: FIT
+  appActions:
+  - _type: MyTasksAction
+    _name: MyTasks
+    imageAlign: MIDDLE_CENTER
+    imageMode: FIT
+    badgeVisible: true
+    image: images://mdi/inbox-multiple.svg

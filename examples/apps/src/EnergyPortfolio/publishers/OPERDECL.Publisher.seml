@@ -1,0 +1,6 @@
+_package: EnergyPortfolio.publishers
+_name: OPERDECL
+_type: Publisher
+label: Operator declarations
+active: true
+code: OPERDECL

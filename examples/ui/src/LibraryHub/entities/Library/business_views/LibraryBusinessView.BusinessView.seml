@@ -1,0 +1,83 @@
+_package: LibraryHub.entities.Library.business_views
+_type: BusinessView
+_name: LibraryBusinessView
+entity: LibraryHub.entities.Library.Library
+label: Libraries
+rootLabel: Libraries
+rootPluralLabel: Libraries
+displayRootNodeAs: ICON_LABEL
+enableHierarchyView: false
+useHierarchyOnOpen: false
+rootBusinessViewEntity:
+  _type: BusinessViewEntity
+  _name: Library
+  entity: LibraryHub.entities.Library.Library
+  actionSet: LibraryHub.entities.Library.action_sets.LibraryActionSet
+  collection: LibraryHub.entities.Library.collection_views.LibraryCollectionView
+  form: LibraryHub.entities.Library.forms.LibraryForm
+  displayCard: LibraryHub.entities.Library.display_cards.LibraryDisplayCard
+  outlineVisible: false
+  displayRecordCount: ALWAYS
+  enableUserDefinedSort: true
+  overrideDefaultSort: false
+  listAllowed: true
+  tableAllowed: true
+  gridAllowed: false
+  businessEntitySearchConfigs:
+  - _name: TextConfig
+    _type: BusinessEntitySearchTypeConfig
+    searchType: TEXT
+  transitions:
+  - _type: BusinessViewTransition
+    _name: BranchesPath
+    label: Branches
+    pluralLabel: Branches
+    useCustomLabel: true
+    iconUrl: images://mdi/source-branch.svg
+    transitionPath: Branches
+    transitionType: FULLY_QUALIFIED
+    displayFormTabAs: ICON_LABEL
+    displayTransitionNodeAs: ICON_LABEL
+    visibleInFormTabCondition: any Branches has (1=1)
+    businessViewEntity:
+      _type: BusinessViewEntity
+      _name: LibraryBranch
+      entity: LibraryHub.entities.Branch.Branch
+      actionSet: LibraryHub.entities.Branch.action_sets.BranchActionSet
+      collection: LibraryHub.entities.Branch.collection_views.BranchCollectionView
+      form: LibraryHub.entities.Branch.forms.BranchForm
+      displayCard: LibraryHub.entities.Branch.display_cards.BranchDisplayCard
+      outlineVisible: false
+      displayRecordCount: ALWAYS
+      enableUserDefinedSort: true
+      overrideDefaultSort: false
+      listAllowed: true
+      tableAllowed: true
+      gridAllowed: false
+      transitions:
+      - _type: BusinessViewTransition
+        _name: BranchLoansPath
+        label: Loans
+        pluralLabel: Loans
+        useCustomLabel: true
+        iconUrl: images://mdi/book-arrow-right.svg
+        transitionPath: BranchLoans
+        transitionType: FULLY_QUALIFIED
+        displayFormTabAs: ICON_LABEL
+        displayTransitionNodeAs: ICON_LABEL
+        visibleInFormTabCondition: any BranchLoans has (1=1)
+        businessViewEntity:
+          _type: BusinessViewEntity
+          _name: LibraryBranchLoan
+          entity: LibraryHub.entities.Loan.Loan
+          actionSet: LibraryHub.entities.Loan.action_sets.LoanActionSet
+          collection: LibraryHub.entities.Loan.collection_views.LoanCollectionView
+          form: LibraryHub.entities.Loan.forms.LoanForm
+          displayCard: LibraryHub.entities.Loan.display_cards.LoanDisplayCard
+          outlineVisible: false
+          displayRecordCount: ALWAYS
+          enableUserDefinedSort: true
+          overrideDefaultSort: false
+          listAllowed: true
+          tableAllowed: true
+          gridAllowed: false

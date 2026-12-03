@@ -1,0 +1,35 @@
+_package: EnergyPortfolio.entities.GridZone.business_views
+_type: BusinessView
+_name: GridZoneBusinessView
+entity: EnergyPortfolio.entities.GridZone.GridZone
+label: Grid zones
+rootLabel: Grid zones
+rootPluralLabel: Grid zones
+displayRootNodeAs: ICON_LABEL
+enableHierarchyView: false
+useHierarchyOnOpen: false
+rootBusinessViewEntity:
+  _type: BusinessViewEntity
+  _name: GridZone
+  entity: EnergyPortfolio.entities.GridZone.GridZone
+  actionSet: EnergyPortfolio.entities.GridZone.action_sets.GridZoneActionSet
+  collection: EnergyPortfolio.entities.GridZone.collection_views.GridZoneCollectionView
+  form: EnergyPortfolio.entities.GridZone.forms.GridZoneForm
+  displayCard: EnergyPortfolio.entities.GridZone.display_cards.GridZoneDisplayCard
+  outlineVisible: false
+  displayRecordCount: ALWAYS
+  enableUserDefinedSort: true
+  overrideDefaultSort: false
+  listAllowed: true
+  tableAllowed: true
+  gridAllowed: false
+  businessEntitySearchConfigs:
+  - _name: TextConfig
+    _type: BusinessEntitySearchTypeConfig
+    searchType: TEXT
+  businessEntityBuiltInFilters:
+  - _type: BusinessEntityBuiltInFilter
+    _name: NoRegion
+    label: Zones without a region
+    semQlCondition: Region IS NULL
+    visible: true

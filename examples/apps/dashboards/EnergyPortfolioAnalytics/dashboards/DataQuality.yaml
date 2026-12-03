@@ -1,0 +1,13 @@
+requiredRole: PortfolioSteward
+label: Plant data quality
+icon: images://mdi/check-decagram.svg
+parameters: []
+globalSlicers: []
+tabs:
+- name: Issues
+  label: Issues by rule
+  displayAs: LABEL
+  content:
+  - {type: CHART, name: OpenIssues, chart: KpiIssues, label: null, cells: 3, height: 180}
+  - {type: TEXT, name: HowTo, content: 'Which rule should stewards fix first? Each bar is a validation rule. Open the bar to list the rejected records, then fix them from the Plant data quality folder.', cells: 9, height: 180}
+  - {type: CHART, name: ByRule, chart: BarIssuesByRule, label: null, cells: 12, height: 420}

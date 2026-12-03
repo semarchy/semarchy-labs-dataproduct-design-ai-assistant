@@ -1,0 +1,22 @@
+_package: ClinicNetwork.references
+_type: Reference
+_name: SlotOfPractitioner
+label: Slot - Practitioner
+deletePropagation: RESTRICT
+validationScope: PRE_CONSO
+fromEntity: ClinicNetwork.entities.AppointmentSlot.AppointmentSlot
+fromRoleName: Slots
+fromRoleLabel: Slot
+fromRolePluralLabel: Slots
+physicalName: SLOTOFPRACTITIONER
+toEntity: ClinicNetwork.entities.Practitioner.Practitioner
+toRoleName: Practitioner
+toRolePhysicalName: PRACTITIONER_ID
+toRoleLabel: Practitioner
+foreignAttribute:
+  _type: ForeignAttribute
+  _name: Practitioner
+  entity: ClinicNetwork.entities.AppointmentSlot.AppointmentSlot
+  label: Practitioner
+  physicalName: PRACTITIONER_ID
+  searchable: true

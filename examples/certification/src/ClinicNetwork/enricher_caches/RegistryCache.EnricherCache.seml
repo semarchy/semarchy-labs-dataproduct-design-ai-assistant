@@ -1,0 +1,8 @@
+_package: ClinicNetwork.enricher_caches
+_type: EnricherCache
+_name: RegistryCache
+pluginIdOrRestClientName: CHealthRegistry
+cacheTableName: CACHE_REGISTRY
+cacheValidity: 168
+batchUpdateSize: 100
+outputList: officialName,registryStatus

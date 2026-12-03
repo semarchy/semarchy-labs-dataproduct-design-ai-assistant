@@ -1,0 +1,148 @@
+_package: AssetRegistry.entities.Asset.business_views
+_type: BusinessView
+_name: AssetInServiceBusinessView
+entity: AssetRegistry.entities.Asset.Asset
+label: Assets in service
+rootLabel: Assets in service
+rootPluralLabel: Assets in service
+displayRootNodeAs: ICON_LABEL
+enableHierarchyView: false
+useHierarchyOnOpen: false
+rootFilter: Status = 'IN_SERVICE'
+rootBusinessViewEntity:
+  _type: BusinessViewEntity
+  _name: Asset
+  entity: AssetRegistry.entities.Asset.Asset
+  collection: AssetRegistry.entities.Asset.collection_views.AssetCollectionView
+  form: AssetRegistry.entities.Asset.forms.AssetForm
+  displayCard: AssetRegistry.entities.Asset.display_cards.AssetDisplayCard
+  outlineVisible: false
+  displayRecordCount: ALWAYS
+  enableUserDefinedSort: true
+  overrideDefaultSort: false
+  listAllowed: true
+  tableAllowed: true
+  gridAllowed: false
+  businessEntitySearchConfigs:
+  - _name: TextConfig
+    _type: BusinessEntitySearchTypeConfig
+    searchType: TEXT
+  actionSet: AssetRegistry.entities.Asset.action_sets.AssetActionSet
+  transitions:
+  - _type: BusinessViewTransition
+    _name: MasterRecordsTab
+    transitionType: FULLY_QUALIFIED
+    transitionPath: MasterRecords
+    useCustomLabel: true
+    label: Contributing sources
+    pluralLabel: Contributing sources
+    displayFormTabAs: ICON_LABEL
+    displayTransitionNodeAs: ICON_LABEL
+    iconUrl: images://mdi/puzzle.svg
+    filter: '1 = 1'
+    businessViewEntity:
+      _type: BusinessViewEntity
+      _name: AssetMaster
+      entity: AssetRegistry.entities.Asset.Asset
+      collection: AssetRegistry.entities.Asset.collection_views.AssetCollectionView
+      form: AssetRegistry.entities.Asset.forms.AssetForm
+      displayCard: AssetRegistry.entities.Asset.display_cards.AssetDisplayCard
+      outlineVisible: false
+      displayRecordCount: ALWAYS
+      enableUserDefinedSort: true
+      overrideDefaultSort: false
+      listAllowed: true
+      tableAllowed: true
+      gridAllowed: false
+      businessEntitySearchConfigs:
+      - _name: TextConfig
+        _type: BusinessEntitySearchTypeConfig
+        searchType: TEXT
+      transitions:
+      - _type: BusinessViewTransition
+        _name: SourceRecordsTab
+        transitionType: FULLY_QUALIFIED
+        transitionPath: SourceRecords
+        useCustomLabel: true
+        label: Source data
+        pluralLabel: Source data
+        displayFormTabAs: ICON_LABEL
+        displayTransitionNodeAs: ICON_LABEL
+        iconUrl: images://mdi/database-arrow-right.svg
+        filter: '1 = 1'
+        businessViewEntity:
+          _type: BusinessViewEntity
+          _name: AssetSource
+          entity: AssetRegistry.entities.Asset.Asset
+          collection: AssetRegistry.entities.Asset.collection_views.AssetCollectionView
+          form: AssetRegistry.entities.Asset.forms.AssetForm
+          displayCard: AssetRegistry.entities.Asset.display_cards.AssetDisplayCard
+          outlineVisible: false
+          displayRecordCount: ALWAYS
+          enableUserDefinedSort: true
+          overrideDefaultSort: false
+          listAllowed: true
+          tableAllowed: true
+          gridAllowed: false
+          businessEntitySearchConfigs:
+          - _name: TextConfig
+            _type: BusinessEntitySearchTypeConfig
+            searchType: TEXT
+      - _type: BusinessViewTransition
+        _name: MasterHistoryTab
+        transitionType: FULLY_QUALIFIED
+        transitionPath: MasterHistoryRecords
+        useCustomLabel: true
+        label: Source history
+        pluralLabel: Source history
+        displayFormTabAs: ICON_LABEL
+        displayTransitionNodeAs: ICON_LABEL
+        iconUrl: images://mdi/history.svg
+        filter: '1 = 1'
+        businessViewEntity:
+          _type: BusinessViewEntity
+          _name: AssetMasterHist
+          entity: AssetRegistry.entities.Asset.Asset
+          collection: AssetRegistry.entities.Asset.collection_views.AssetCollectionView
+          form: AssetRegistry.entities.Asset.forms.AssetForm
+          displayCard: AssetRegistry.entities.Asset.display_cards.AssetDisplayCard
+          outlineVisible: false
+          displayRecordCount: ALWAYS
+          enableUserDefinedSort: true
+          overrideDefaultSort: false
+          listAllowed: true
+          tableAllowed: true
+          gridAllowed: false
+          businessEntitySearchConfigs:
+          - _name: TextConfig
+            _type: BusinessEntitySearchTypeConfig
+            searchType: TEXT
+  - _type: BusinessViewTransition
+    _name: GoldenHistoryTab
+    transitionType: FULLY_QUALIFIED
+    transitionPath: GoldenHistoryRecords
+    useCustomLabel: true
+    label: Change history
+    pluralLabel: Change history
+    displayFormTabAs: ICON_LABEL
+    displayTransitionNodeAs: ICON_LABEL
+    iconUrl: images://mdi/history.svg
+    filter: '1 = 1'
+    businessViewEntity:
+      _type: BusinessViewEntity
+      _name: AssetGoldenHist
+      entity: AssetRegistry.entities.Asset.Asset
+      collection: AssetRegistry.entities.Asset.collection_views.AssetCollectionView
+      form: AssetRegistry.entities.Asset.forms.AssetForm
+      displayCard: AssetRegistry.entities.Asset.display_cards.AssetDisplayCard
+      outlineVisible: false
+      displayRecordCount: ALWAYS
+      enableUserDefinedSort: true
+      overrideDefaultSort: false
+      listAllowed: true
+      tableAllowed: true
+      gridAllowed: false
+      businessEntitySearchConfigs:
+      - _name: TextConfig
+        _type: BusinessEntitySearchTypeConfig
+        searchType: TEXT

@@ -1,0 +1,23 @@
+_package: FleetCatalog.references
+_type: Reference
+_name: VehicleHasHomeDepot
+label: Vehicle - Home depot
+description: Depot where the vehicle is based. Lookup.
+deletePropagation: RESTRICT
+validationScope: PRE_CONSO
+fromEntity: FleetCatalog.entities.Vehicle.Vehicle
+fromRoleName: HomeVehicles
+fromRoleLabel: Based vehicle
+fromRolePluralLabel: Based vehicles
+physicalName: VEHHASDEPOT
+toEntity: FleetCatalog.entities.Depot.Depot
+toRoleName: HomeDepot
+toRolePhysicalName: HOME_DEPOT
+toRoleLabel: Home depot
+foreignAttribute:
+  _type: ForeignAttribute
+  _name: HomeDepot
+  entity: FleetCatalog.entities.Vehicle.Vehicle
+  label: Home depot
+  physicalName: HOME_DEPOT
+  searchable: true

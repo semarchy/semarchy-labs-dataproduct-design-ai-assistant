@@ -1,0 +1,100 @@
+_package: LibraryHub.entities.Author
+_type: Entity
+_name: Author
+label: Author
+pluralLabel: Authors
+entityType: FUZZY_MATCHED
+physicalTableName: AUTHOR
+iconUrl: images://mdi/account-edit.svg
+description: Author consolidated from manual entry and the union catalog.
+historizeGolden: false
+historizeMaster: false
+enableDelete: true
+attributes:
+- _type: EntityAttribute
+  _name: AuthorID
+  label: Author ID
+  physicalName: AUTHORID
+  dataType: LongInteger
+  precision: 18
+  mandatory: true
+  mandatoryValidationScope: PRE_CONSO
+- _type: EntityAttribute
+  _name: FirstName
+  label: First name
+  physicalName: FIRSTNAME
+  dataType: String
+  length: 80
+- _type: EntityAttribute
+  _name: LastName
+  label: Last name
+  physicalName: LASTNAME
+  dataType: String
+  length: 80
+- _type: EntityAttribute
+  _name: PenName
+  label: Pen name
+  physicalName: PENNAME
+  dataType: String
+  length: 120
+- _type: EntityAttribute
+  _name: AuthorNameNorm
+  label: Normalized name
+  physicalName: AUTHORNAMENORM
+  dataType: String
+  length: 200
+  searchable: false
+  description: 'Matching key. Technical attribute, do not display.'
+- _type: EntityAttribute
+  _name: Nationality
+  label: Nationality
+  physicalName: NATIONALITY
+  dataType: String
+  length: 60
+- _type: EntityAttribute
+  _name: BirthDate
+  label: Birth date
+  physicalName: BIRTHDATE
+  dataType: Date
+- _type: EntityAttribute
+  _name: Website
+  label: Website
+  physicalName: WEBSITE
+  dataType: String
+  length: 255
+  searchable: false
+- _type: EntityAttribute
+  _name: Portrait
+  label: Portrait
+  physicalName: PORTRAIT
+  dataType: Binary
+  searchable: false
+primaryKey: LibraryHub.entities.Author.Author.AuthorID
+sourceIdGeneration:
+  mode: SEQUENCE
+  startWith: 1
+goldenIdGeneration:
+  mode: SEQUENCE
+  startWith: 1
+matcher:
+  _type: SemQLMatcher
+  _name: AuthorMatcher
+  matchRules:
+  - _type: SemQLMatchRule
+    _name: SameNormalizedName
+    label: Same normalized name
+    condition: Record1.AuthorNameNorm = Record2.AuthorNameNorm
+    matchScore: 95
+    binningExpressions:
+    - expression: AuthorNameNorm
+  useTransitiveMatchScore: true
+  useMultiIterationGrouping: true
+  mergeThresholdNewGroup: 90
+  mergeThresholdMergingUnconfirmed: 90
+  mergeThresholdMergingConfirmed: 90
+  mergeThresholdMergingConfirmedWithUnconfirmed: 90
+  mergeThresholdMergingUnconfirmedWithNewMasters: 90
+  mergeThresholdMergingConfirmedWithNewMasters: 90
+  mergeThresholdRemergingPreviouslySplit: 100
+  autoConfirmGoldenThreshold: 100
+  autoConfirmSingletons: false

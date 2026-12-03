@@ -1,0 +1,109 @@
+_package: FleetCatalog.entities.Owner
+_type: Entity
+_name: Owner
+label: Owner
+pluralLabel: Owners
+entityType: FUZZY_MATCHED
+physicalTableName: VOWNER
+iconUrl: images://mdi/account-key.svg
+description: |-
+  Person or company that owns vehicles, consolidated from the registration and telematics feeds.
+
+  AI agent instructions: Count golden records only. OwnerNameNorm and OwnerNamePhonetic are technical matching keys; never display them.
+historizeGolden: true
+historizeMaster: false
+enableDelete: true
+attributes:
+- _type: EntityAttribute
+  _name: OwnerID
+  label: Owner ID
+  physicalName: OWNERID
+  dataType: LongInteger
+  precision: 18
+  mandatory: true
+  mandatoryValidationScope: PRE_CONSO
+  searchable: true
+  description: Identifier of the owner in its source feed.
+- _type: EntityAttribute
+  _name: OwnerName
+  label: Owner name
+  physicalName: OWNERNAME
+  dataType: String
+  length: 150
+  mandatory: true
+  mandatoryValidationScope: PRE_CONSO
+  searchable: true
+  description: Name of the person or company as entered in the source.
+- _type: EntityAttribute
+  _name: OwnerType
+  label: Owner type
+  physicalName: OWNERTYPE
+  dataType: FleetCatalog.list_of_values.OwnerType
+  lovValidationScope: PRE_CONSO
+  searchable: true
+  description: Person, company or leasing company.
+- _type: EntityAttribute
+  _name: Email
+  label: E-mail
+  physicalName: EMAIL
+  dataType: FleetCatalog.user_defined_types.EmailType
+  searchable: true
+  description: Contact e-mail address of the owner.
+- _type: EntityAttribute
+  _name: OwnerNameNorm
+  label: Normalized name
+  physicalName: OWNERNAMENORM
+  dataType: String
+  length: 150
+  searchable: false
+  description: 'Upper-cased name without accents or punctuation, computed before matching. AI agent instructions: technical attribute, do not display.'
+- _type: EntityAttribute
+  _name: OwnerNamePhonetic
+  label: Phonetic name
+  physicalName: OWNERNAMEPHON
+  dataType: String
+  length: 20
+  searchable: false
+  description: 'Phonetic key of the normalized name, computed before matching. AI agent instructions: technical attribute, do not display.'
+primaryKey: FleetCatalog.entities.Owner.Owner.OwnerID
+sourceIdGeneration:
+  mode: MANUAL
+goldenIdGeneration:
+  mode: SEQUENCE
+  startWith: 1
+matcher:
+  _type: SemQLMatcher
+  _name: OwnerMatcher
+  matchRules:
+  - _type: SemQLMatchRule
+    _name: SameEmail
+    label: Same e-mail address
+    condition: Record1.Email IS NOT NULL AND LOWER(Record1.Email) = LOWER(Record2.Email)
+    matchScore: 100
+    binningExpressions:
+    - expression: LOWER(Email)
+  - _type: SemQLMatchRule
+    _name: SameNormalizedName
+    label: Same normalized name
+    condition: Record1.OwnerNameNorm = Record2.OwnerNameNorm
+    matchScore: 95
+    binningExpressions:
+    - expression: OwnerNameNorm
+  - _type: SemQLMatchRule
+    _name: PhoneticName
+    label: Phonetic name (suspect only)
+    condition: Record1.OwnerNamePhonetic = Record2.OwnerNamePhonetic
+    matchScore: 60
+    binningExpressions:
+    - expression: OwnerNamePhonetic
+  useTransitiveMatchScore: true
+  useMultiIterationGrouping: true
+  mergeThresholdNewGroup: 90
+  mergeThresholdMergingUnconfirmed: 90
+  mergeThresholdMergingConfirmed: 90
+  mergeThresholdMergingConfirmedWithUnconfirmed: 90
+  mergeThresholdMergingUnconfirmedWithNewMasters: 90
+  mergeThresholdMergingConfirmedWithNewMasters: 90
+  mergeThresholdRemergingPreviouslySplit: 100
+  autoConfirmGoldenThreshold: 99
+  autoConfirmSingletons: false

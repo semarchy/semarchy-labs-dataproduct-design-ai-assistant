@@ -1,0 +1,41 @@
+_package: EnergyPortfolio.data_product_priv_grants
+_name: PortfolioViewer
+_type: DataProductPrivGrant
+roleName: PortfolioViewer
+label: Portfolio viewer
+description: Reads every golden record; operator contacts are hidden.
+entityPrivGrants:
+- _type: EntityPrivGrant
+  entity: EnergyPortfolio.entities.PowerPlant.PowerPlant
+  _name: PowerPlant
+  defaultAccessType: READ
+  createAllowed: false
+  checkoutAllowed: false
+  deleteAllowed: false
+  exportAllowed: true
+  removeAllowed: false
+- _type: EntityPrivGrant
+  entity: EnergyPortfolio.entities.GridZone.GridZone
+  _name: GridZone
+  defaultAccessType: READ
+  createAllowed: false
+  checkoutAllowed: false
+  deleteAllowed: false
+  exportAllowed: true
+  removeAllowed: false
+- _type: EntityPrivGrant
+  entity: EnergyPortfolio.entities.Operator.Operator
+  _name: Operator
+  defaultAccessType: READ
+  createAllowed: false
+  checkoutAllowed: false
+  deleteAllowed: false
+  exportAllowed: false
+  removeAllowed: false
+  attributePrivGrants:
+  - accessType: DENIED
+    attribute: EnergyPortfolio.entities.Operator.Operator.ContactName
+  - accessType: DENIED
+    attribute: EnergyPortfolio.entities.Operator.Operator.ContactEmail
+  - accessType: DENIED
+    attribute: EnergyPortfolio.entities.Operator.Operator.ContactPhone

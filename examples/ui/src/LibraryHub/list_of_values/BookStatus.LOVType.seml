@@ -1,0 +1,12 @@
+_package: LibraryHub.list_of_values
+_type: LOVType
+_name: BookStatus
+label: Book status
+length: 20
+lovValues:
+- code: DRAFT
+  label: Draft
+- code: PUBLISHED
+  label: Published
+- code: WITHDRAWN
+  label: Withdrawn

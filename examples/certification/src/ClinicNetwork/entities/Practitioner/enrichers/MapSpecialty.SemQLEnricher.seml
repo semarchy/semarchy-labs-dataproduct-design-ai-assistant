@@ -1,0 +1,13 @@
+_package: ClinicNetwork.entities.Practitioner.enrichers
+_type: SemQLEnricher
+_name: MapSpecialty
+entity: ClinicNetwork.entities.Practitioner.Practitioner
+label: Map the free-text specialty to a specialty code
+description: Only for records loaded without a specialty code. Sets the reference and records how it was set.
+enricherExecutionScope: PRE_CONSO
+condition: FID_Specialty IS NULL AND SpecialtyHint IS NOT NULL
+semQlEnricherExpressions:
+- attributeName: FID_Specialty
+  expression: CASE WHEN UPPER(SpecialtyHint) LIKE '%CARDIO%' THEN 'CARD' WHEN UPPER(SpecialtyHint) LIKE '%DERMA%' THEN 'DERM' WHEN UPPER(SpecialtyHint) LIKE '%PEDIA%' OR UPPER(SpecialtyHint) LIKE '%PAEDIA%' THEN 'PED' ELSE NULL END
+- attributeName: SpecialtyMapping
+  expression: CASE WHEN UPPER(SpecialtyHint) LIKE '%CARDIO%' OR UPPER(SpecialtyHint) LIKE '%DERMA%' OR UPPER(SpecialtyHint) LIKE '%PEDIA%' OR UPPER(SpecialtyHint) LIKE '%PAEDIA%' THEN 'DERIVED' ELSE 'UNMAPPED' END

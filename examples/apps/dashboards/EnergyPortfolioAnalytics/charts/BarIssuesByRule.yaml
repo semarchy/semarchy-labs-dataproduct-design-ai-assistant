@@ -1,0 +1,19 @@
+label: Issues by rule
+documentation: Which validation rejects the most records; fix the top rule first.
+chartType: BAR
+pivotQuery:
+  query: PlantIssues
+  showRowTotals: false
+  showColumnTotals: false
+  rows:
+  - name: Rule
+    attribute: Rule
+    valuesSortStrategy: {sortBy: MEASURE, sortDirection: DESC, measureName: Issues}
+  columns:
+  - {name: Entity, attribute: Entity}
+  measures:
+  - {name: Issues, attribute: Rule, aggregationType: CNT, format: {decimalPlaces: 0}}
+  measuresLocation: LAST_COLUMN
+  additionalParameters: []
+labelPlacement: TOP
+enableDrilldown: true

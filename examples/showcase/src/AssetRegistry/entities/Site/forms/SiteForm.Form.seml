@@ -1,0 +1,41 @@
+_package: AssetRegistry.entities.Site.forms
+_type: Form
+_name: SiteForm
+entity: AssetRegistry.entities.Site.Site
+default: true
+formTabs:
+- _type: FormTab
+  _name: Site
+  label: Site
+  visibleValue: '1'
+  visibleValueInterpreter: LITERAL
+  displayFormTabAs: ICON_LABEL
+  iconUrl: images://mdi/map-marker.svg
+  labelWidth: '150'
+  content:
+  - _type: FormSection
+    _name: Identification
+    label: Identification
+    layoutDirection: COLUMN
+    content:
+    - _type: IdField
+      _name: SiteCode
+      value: SiteCode
+      useCustomLabel: false
+      dataType: STRING
+    - _type: TextField
+      _name: SiteName
+      value: SiteName
+      useCustomLabel: false
+      dataType: STRING
+    - _type: TextField
+      _name: SiteType
+      value: SiteType
+      useCustomLabel: false
+      dataType: STRING
+    - _type: ReferenceField
+      _name: FDN_ParentSite
+      value: FDN_ParentSite
+      useCustomLabel: false
+      dataType: STRING
+      referencedEntity: AssetRegistry.entities.Site.Site

@@ -1,0 +1,6 @@
+_package: AssetRegistry.publishers
+_name: LEDGER
+_type: Publisher
+label: Fixed-asset ledger
+active: true
+code: LEDGER

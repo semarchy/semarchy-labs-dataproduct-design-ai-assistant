@@ -1,0 +1,76 @@
+_package: AssetRegistry.entities.Site.business_views
+_type: BusinessView
+_name: SiteBusinessView
+entity: AssetRegistry.entities.Site.Site
+label: Site hierarchy
+rootLabel: Sites
+rootPluralLabel: Sites
+displayRootNodeAs: ICON_LABEL
+rootFilter: ParentSite.SiteCode IS NULL
+enableHierarchyView: true
+useHierarchyOnOpen: true
+rootBusinessViewEntity:
+  _type: BusinessViewEntity
+  _name: Site
+  entity: AssetRegistry.entities.Site.Site
+  actionSet: AssetRegistry.entities.Site.action_sets.SiteActionSet
+  collection: AssetRegistry.entities.Site.collection_views.SiteCollectionView
+  form: AssetRegistry.entities.Site.forms.SiteForm
+  displayCard: AssetRegistry.entities.Site.display_cards.SiteDisplayCard
+  outlineVisible: false
+  displayRecordCount: ALWAYS
+  enableUserDefinedSort: true
+  overrideDefaultSort: false
+  listAllowed: true
+  tableAllowed: true
+  gridAllowed: false
+  businessEntitySearchConfigs:
+  - _name: TextConfig
+    _type: BusinessEntitySearchTypeConfig
+    searchType: TEXT
+  transitions:
+  - _type: BusinessViewTransition
+    _name: ChildSitesTree
+    label: Child sites
+    pluralLabel: Child sites
+    useCustomLabel: true
+    iconUrl: images://mdi/map-marker.svg
+    transitionPath: ChildSites
+    transitionType: FULLY_QUALIFIED
+    displayFormTabAs: ICON_LABEL
+    displayTransitionNodeAs: ICON_LABEL
+    visibleInFormTabCondition: any ChildSites has (1=1)
+    enableHierarchy: any ChildSites has (1=1)
+    enableHierarchyInterpreter: SEMQL
+    expandHierarchyByDefault: true
+    transitionVisible: '0'
+    transitionVisibleInterpreter: LITERAL
+    businessViewEntity:
+      _type: BusinessViewEntityReference
+      ref: AssetRegistry.entities.Site.business_views.SiteBusinessView.Site
+  - _type: BusinessViewTransition
+    _name: InstalledAssets
+    label: Installed assets
+    pluralLabel: Installed assets
+    useCustomLabel: true
+    iconUrl: images://mdi/cog.svg
+    transitionPath: Assets
+    transitionType: FULLY_QUALIFIED
+    displayFormTabAs: ICON_LABEL
+    displayTransitionNodeAs: ICON_LABEL
+    visibleInFormTabCondition: any Assets has (1=1)
+    businessViewEntity:
+      _type: BusinessViewEntity
+      _name: SiteAsset
+      entity: AssetRegistry.entities.Asset.Asset
+      actionSet: AssetRegistry.entities.Asset.action_sets.AssetActionSet
+      collection: AssetRegistry.entities.Asset.collection_views.AssetCollectionView
+      form: AssetRegistry.entities.Asset.forms.AssetForm
+      displayCard: AssetRegistry.entities.Asset.display_cards.AssetDisplayCard
+      outlineVisible: false
+      displayRecordCount: ALWAYS
+      enableUserDefinedSort: true
+      overrideDefaultSort: false
+      listAllowed: true
+      tableAllowed: true
+      gridAllowed: false

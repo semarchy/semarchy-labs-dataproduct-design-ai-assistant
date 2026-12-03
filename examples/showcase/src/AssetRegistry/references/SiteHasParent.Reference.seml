@@ -1,0 +1,23 @@
+_package: AssetRegistry.references
+_type: Reference
+_name: SiteHasParent
+label: Site - Parent site
+description: Parent site in the site hierarchy. An empty parent marks a root site.
+deletePropagation: RESTRICT
+validationScope: PRE_CONSO
+fromEntity: AssetRegistry.entities.Site.Site
+fromRoleName: ChildSites
+fromRoleLabel: Child site
+fromRolePluralLabel: Child sites
+physicalName: SITEHASPARENT
+toEntity: AssetRegistry.entities.Site.Site
+toRoleName: ParentSite
+toRolePhysicalName: PARENT_SITE
+toRoleLabel: Parent site
+foreignAttribute:
+  _type: ForeignAttribute
+  _name: ParentSite
+  entity: AssetRegistry.entities.Site.Site
+  label: Parent site
+  physicalName: PARENT_SITE
+  searchable: true

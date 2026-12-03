@@ -1,0 +1,6 @@
+_package: FleetCatalog.publishers
+_type: Publisher
+_name: TELEMATICS
+label: Telematics feed
+active: true
+code: TELEMATICS

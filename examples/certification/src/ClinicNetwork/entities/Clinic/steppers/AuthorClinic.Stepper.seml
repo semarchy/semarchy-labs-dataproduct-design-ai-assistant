@@ -1,0 +1,52 @@
+_package: ClinicNetwork.entities.Clinic.steppers
+_type: Stepper
+_name: AuthorClinic
+entity: ClinicNetwork.entities.Clinic.Clinic
+label: Clinics
+rootStep:
+  _type: CollectionStep
+  _name: ClinicCollection
+  label: Clinics
+  canFinishSubLevel: true
+  enabledOnParentCreate: true
+  enabledOnParentEdit: true
+  formFieldsMode: AUTO
+  linear: false
+  childDeleteType: HARD_DELETE
+  collectionView: ClinicNetwork.entities.Clinic.collection_views.ClinicCollectionView
+  defaultDisplayType: TABLE
+  displayListAllowed: true
+  displayTableAllowed: true
+  displayGridAllowed: false
+  customSortEnabled: false
+  userDefinedSortEnabled: true
+  useCustomCollectionLabel: false
+  childSteps:
+  - _type: FormStep
+    _name: Clinic
+    label: Clinic
+    canFinishSubLevel: true
+    enabledOnParentCreate: true
+    enabledOnParentEdit: true
+    formFieldsMode: AUTO
+    enableMasterValuePicking: false
+    formTab: ClinicNetwork.entities.Clinic.forms.ClinicForm.Clinic
+    formStepEnrichers:
+    - enricher: ClinicNetwork.entities.Clinic.enrichers.SuggestRegion
+      executedOnDataChange: true
+    - enricher: ClinicNetwork.entities.Clinic.enrichers.RegistryLookup
+      executedOnButtonClick: true
+    formStepValidations:
+    - validationType: CHECK
+      validator: ClinicNetwork.entities.Clinic.validations.OpenClinicHasRegistryCode
+      executedOnDataChange: true
+    stepTransitionValidations:
+    - validationType: CHECK
+      validator: ClinicNetwork.entities.Clinic.validations.OpenClinicHasRegistryCode
+      onStepExit: BLOCK
+    stepTriggers:
+    - _type: StepEnricherTrigger
+      _name: SuggestRegionOnExit
+      description: Last chance to suggest a region before the step is validated.
+      event: ON_STEP_EXIT_PRE_VALID
+      enricher: ClinicNetwork.entities.Clinic.enrichers.SuggestRegion

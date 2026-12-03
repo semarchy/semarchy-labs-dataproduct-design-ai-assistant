@@ -1,0 +1,22 @@
+_package: LibraryHub.references
+_type: Reference
+_name: EditionHasBook
+label: Edition - Book
+deletePropagation: CASCADE
+validationScope: PRE_CONSO
+fromEntity: LibraryHub.entities.Edition.Edition
+fromRoleName: Editions
+fromRoleLabel: Edition
+fromRolePluralLabel: Editions
+physicalName: EDITIONHASBOOK
+toEntity: LibraryHub.entities.Book.Book
+toRoleName: Book
+toRolePhysicalName: BOOK
+toRoleLabel: Book
+foreignAttribute:
+  _type: ForeignAttribute
+  _name: Book
+  entity: LibraryHub.entities.Edition.Edition
+  label: Book
+  physicalName: BOOK
+  searchable: true

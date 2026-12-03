@@ -1,0 +1,21 @@
+_package: AssetRegistry.entities.Asset.survivorship_rules
+_type: StandardSurvivorshipRule
+_name: LedgerFirst
+entity: AssetRegistry.entities.Asset.Asset
+label: Identity (ledger first)
+description: Name, model and value come from the ledger, then the survey, then manual entries. Multi-attribute rules cannot skip nulls.
+defaultRule: false
+consolidationStrategy: PREFERRED_PUBLISHER
+consolidationSkipNulls: false
+overrideStrategy: UNTIL_NEXT_USER_CHANGE
+attributes:
+- attributeName: AssetName
+- attributeName: ModelCode
+- attributeName: PurchaseValue
+publisherRankings:
+- _type: ConsoPublisherRanking
+  publisher: AssetRegistry.publishers.LEDGER
+- _type: ConsoPublisherRanking
+  publisher: AssetRegistry.publishers.SURVEY
+- _type: ConsoPublisherRanking
+  publisher: AssetRegistry.publishers.MANUAL

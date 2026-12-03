@@ -1,0 +1,6 @@
+_package: EnergyPortfolio.publishers
+_name: GRIDREG
+_type: Publisher
+label: Grid registry
+active: true
+code: GRIDREG

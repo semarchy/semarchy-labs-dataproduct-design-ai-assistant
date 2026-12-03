@@ -1,0 +1,13 @@
+_package: LibraryHub.entities.Author.survivorship_rules
+_type: IDSurvivorshipRule
+_name: IdRule
+entity: LibraryHub.entities.Author.Author
+label: ID survivorship
+description: The golden record keeps the catalog identifier first.
+consolidationStrategy: PREFERRED_PUBLISHER
+consolidationSkipNulls: false
+publisherRankings:
+- _type: ConsoPublisherRanking
+  publisher: LibraryHub.publishers.UCAT
+- _type: ConsoPublisherRanking
+  publisher: LibraryHub.publishers.MANUAL

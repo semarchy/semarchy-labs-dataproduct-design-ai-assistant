@@ -1,0 +1,17 @@
+_package: ClinicNetwork.data_product_priv_grants
+_name: ClinicSteward
+_type: DataProductPrivGrant
+roleName: ClinicSteward
+allowDataQualityDocumentation: true
+allowEnrichmentDocumentation: true
+label: Clinic steward
+description: Maintains clinics and reference data, and runs the loads.
+integrationWsRole: true
+allowApiPublishingAsUser: true
+entityPrivGrants:
+- {_type: EntityPrivGrant, _name: AppointmentSlot, entity: ClinicNetwork.entities.AppointmentSlot.AppointmentSlot, checkoutAllowed: true, createAllowed: true, deleteAllowed: false, exportAllowed: true, removeAllowed: false, defaultAccessType: READ_WRITE}
+- {_type: EntityPrivGrant, _name: Clinic, entity: ClinicNetwork.entities.Clinic.Clinic, checkoutAllowed: true, createAllowed: true, deleteAllowed: false, exportAllowed: true, removeAllowed: false, defaultAccessType: READ_WRITE}
+- {_type: EntityPrivGrant, _name: Practitioner, entity: ClinicNetwork.entities.Practitioner.Practitioner, checkoutAllowed: true, createAllowed: true, deleteAllowed: false, exportAllowed: true, removeAllowed: false, defaultAccessType: READ_WRITE}
+- {_type: EntityPrivGrant, _name: PractitionerClinic, entity: ClinicNetwork.entities.PractitionerClinic.PractitionerClinic, checkoutAllowed: true, createAllowed: true, deleteAllowed: false, exportAllowed: true, removeAllowed: false, defaultAccessType: READ_WRITE}
+- {_type: EntityPrivGrant, _name: Region, entity: ClinicNetwork.entities.Region.Region, checkoutAllowed: true, createAllowed: true, deleteAllowed: false, exportAllowed: true, removeAllowed: false, defaultAccessType: READ_WRITE}
+- {_type: EntityPrivGrant, _name: Specialty, entity: ClinicNetwork.entities.Specialty.Specialty, checkoutAllowed: true, createAllowed: true, deleteAllowed: false, exportAllowed: true, removeAllowed: false, defaultAccessType: READ_WRITE}

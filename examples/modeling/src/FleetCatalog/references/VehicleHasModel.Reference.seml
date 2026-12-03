@@ -1,0 +1,23 @@
+_package: FleetCatalog.references
+_type: Reference
+_name: VehicleHasModel
+label: Vehicle - Vehicle model
+description: Model of the vehicle. Lookup.
+deletePropagation: RESTRICT
+validationScope: PRE_CONSO
+fromEntity: FleetCatalog.entities.Vehicle.Vehicle
+fromRoleName: Vehicles
+fromRoleLabel: Vehicle
+fromRolePluralLabel: Vehicles
+physicalName: VEHHASMODEL
+toEntity: FleetCatalog.entities.VehicleModel.VehicleModel
+toRoleName: Model
+toRolePhysicalName: MODEL_KEY
+toRoleLabel: Model
+foreignAttribute:
+  _type: ForeignAttribute
+  _name: Model
+  entity: FleetCatalog.entities.Vehicle.Vehicle
+  label: Model
+  physicalName: MODEL_KEY
+  searchable: true

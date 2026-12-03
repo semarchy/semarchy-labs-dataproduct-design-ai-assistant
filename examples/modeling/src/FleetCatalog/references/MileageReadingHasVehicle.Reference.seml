@@ -1,0 +1,25 @@
+_package: FleetCatalog.references
+_type: Reference
+_name: MileageReadingHasVehicle
+label: Mileage reading - Vehicle
+description: 'Vehicle the reading belongs to. Ownership: deleting the vehicle deletes its readings.'
+deletePropagation: CASCADE
+validationScope: PRE_CONSO
+oneToMany: true
+mandatoryValidationLabel: A mileage reading needs a vehicle.
+fromEntity: FleetCatalog.entities.MileageReading.MileageReading
+fromRoleName: MileageReadings
+fromRoleLabel: Mileage reading
+fromRolePluralLabel: Mileage readings
+physicalName: MREADHASVEH
+toEntity: FleetCatalog.entities.Vehicle.Vehicle
+toRoleName: Vehicle
+toRolePhysicalName: VEHICLE_ID
+toRoleLabel: Vehicle
+foreignAttribute:
+  _type: ForeignAttribute
+  _name: Vehicle
+  entity: FleetCatalog.entities.MileageReading.MileageReading
+  label: Vehicle
+  physicalName: VEHICLE_ID
+  searchable: true

@@ -1,0 +1,32 @@
+name: Problem report
+description: Something the plugin got wrong.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Never paste tenant URLs, tokens, user names or business data.** Replace them with placeholders.
+  - type: dropdown
+    id: host
+    attributes:
+      label: Agent host
+      options: [Claude Code, Codex, GitHub Copilot CLI, VS Code (agent plugins), Other]
+    validations: { required: true }
+  - type: input
+    id: model
+    attributes: { label: Model used }
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Output of `sem-design --version`, `sem version` and the plugin version.
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+    validations: { required: true }
+  - type: textarea
+    id: snippet
+    attributes:
+      label: Redacted snippet (SEML, command output)
+      render: yaml

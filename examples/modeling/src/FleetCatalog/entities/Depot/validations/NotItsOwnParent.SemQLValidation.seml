@@ -1,0 +1,9 @@
+_package: FleetCatalog.entities.Depot.validations
+_type: SemQLValidation
+_name: NotItsOwnParent
+entity: FleetCatalog.entities.Depot.Depot
+label: Depot is not its own parent
+description: Rejects a depot whose parent, or grandparent, is the depot itself (a one- or two-level cycle).
+validationScope: PRE_CONSO
+validationLabel: A depot cannot be its own parent or grandparent.
+condition: FID_ParentDepot IS NULL OR (FID_ParentDepot <> DepotCode AND (ParentDepot.FID_ParentDepot IS NULL OR ParentDepot.FID_ParentDepot <> DepotCode))

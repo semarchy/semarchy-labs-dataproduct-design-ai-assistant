@@ -1,0 +1,15 @@
+_package: ClinicNetwork.database_views
+_type: DatabaseView
+_name: ClinicDirectory
+entity: ClinicNetwork.entities.Clinic.Clinic
+label: Clinic directory
+description: Golden clinics that are not closed, for reporting tools that read the database directly.
+physicalName: V_CLINIC_DIRECTORY
+viewType: GD
+filter: COALESCE(Status, 'OPEN') <> 'CLOSED'
+databaseViewColumns:
+- {alias: CLINIC_ID, semQlExpression: ClinicID}
+- {alias: CLINIC_NAME, semQlExpression: ClinicName}
+- {alias: CITY, semQlExpression: City}
+- {alias: REGION_CODE, semQlExpression: Region.RegionCode}
+- {alias: STATUS, semQlExpression: Status}

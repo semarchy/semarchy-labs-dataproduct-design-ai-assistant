@@ -1,0 +1,12 @@
+_package: LibraryHub.list_of_values
+_type: LOVType
+_name: SiteStatus
+label: Site status
+length: 20
+lovValues:
+- code: OPEN
+  label: Open
+- code: PLANNED
+  label: Planned
+- code: CLOSED
+  label: Closed

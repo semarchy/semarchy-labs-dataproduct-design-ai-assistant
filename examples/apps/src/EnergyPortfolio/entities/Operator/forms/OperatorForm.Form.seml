@@ -1,0 +1,62 @@
+_package: EnergyPortfolio.entities.Operator.forms
+_type: Form
+_name: OperatorForm
+entity: EnergyPortfolio.entities.Operator.Operator
+default: true
+formTabs:
+- _type: FormTab
+  _name: Operator
+  label: Operator
+  visibleValue: '1'
+  visibleValueInterpreter: LITERAL
+  displayFormTabAs: ICON_LABEL
+  iconUrl: images://mdi/domain.svg
+  labelWidth: '150'
+  content:
+  - _type: FormSection
+    _name: Identification
+    label: Identification
+    layoutDirection: COLUMN
+    content:
+    - _type: IdField
+      _name: OperatorCode
+      value: OperatorCode
+      useCustomLabel: false
+      dataType: STRING
+    - _type: TextField
+      _name: OperatorName
+      value: OperatorName
+      useCustomLabel: false
+      dataType: STRING
+  - _type: FormSection
+    _name: GridContact
+    label: Grid contact
+    layoutDirection: COLUMN
+    content:
+    - _type: TextField
+      _name: ContactName
+      value: ContactName
+      useCustomLabel: false
+      dataType: STRING
+    - _type: FormContainer
+      _name: ContactChannels
+      layoutDirection: ROW
+      content:
+      - _type: TextField
+        _name: ContactEmail
+        value: ContactEmail
+        useCustomLabel: false
+        dataType: STRING
+        relativeWidth: 50
+        labelProperties:
+          icon: images://mdi/email.svg
+          iconColor: md:indigo
+      - _type: TextField
+        _name: ContactPhone
+        value: ContactPhone
+        useCustomLabel: false
+        dataType: STRING
+        relativeWidth: 50
+        labelProperties:
+          icon: images://mdi/phone.svg
+          iconColor: md:indigo

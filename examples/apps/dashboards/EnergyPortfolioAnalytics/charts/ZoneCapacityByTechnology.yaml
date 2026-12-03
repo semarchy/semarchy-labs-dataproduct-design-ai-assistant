@@ -1,0 +1,15 @@
+label: Capacity in the grid zone
+documentation: Installed capacity per technology in one grid zone; the plant form passes the zone.
+chartType: COLUMN
+pivotQuery:
+  query: PlantProfile
+  showRowTotals: false
+  showColumnTotals: false
+  rows:
+  - {name: Technology, attribute: Technology}
+  columns: []
+  measures:
+  - {name: Capacity, attribute: Capacity MW, aggregationType: SUM, format: {decimalPlaces: 0}}
+  measuresLocation: LAST_COLUMN
+  additionalParameters: [ZoneCode]
+labelPlacement: NONE

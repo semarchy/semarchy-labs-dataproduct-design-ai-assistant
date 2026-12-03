@@ -1,0 +1,107 @@
+_package: FleetCatalog.entities.Vehicle
+_type: Entity
+_name: Vehicle
+label: Vehicle
+pluralLabel: Vehicles
+entityType: FUZZY_MATCHED
+physicalTableName: VEHICLE
+iconUrl: images://mdi/car.svg
+description: |-
+  Vehicle of the fleet, consolidated from the registration feed and the telematics feed. Its service history and mileage readings are basic satellites owned by the golden vehicle.
+
+  AI agent instructions: Count golden records only; master and source records describe provenance.
+historizeGolden: true
+historizeMaster: true
+enableDelete: true
+attributes:
+- _type: EntityAttribute
+  _name: VehicleID
+  label: Vehicle ID
+  physicalName: VEHICLEID
+  dataType: LongInteger
+  precision: 18
+  mandatory: true
+  mandatoryValidationScope: PRE_CONSO
+  searchable: true
+  description: Identifier of the vehicle in its source feed.
+- _type: EntityAttribute
+  _name: Vin
+  label: VIN
+  physicalName: VIN
+  dataType: FleetCatalog.user_defined_types.VinType
+  searchable: true
+  description: Vehicle identification number.
+- _type: EntityAttribute
+  _name: PlateNumber
+  label: Plate number
+  physicalName: PLATENUMBER
+  dataType: String
+  length: 15
+  searchable: true
+  description: Registration plate as printed.
+- _type: EntityAttribute
+  _name: PlateNorm
+  label: Normalized plate
+  physicalName: PLATENORM
+  dataType: String
+  length: 15
+  searchable: false
+  description: 'Plate without spaces or dashes, computed before matching. AI agent instructions: technical attribute, do not display.'
+- _type: EntityAttribute
+  _name: FuelType
+  label: Fuel type
+  physicalName: FUELTYPE
+  dataType: FleetCatalog.list_of_values.FuelType
+  lovValidationScope: PRE_CONSO
+  searchable: true
+  description: Fuel type of this vehicle.
+- _type: EntityAttribute
+  _name: FirstRegistrationDate
+  label: First registration
+  physicalName: FIRSTREGDATE
+  dataType: Date
+  searchable: true
+  description: Date the vehicle was first registered.
+- _type: EntityAttribute
+  _name: Odometer
+  label: Odometer (km)
+  physicalName: ODOMETER
+  dataType: Integer
+  precision: 9
+  searchable: false
+  description: Latest known odometer reading, in kilometres.
+primaryKey: FleetCatalog.entities.Vehicle.Vehicle.VehicleID
+sourceIdGeneration:
+  mode: MANUAL
+goldenIdGeneration:
+  mode: SEQUENCE
+  startWith: 1
+matcher:
+  _type: SemQLMatcher
+  _name: VehicleMatcher
+  matchRules:
+  - _type: SemQLMatchRule
+    _name: SameVin
+    label: Same VIN
+    condition: Record1.Vin IS NOT NULL AND Record1.Vin = Record2.Vin
+    matchScore: 100
+    binningExpressions:
+    - expression: Vin
+  - _type: SemQLMatchRule
+    _name: SamePlateSameModel
+    label: Same plate and model
+    condition: Record1.PlateNorm = Record2.PlateNorm AND Record1.Model.ModelKey = Record2.Model.ModelKey
+    matchScore: 95
+    binningExpressions:
+    - expression: PlateNorm
+  useTransitiveMatchScore: true
+  useMultiIterationGrouping: true
+  mergeThresholdNewGroup: 90
+  mergeThresholdMergingUnconfirmed: 90
+  mergeThresholdMergingConfirmed: 90
+  mergeThresholdMergingConfirmedWithUnconfirmed: 90
+  mergeThresholdMergingUnconfirmedWithNewMasters: 90
+  mergeThresholdMergingConfirmedWithNewMasters: 90
+  mergeThresholdRemergingPreviouslySplit: 100
+  autoConfirmGoldenThreshold: 99
+  autoConfirmSingletons: false

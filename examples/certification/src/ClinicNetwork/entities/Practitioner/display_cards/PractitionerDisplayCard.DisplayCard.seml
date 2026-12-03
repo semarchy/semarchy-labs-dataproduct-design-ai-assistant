@@ -1,0 +1,18 @@
+_package: ClinicNetwork.entities.Practitioner.display_cards
+_type: DisplayCard
+_name: PractitionerDisplayCard
+entity: ClinicNetwork.entities.Practitioner.Practitioner
+default: true
+primaryTextExpression: LastName || ' ' || FirstName
+secondaryTextExpression: LicenseNumber
+avatarImageValue: images://mdi/doctor.svg
+avatarImageValueInterpreter: LITERAL
+avatarImageSourceType: URL
+avatarImageAlign: MIDDLE_CENTER
+avatarImageMode: FIT
+primaryImageValueInterpreter: LITERAL
+primaryImageSourceType: URL
+primaryImageAlign: MIDDLE_CENTER
+primaryImageMode: FIT
+primaryImageFallbackValueInterpreter: LITERAL
+primaryImageFallbackSourceType: URL

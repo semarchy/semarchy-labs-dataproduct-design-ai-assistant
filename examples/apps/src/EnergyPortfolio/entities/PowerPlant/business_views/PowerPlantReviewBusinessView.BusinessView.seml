@@ -1,0 +1,40 @@
+_package: EnergyPortfolio.entities.PowerPlant.business_views
+_type: BusinessView
+_name: PowerPlantReviewBusinessView
+entity: EnergyPortfolio.entities.PowerPlant.PowerPlant
+label: Matching review
+rootLabel: Plants to review
+rootPluralLabel: Plants to review
+displayRootNodeAs: ICON_LABEL
+enableHierarchyView: false
+useHierarchyOnOpen: false
+rootBusinessViewEntity:
+  _type: BusinessViewEntity
+  _name: PowerPlant
+  entity: EnergyPortfolio.entities.PowerPlant.PowerPlant
+  actionSet: EnergyPortfolio.entities.PowerPlant.action_sets.PowerPlantActionSet
+  collection: EnergyPortfolio.entities.PowerPlant.collection_views.PowerPlantStewardshipCollectionView
+  form: EnergyPortfolio.entities.PowerPlant.forms.PowerPlantForm
+  displayCard: EnergyPortfolio.entities.PowerPlant.display_cards.PowerPlantDisplayCard
+  outlineVisible: false
+  displayRecordCount: ALWAYS
+  enableUserDefinedSort: true
+  overrideDefaultSort: false
+  listAllowed: true
+  tableAllowed: true
+  gridAllowed: false
+  businessEntitySearchConfigs:
+  - _name: TextConfig
+    _type: BusinessEntitySearchTypeConfig
+    searchType: TEXT
+  businessEntityBuiltInFilters:
+  - _type: BusinessEntityBuiltInFilter
+    _name: SuggestedMerges
+    label: Suggestions to validate
+    semQlCondition: SuggestedMergeID IS NOT NULL
+    visible: true
+  - _type: BusinessEntityBuiltInFilter
+    _name: SuspectDuplicates
+    label: Suspect duplicates
+    semQlCondition: MastersCount > 1 and ConfirmationStatus = 'PARTIALLY_CONFIRMED'
+    visible: true

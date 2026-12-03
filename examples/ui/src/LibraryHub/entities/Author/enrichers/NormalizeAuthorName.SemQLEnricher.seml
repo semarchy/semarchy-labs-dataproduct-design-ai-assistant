@@ -1,0 +1,10 @@
+_package: LibraryHub.entities.Author.enrichers
+_name: NormalizeAuthorName
+_type: SemQLEnricher
+entity: LibraryHub.entities.Author.Author
+label: Normalize author name
+description: Builds the matching key from the pen name or the full name.
+enricherExecutionScope: PRE_CONSO
+semQlEnricherExpressions:
+- attributeName: AuthorNameNorm
+  expression: RTRIM(LTRIM(UPPER(COALESCE(PenName, FirstName || ' ' || LastName))))

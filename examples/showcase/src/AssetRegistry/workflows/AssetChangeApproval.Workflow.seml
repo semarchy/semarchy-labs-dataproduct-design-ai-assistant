@@ -1,0 +1,300 @@
+_package: AssetRegistry.workflows
+_type: Workflow
+_name: AssetChangeApproval
+label: Asset change approval (four-eyes)
+workflowAdminRole: AssetSteward
+notifications:
+  workflowAdminOnDueDate: false
+generalProperties:
+  attachmentMaxFileCount: 5
+  attachmentMaxFileSize: 10000
+  attachmentMimeTypes: '*'
+retentionPolicy:
+  retentionTimeUnit: DAYS
+  retentionType: FOREVER
+dataScope:
+- _type: RootEntity
+  _name: Asset
+  entity: AssetRegistry.entities.Asset.Asset
+  cardinality: SINGLE_RECORD
+  displayCard: AssetRegistry.entities.Asset.display_cards.AssetDisplayCard
+steps:
+- _type: StartFromSelectionEvent
+  _name: Start
+  position:
+    x: -640
+    y: 0
+  label: Request a change
+  initiatorRequiredRole: AssetRequester
+  defaultPriority: NORMAL
+  authoredEntity: AssetRegistry.entities.Asset.Asset
+  selectionSourceType: GOLDEN_DATA
+  conditionOnSelection: '1=1'
+  startupParameters:
+    attachmentParamRequired: false
+    attachmentParamSupported: false
+    commentParamRequired: false
+    commentParamSupported: true
+    descriptionParamSupported: false
+    dueDateParamRequired: false
+    dueDateParamSupported: false
+    nextTaskAssigneeRequired: false
+    nextTaskAssigneeSupported: false
+    priorityParamSupported: true
+    showWaitDialog: true
+  transition:
+    _type: StartEventTransition
+    _name: outgoing
+    toStep: AssetRegistry.workflows.AssetChangeApproval.Propose
+    bendPoints: []
+- _type: UserTask
+  _name: Propose
+  label: Propose the change
+  icon: images://mdi/clipboard-check-outline.svg
+  position:
+    x: -420
+    y: 0
+  application: AssetRegistry.applications.AssetRegistry
+  assigneeRequiredRole: AssetRequester
+  assigneeCanRelease: true
+  taskType: DATA_AUTHORING
+  notificationsOnTaskAssignment:
+    toAssignee: true
+    toCandidates: true
+  notificationsOnTaskExpiration:
+    taskMaxDuration: 0
+    toAdmin: false
+    toCandidatesOrAssignee: false
+    toRole: ''
+  notificationsOnWorkflowDueDate:
+    toCandidatesOrAssignee: false
+  entity: AssetRegistry.entities.Asset.Asset
+  stepper: AssetRegistry.entities.Asset.steppers.AuthorAsset
+  myTasksConfiguration:
+    collection: AssetRegistry.entities.Asset.collection_views.AssetCollectionView
+  transitions:
+  - _type: UserTaskTransition
+    _name: Submit
+    label: Submit for approval
+    toStep: AssetRegistry.workflows.AssetChangeApproval.Route
+    userTaskCompletionRequired: true
+    behaviorOnTransition: KEEP_DATA
+    showWaitDialog: true
+    transitionValidations:
+    - validationType: CHECK
+      validator: AssetRegistry.entities.Asset.validations.NameOrSerial
+      onTransitionFinish: BLOCK
+    transitionParameters:
+      nextTaskAssigneeSupported: false
+      nextTaskAssigneeRequired: false
+      descriptionParamSupported: false
+      commentParamSupported: true
+      commentParamRequired: false
+      priorityParamSupported: false
+      dueDateParamSupported: false
+      dueDateParamRequired: false
+      attachmentParamSupported: false
+      attachmentParamRequired: false
+    bendPoints: []
+- _type: Router
+  _name: Route
+  label: High priority?
+  position:
+    x: -200
+    y: 0
+  routes:
+  - _type: Route
+    _name: HighPriority
+    label: High priority
+    index: 0
+    condition: WorkflowInstance.Priority = 'HIGH'
+    toStep: AssetRegistry.workflows.AssetChangeApproval.ManagerApproval
+    bendPoints: []
+  - _type: Route
+    _name: Standard
+    label: Standard
+    index: 1
+    toStep: AssetRegistry.workflows.AssetChangeApproval.Approval
+    bendPoints: []
+- _type: UserTask
+  _name: ManagerApproval
+  label: Manager approval
+  icon: images://mdi/clipboard-check-outline.svg
+  position:
+    x: -20
+    y: -160
+  application: AssetRegistry.applications.AssetRegistry
+  assigneeRequiredRole: AssetManager
+  assigneeCanRelease: true
+  taskType: DATA_AUTHORING
+  notificationsOnTaskAssignment:
+    toAssignee: true
+    toCandidates: true
+  notificationsOnTaskExpiration:
+    taskMaxDuration: 0
+    toAdmin: false
+    toCandidatesOrAssignee: false
+    toRole: ''
+  notificationsOnWorkflowDueDate:
+    toCandidatesOrAssignee: false
+  entity: AssetRegistry.entities.Asset.Asset
+  stepper: AssetRegistry.entities.Asset.steppers.AuthorAsset
+  myTasksConfiguration:
+    collection: AssetRegistry.entities.Asset.collection_views.AssetCollectionView
+  transitions:
+  - _type: UserTaskTransition
+    _name: ManagerApprove
+    label: Approve
+    toStep: AssetRegistry.workflows.AssetChangeApproval.Approval
+    userTaskCompletionRequired: true
+    behaviorOnTransition: KEEP_DATA
+    showWaitDialog: true
+    transitionParameters:
+      nextTaskAssigneeSupported: false
+      nextTaskAssigneeRequired: false
+      descriptionParamSupported: false
+      commentParamSupported: true
+      commentParamRequired: false
+      priorityParamSupported: false
+      dueDateParamSupported: false
+      dueDateParamRequired: false
+      attachmentParamSupported: false
+      attachmentParamRequired: false
+    bendPoints: []
+  - _type: UserTaskTransition
+    _name: ManagerReject
+    label: Reject
+    toStep: AssetRegistry.workflows.AssetChangeApproval.NotifyRejected
+    userTaskCompletionRequired: true
+    behaviorOnTransition: REVERT_DATA
+    showWaitDialog: true
+    transitionParameters:
+      nextTaskAssigneeSupported: false
+      nextTaskAssigneeRequired: false
+      descriptionParamSupported: false
+      commentParamSupported: true
+      commentParamRequired: false
+      priorityParamSupported: false
+      dueDateParamSupported: false
+      dueDateParamRequired: false
+      attachmentParamSupported: false
+      attachmentParamRequired: false
+    bendPoints: []
+- _type: UserTask
+  _name: Approval
+  label: Approval (four-eyes)
+  icon: images://mdi/clipboard-check-outline.svg
+  position:
+    x: 160
+    y: 0
+  application: AssetRegistry.applications.AssetRegistry
+  assigneeRequiredRole: AssetApprover
+  assigneeCanRelease: true
+  taskType: DATA_AUTHORING
+  notificationsOnTaskAssignment:
+    toAssignee: true
+    toCandidates: true
+  notificationsOnTaskExpiration:
+    taskMaxDuration: 0
+    toAdmin: false
+    toCandidatesOrAssignee: false
+    toRole: ''
+  notificationsOnWorkflowDueDate:
+    toCandidatesOrAssignee: false
+  entity: AssetRegistry.entities.Asset.Asset
+  stepper: AssetRegistry.entities.Asset.steppers.AuthorAsset
+  myTasksConfiguration:
+    collection: AssetRegistry.entities.Asset.collection_views.AssetCollectionView
+  transitions:
+  - _type: UserTaskTransition
+    _name: Approve
+    label: Approve
+    toStep: AssetRegistry.workflows.AssetChangeApproval.Apply
+    userTaskCompletionRequired: true
+    behaviorOnTransition: KEEP_DATA
+    showWaitDialog: true
+    transitionValidations:
+    - validationType: DETECT_DUPS
+      onTransitionFinish: BLOCK
+    transitionParameters:
+      nextTaskAssigneeSupported: false
+      nextTaskAssigneeRequired: false
+      descriptionParamSupported: false
+      commentParamSupported: true
+      commentParamRequired: false
+      priorityParamSupported: false
+      dueDateParamSupported: false
+      dueDateParamRequired: false
+      attachmentParamSupported: false
+      attachmentParamRequired: false
+    bendPoints: []
+  - _type: UserTaskTransition
+    _name: Reject
+    label: Reject
+    toStep: AssetRegistry.workflows.AssetChangeApproval.NotifyRejected
+    userTaskCompletionRequired: true
+    behaviorOnTransition: REVERT_DATA
+    showWaitDialog: true
+    transitionParameters:
+      nextTaskAssigneeSupported: false
+      nextTaskAssigneeRequired: false
+      descriptionParamSupported: false
+      commentParamSupported: true
+      commentParamRequired: false
+      priorityParamSupported: false
+      dueDateParamSupported: false
+      dueDateParamRequired: false
+      attachmentParamSupported: false
+      attachmentParamRequired: false
+    bendPoints: []
+- _type: SendEmailAutomation
+  _name: NotifyRejected
+  label: Tell the requester
+  position:
+    x: 400
+    y: 160
+  application: AssetRegistry.applications.AssetRegistry
+  subject: Asset change request rejected
+  body: Your asset change request was rejected. No change was applied.
+  contentType: HTML_PREFORMATTED
+  failOnError: false
+  recipientMaxCount: 10
+  customParameters:
+  - _type: EmailCustomParameter
+    _name: Requester
+    parameterType: SEMQL
+    expression: WorkflowInstance.InitiatorName
+  - _type: EmailCustomParameter
+    _name: RejectedAsset
+    parameterType: CURRENT_DATASET_AS_CHIPS
+    rootEntity: AssetRegistry.workflows.AssetChangeApproval.Asset
+  to:
+  - _type: EmailRecipientSource
+    _name: Initiator
+    sourceType: SEMQL_USERNAMES
+    semqlValue: WorkflowInstance.InitiatorName
+  transition:
+    _type: AutomationTransition
+    _name: outgoing
+    label: Outgoing
+    toStep: AssetRegistry.workflows.AssetChangeApproval.End
+    bendPoints: []
+- _type: SubmitAutomation
+  _name: Apply
+  label: Apply the change
+  position:
+    x: 400
+    y: 0
+  integrationJob: AssetRegistry.certification_jobs.INGEST_ALL
+  submitUserExpression: WorkflowInstance.InitiatorName
+  transition:
+    _type: AutomationTransition
+    _name: outgoing
+    label: Outgoing
+    toStep: AssetRegistry.workflows.AssetChangeApproval.End
+    bendPoints: []
+- _type: EndEvent
+  _name: End
+  position:
+    x: 640
+    y: 0

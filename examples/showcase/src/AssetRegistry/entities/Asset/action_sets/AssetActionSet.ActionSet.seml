@@ -1,0 +1,74 @@
+_package: AssetRegistry.entities.Asset.action_sets
+_type: ActionSet
+_name: AssetActionSet
+entity: AssetRegistry.entities.Asset.Asset
+label: Asset actions
+defaultActionSet: true
+actions:
+- _type: CreateAction
+  _name: Create
+  label: Create
+  useCustomLabel: true
+  stepper: AssetRegistry.entities.Asset.steppers.AuthorAsset
+  createMultiple: false
+  createdRecordType: GOLDEN
+  waitDialogEnabled: false
+  allowOtherPublishers: true
+- _type: EditAction
+  _name: Edit
+  label: Edit
+  useCustomLabel: true
+  stepper: AssetRegistry.entities.Asset.steppers.AuthorAsset
+  multipleSelectionAllowed: true
+  availableForGoldenData: true
+  availableForMasterData: false
+  availableForErrorData: false
+  waitDialogEnabled: false
+- _type: StartWorkflowEntityAction
+  _name: RequestChange
+  label: Request a change
+  useCustomLabel: true
+  startEvent: AssetRegistry.workflows.AssetChangeApproval.Start
+  waitDialogEnabled: false
+- _type: StartWorkflowEntityAction
+  _name: StartReview
+  label: Start a joint review
+  useCustomLabel: true
+  startEvent: AssetRegistry.workflows.AssetJointReview.Start
+  waitDialogEnabled: false
+- _type: DirectConfirmDupsAction
+  _name: DirectConfirmDuplicates
+  label: Direct confirmation
+  useCustomLabel: false
+  waitDialogEnabled: false
+- _type: ReviewAndConfirm
+  _name: ReviewAndConfirm
+  label: Review and confirm duplicates
+  useCustomLabel: true
+  dupsManager: AssetRegistry.entities.Asset.dups_managers.ManageAssetDups
+  enableEdit: true
+  mandateConfirmAll: false
+  waitDialogEnabled: false
+- _type: MergeOrSplit
+  _name: MergeOrSplit
+  label: Merge or split
+  useCustomLabel: true
+  dupsManager: AssetRegistry.entities.Asset.dups_managers.ManageAssetDups
+  enableEdit: true
+  waitDialogEnabled: false
+- _type: ReviewSuggestions
+  _name: ReviewSuggestions
+  label: Review suggestions
+  useCustomLabel: true
+  dupsManager: AssetRegistry.entities.Asset.dups_managers.ManageAssetDups
+  enableEdit: true
+  waitDialogEnabled: false
+  onAcceptPromptGoldenId: false
+  mandateResolveAllSuggestions: false
+- _type: ExplainRecordAction
+  _name: ExplainRecord
+  label: Explain record
+  useCustomLabel: true
+  displayCard: AssetRegistry.entities.Asset.display_cards.AssetDisplayCard
+  formTab: AssetRegistry.entities.Asset.forms.AssetForm.Asset
+  waitDialogEnabled: false

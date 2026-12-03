@@ -1,0 +1,65 @@
+_package: EnergyPortfolio.entities.Operator
+_type: Entity
+_name: Operator
+label: Operator
+pluralLabel: Operators
+entityType: BASIC
+physicalTableName: OPERATOR
+iconUrl: images://mdi/domain.svg
+description: >-
+  Company that runs one or more power plants. Reference data entered by stewards; one
+  record per company, no matching.
+
+  AI agent instructions: The contact attributes hold personal data. Do not quote them
+  unless the user asks for a contact, and never export them.
+historizeGolden: false
+historizeMaster: false
+enableDelete: true
+attributes:
+- _type: EntityAttribute
+  _name: OperatorCode
+  label: Operator code
+  physicalName: OPERATORCODE
+  dataType: String
+  length: 20
+  mandatory: true
+  mandatoryValidationScope: PRE_CONSO
+  searchable: true
+  description: Unique code of the operating company.
+- _type: EntityAttribute
+  _name: OperatorName
+  label: Operator name
+  physicalName: OPERATORNAME
+  dataType: String
+  length: 150
+  mandatory: true
+  mandatoryValidationScope: PRE_CONSO
+  searchable: true
+  description: Registered name of the operating company.
+- _type: EntityAttribute
+  _name: ContactName
+  label: Contact name
+  physicalName: CONTACTNAME
+  dataType: String
+  length: 100
+  searchable: false
+  description: Full name of the operator's grid contact person. Personal data, hidden from reader roles.
+- _type: EntityAttribute
+  _name: ContactEmail
+  label: Contact e-mail
+  physicalName: CONTACTEMAIL
+  dataType: String
+  length: 150
+  searchable: false
+  description: E-mail address of the grid contact person. Personal data, hidden from reader roles.
+- _type: EntityAttribute
+  _name: ContactPhone
+  label: Contact phone
+  physicalName: CONTACTPHONE
+  dataType: String
+  length: 30
+  searchable: false
+  description: Phone number of the grid contact person. Personal data, hidden from reader roles.
+primaryKey: EnergyPortfolio.entities.Operator.Operator.OperatorCode
+sourceIdGeneration:
+  mode: MANUAL
